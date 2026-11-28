@@ -74,7 +74,7 @@ without touching code.
 
 - `caption` is a string (shown in the teller window) or `{ "phone": "…" }` for the phone window.
 - `hold` is the time to keep the step on screen after it ends, in ms at normal speed (default 2500).
-- `thinking: true` on a `wait` shows "The copilot is reading the conversation…" while it waits
+- `thinking: true` on a `wait` shows "The teller assistant is reading the conversation…" while it waits
   (90 s limit).
 - Actions: `goto`, `click`, `type`, `select`, `scroll`, `hold`, `wait`, `expectNot`, `openTransfer`,
   `transfer`, `caseFromUrl`, `turn`, `phoneNotice`, `phoneDial`, `phoneSay`. They are defined in

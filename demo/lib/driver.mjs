@@ -20,7 +20,7 @@ const CLEAN_CSS = `#__demo_caption { display: none !important; } body { padding-
   @media (max-width: 600px) { .phone { height: 100dvh !important; } }`;
 const CHROME_UI = 90; // browser toolbar height on top of the page, so the page really is 800 high
 const WAIT_MS = 90_000;
-const THINKING = "The copilot is reading the conversation…";
+const THINKING = "The teller assistant is reading the conversation…";
 
 export class Skip extends Error {}
 export class StepError extends Error {}
@@ -489,7 +489,7 @@ async function doActionInner(raw, wins, vars, baseUrl, f, sc) {
       if (a.settle) { // the box empties once the server has finished the copilot's reading of this turn
         const prev = w.caption;
         await w.setCaption(THINKING);
-        await until(async () => (await page.locator(`${panel} input[aria-label="Turn text"]`).inputValue()) === "", WAIT_MS, "the copilot to finish reading the turn");
+        await until(async () => (await page.locator(`${panel} input[aria-label="Turn text"]`).inputValue()) === "", WAIT_MS, "the teller assistant to finish reading the turn");
         await w.setCaption(prev);
       }
       return;
@@ -525,7 +525,7 @@ async function doActionInner(raw, wins, vars, baseUrl, f, sc) {
       await w.click(L(".turn-form button[type=submit]"));
       if (a.noReply) return;
       const prev = w.caption;
-      await w.setCaption(THINKING.replace("The copilot is reading the conversation", "The assistant is working out a reply"));
+      await w.setCaption(THINKING.replace("The teller assistant is reading the conversation", "The assistant is working out a reply"));
       await until(async () => (await chat.count()) > before, WAIT_MS, "the assistant's reply on the phone");
       await w.setCaption(prev);
       return;

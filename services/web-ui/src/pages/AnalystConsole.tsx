@@ -100,7 +100,7 @@ function PlaybookQueue({ items, error, onDone }: { items: Playbook[]; error: str
   return (
     <section data-testid="playbook-queue">
       <h2>{tr("承認待ちのプレイブック", "Playbooks waiting for approval")}</h2>
-      <p className="muted">{tr("承認されたプレイブックだけが窓口の副操縦に届きます。", "Only approved playbooks reach the counter copilot.")}</p>
+      <p className="muted">{tr("承認されたプレイブックだけが窓口アシスタントに届きます。", "Only approved playbooks reach the teller assistant.")}</p>
       {error && (
         <p className="error">
           {tr("プレイブックを読み込めませんでした。", "Couldn't load the playbooks.")} {error}
