@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import random
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -133,11 +133,11 @@ MULE_OPENED = DEMO_DATE - timedelta(days=4)
 add_customer(MULE, "株式会社ミライ建設", "カ）ミライケンセツ", 0, MULE_ACCT, MULE_OPENED, 0)
 FIRST, YESTERDAY = DEMO_DATE - timedelta(days=4), DEMO_DATE - timedelta(days=1)
 payer_rows = [(2, FIRST, 1_200_000), (11, FIRST, 800_000), (23, FIRST, 2_000_000),
-              (34, YESTERDAY, 450_000), (41, YESTERDAY, 1_500_000), (52, DEMO_DATE, 600_000)]
+              (34, YESTERDAY, 450_000), (41, YESTERDAY, 1_500_000), (52, YESTERDAY, 600_000)]  # none on DEMO_DATE: it would be in the future early in the day
 mule_payers = []
 for idx, day, amount in payer_rows:
     ref, acct = ORDINARY[idx - 1][0], f"acct-{idx:04d}"
-    when = at(day, rng.randint(9, 14)) if day < DEMO_DATE else datetime.combine(DEMO_DATE, time(9, 12), JST)
+    when = at(day, rng.randint(9, 14))
     add_txn(acct, when, "transfer_out", amount, "app" if day == YESTERDAY else "counter", MULE_ACCT, "カ）ミライケンセツ", "company", "工事代金")
     add_txn(MULE_ACCT, when, "transfer_in", amount, "app" if day == YESTERDAY else "counter", acct, ORDINARY[idx - 1][2], "individual")
     mule_payers.append({"customer_ref": ref, "account_id": acct, "amount_jpy": amount, "paid_on": day.isoformat()})

@@ -52,7 +52,7 @@
         "customer_ref": "cust-0052",
         "account_id": "acct-0052",
         "amount_jpy": 600000,
-        "paid_on": "2026-12-04"
+        "paid_on": "2026-12-03"
       }
     ],
     "distinct_payers_7d_including_pending_tanaka": 7
