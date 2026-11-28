@@ -8,7 +8,7 @@ import { LangProvider } from "../src/i18n";
 import { tanakaCard } from "../src/test/fixtures";
 
 const POLICE = "警察の人から電話があってね、誰にも言うなって言われてるの";
-const transcript = [{ turn_id: "c1", speaker: "customer" as const, text: "リフォーム代なんです", at: "2026-10-13T11:42:00+09:00" }];
+const transcript = [{ turn_id: "c1", speaker: "customer" as const, text: "リフォーム代なんです", at: "2026-12-04T11:42:00+09:00" }];
 const panel = (lang: "ja" | "en", onSend = vi.fn()) =>
   render(
     <LangProvider initial={lang}>

@@ -1,8 +1,8 @@
 {
-  "case_id": "case-2026-1013-0007",
+  "case_id": "case-2026-1204-0007",
   "customer_ref": "cust-tanaka-0001",
   "card_version": 5,
-  "updated_at": "2026-10-13T11:42:10+09:00",
+  "updated_at": "2026-12-04T11:42:10+09:00",
   "request": {
     "channel": "counter",
     "kind": "transfer",

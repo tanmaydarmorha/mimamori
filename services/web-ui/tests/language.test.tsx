@@ -44,7 +44,7 @@ describe("conversation language on the case view", () => {
   });
 
   it("replaces the selector with a read-only badge once there is a turn", async () => {
-    renderCase({ ...tanakaCase, language: "en", transcript: [{ turn_id: "c1", speaker: "customer", text: "リフォーム代なんです", at: "2026-10-13T11:42:00+09:00" }] });
+    renderCase({ ...tanakaCase, language: "en", transcript: [{ turn_id: "c1", speaker: "customer", text: "リフォーム代なんです", at: "2026-12-04T11:42:00+09:00" }] });
     const badge = await screen.findByTestId("language-badge");
     expect(badge).toHaveTextContent("English");
     expect(screen.queryByTestId("language-select")).not.toBeInTheDocument();

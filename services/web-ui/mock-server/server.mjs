@@ -22,7 +22,7 @@ import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 
-const DEMO_START = Date.parse("2026-10-13T11:42:00+09:00");
+const DEMO_START = Date.parse("2026-12-04T11:42:00+09:00");
 const PUBLISHED = "+81312345678";
 const YUKI = "+819012345678";
 const MULE = "acct-mule-0001";
@@ -64,12 +64,12 @@ const CUSTOMERS = {
   "cust-tanaka-0001": { customer_ref: "cust-tanaka-0001", display_name_ja: "田中 圭子", display_name_kana: "タナカ ケイコ", tenure_years: 12, branch_name_ja: "サンプル銀行 駅前支店" },
 };
 const OTHER_PAYERS = [
-  ["cust-0002", "acct-0002", "佐藤 花子", 1200000, "2026-10-09T10:12:00+09:00"],
-  ["cust-0011", "acct-0011", "鈴木 一郎", 800000, "2026-10-09T13:40:00+09:00"],
-  ["cust-0023", "acct-0023", "高橋 美咲", 2000000, "2026-10-09T15:05:00+09:00"],
-  ["cust-0034", "acct-0034", "伊藤 健", 450000, "2026-10-12T09:50:00+09:00"],
-  ["cust-0041", "acct-0041", "渡辺 久美子", 1500000, "2026-10-12T14:22:00+09:00"],
-  ["cust-0052", "acct-0052", "山本 浩二", 600000, "2026-10-13T09:31:00+09:00"],
+  ["cust-0002", "acct-0002", "佐藤 花子", 1200000, "2026-11-30T10:12:00+09:00"],
+  ["cust-0011", "acct-0011", "鈴木 一郎", 800000, "2026-11-30T13:40:00+09:00"],
+  ["cust-0023", "acct-0023", "高橋 美咲", 2000000, "2026-11-30T15:05:00+09:00"],
+  ["cust-0034", "acct-0034", "伊藤 健", 450000, "2026-12-03T09:50:00+09:00"],
+  ["cust-0041", "acct-0041", "渡辺 久美子", 1500000, "2026-12-03T14:22:00+09:00"],
+  ["cust-0052", "acct-0052", "山本 浩二", 600000, "2026-12-04T09:31:00+09:00"],
 ];
 
 const QUESTIONS = [
@@ -271,7 +271,7 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
   // ---- domain actions
   function openCase(body) {
     const n = S.caseSeq++;
-    const case_id = `case-2026-1013-${pad(n, 4)}`;
+    const case_id = `case-2026-1204-${pad(n, 4)}`;
     const transfer_id = `tr-${pad(S.transferSeq++, 4)}`;
     const request = { channel: body.channel, kind: body.kind, amount_jpy: body.amount_jpy, payee: body.payee ? { name_kana: body.payee.name_kana, relation: body.payee.relation } : null };
     const kase = {

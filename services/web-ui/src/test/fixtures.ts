@@ -7,7 +7,7 @@ export const tanakaCase: Case = {
   case_id: tanakaCard.case_id,
   status: "open",
   customer_ref: tanakaCard.customer_ref,
-  opened_at: "2026-10-13T11:42:00+09:00",
+  opened_at: "2026-12-04T11:42:00+09:00",
   amount_jpy: 3000000,
   risk_level: "high",
   account_id: "acct-tanaka-0001",
