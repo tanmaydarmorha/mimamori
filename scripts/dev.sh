@@ -73,7 +73,7 @@ cmd_up() {
   wait_for http://localhost:8086 firestore 60
 
   say "Seeding synthetic data"
-  dc run --rm seed
+  dc run --rm --build seed
 
   say "Building and starting the services (first build takes a few minutes)"
   dc up --build -d --no-deps "${SERVICES[@]}"
