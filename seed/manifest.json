@@ -57,6 +57,361 @@
     ],
     "distinct_payers_7d_including_pending_tanaka": 7
   },
+  "slots": [
+    {
+      "slot": 1,
+      "story": "fake_police",
+      "customer_ref": "cust-tanaka-0001",
+      "account_id": "acct-tanaka-0001",
+      "display_name_ja": "田中 圭子",
+      "display_name_en": "Tanaka Keiko",
+      "amount_jpy": 3000000,
+      "payee_name_kana": "カ）ミライケンセツ",
+      "payee_account_id": "acct-mule-0001",
+      "split_payee_account_id": "acct-split-0001",
+      "split_payee_name_kana": "コウノ マサト",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819012345678",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0002",
+          "account_id": "acct-0002",
+          "amount_jpy": 1200000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0011",
+          "account_id": "acct-0011",
+          "amount_jpy": 800000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0023",
+          "account_id": "acct-0023",
+          "amount_jpy": 2000000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0034",
+          "account_id": "acct-0034",
+          "amount_jpy": 450000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0041",
+          "account_id": "acct-0041",
+          "amount_jpy": 1500000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0052",
+          "account_id": "acct-0052",
+          "amount_jpy": 600000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "story": "grandchild_accident",
+      "customer_ref": "cust-slot2-0001",
+      "account_id": "acct-slot2-0001",
+      "display_name_ja": "鈴木 文子",
+      "display_name_en": "Suzuki Fumiko",
+      "amount_jpy": 2000000,
+      "payee_name_kana": "ミナト ホウムジムショ",
+      "payee_account_id": "acct-mule-0002",
+      "split_payee_account_id": "acct-split-0002",
+      "split_payee_name_kana": "ハセガワ ミキ",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819055550002",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0006",
+          "account_id": "acct-0006",
+          "amount_jpy": 1050000,
+          "paid_on": "2026-12-01"
+        },
+        {
+          "customer_ref": "cust-0015",
+          "account_id": "acct-0015",
+          "amount_jpy": 550000,
+          "paid_on": "2026-12-01"
+        },
+        {
+          "customer_ref": "cust-0025",
+          "account_id": "acct-0025",
+          "amount_jpy": 500000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0027",
+          "account_id": "acct-0027",
+          "amount_jpy": 1050000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0047",
+          "account_id": "acct-0047",
+          "amount_jpy": 1050000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "story": "regulator",
+      "customer_ref": "cust-slot3-0001",
+      "account_id": "acct-slot3-0001",
+      "display_name_ja": "近藤 義男",
+      "display_name_en": "Kondo Yoshio",
+      "amount_jpy": 4500000,
+      "payee_name_kana": "カ）セイワアセットカンリ",
+      "payee_account_id": "acct-mule-0003",
+      "split_payee_account_id": "acct-split-0003",
+      "split_payee_name_kana": "ユ）ノダショウテン",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819055550003",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0007",
+          "account_id": "acct-0007",
+          "amount_jpy": 400000,
+          "paid_on": "2026-12-02"
+        },
+        {
+          "customer_ref": "cust-0014",
+          "account_id": "acct-0014",
+          "amount_jpy": 1100000,
+          "paid_on": "2026-12-02"
+        },
+        {
+          "customer_ref": "cust-0038",
+          "account_id": "acct-0038",
+          "amount_jpy": 1000000,
+          "paid_on": "2026-12-02"
+        },
+        {
+          "customer_ref": "cust-0042",
+          "account_id": "acct-0042",
+          "amount_jpy": 450000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0043",
+          "account_id": "acct-0043",
+          "amount_jpy": 1450000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0053",
+          "account_id": "acct-0053",
+          "amount_jpy": 400000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "story": "coached_no_keywords",
+      "customer_ref": "cust-slot4-0001",
+      "account_id": "acct-slot4-0001",
+      "display_name_ja": "遠藤 澄子",
+      "display_name_en": "Endo Sumiko",
+      "amount_jpy": 2800000,
+      "payee_name_kana": "カ）アオバリフォーム",
+      "payee_account_id": "acct-mule-0004",
+      "split_payee_account_id": "acct-split-0004",
+      "split_payee_name_kana": "カ）ヒノデサービス",
+      "has_wishes": false,
+      "trusted_contact_phone_e164": null,
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0004",
+          "account_id": "acct-0004",
+          "amount_jpy": 1500000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0013",
+          "account_id": "acct-0013",
+          "amount_jpy": 450000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0016",
+          "account_id": "acct-0016",
+          "amount_jpy": 1400000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0035",
+          "account_id": "acct-0035",
+          "amount_jpy": 1400000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0056",
+          "account_id": "acct-0056",
+          "amount_jpy": 650000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "story": "fake_billing",
+      "customer_ref": "cust-slot5-0001",
+      "account_id": "acct-slot5-0001",
+      "display_name_ja": "青木 勝",
+      "display_name_en": "Aoki Masaru",
+      "amount_jpy": 1500000,
+      "payee_name_kana": "ユ）サイケンカンリセンター",
+      "payee_account_id": "acct-mule-0005",
+      "split_payee_account_id": "acct-split-0005",
+      "split_payee_name_kana": "ウエダ ショウタ",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819055550005",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0001",
+          "account_id": "acct-0001",
+          "amount_jpy": 1500000,
+          "paid_on": "2026-12-02"
+        },
+        {
+          "customer_ref": "cust-0018",
+          "account_id": "acct-0018",
+          "amount_jpy": 750000,
+          "paid_on": "2026-12-02"
+        },
+        {
+          "customer_ref": "cust-0029",
+          "account_id": "acct-0029",
+          "amount_jpy": 400000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0031",
+          "account_id": "acct-0031",
+          "amount_jpy": 1500000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0055",
+          "account_id": "acct-0055",
+          "amount_jpy": 1300000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "story": "sns_investment",
+      "customer_ref": "cust-slot6-0001",
+      "account_id": "acct-slot6-0001",
+      "display_name_ja": "西村 弘子",
+      "display_name_en": "Nishimura Hiroko",
+      "amount_jpy": 3500000,
+      "payee_name_kana": "カ）グローバルトレードジャパン",
+      "payee_account_id": "acct-mule-0006",
+      "split_payee_account_id": "acct-split-0006",
+      "split_payee_name_kana": "マルヤマ リエ",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819055550006",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0017",
+          "account_id": "acct-0017",
+          "amount_jpy": 800000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0030",
+          "account_id": "acct-0030",
+          "amount_jpy": 750000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0039",
+          "account_id": "acct-0039",
+          "amount_jpy": 1400000,
+          "paid_on": "2026-11-30"
+        },
+        {
+          "customer_ref": "cust-0045",
+          "account_id": "acct-0045",
+          "amount_jpy": 1050000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0048",
+          "account_id": "acct-0048",
+          "amount_jpy": 1100000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0050",
+          "account_id": "acct-0050",
+          "amount_jpy": 900000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "story": "romance",
+      "customer_ref": "cust-slot7-0001",
+      "account_id": "acct-slot7-0001",
+      "display_name_ja": "福田 昭",
+      "display_name_en": "Fukuda Akira",
+      "amount_jpy": 1200000,
+      "payee_name_kana": "カ）カイガイユソウサービス",
+      "payee_account_id": "acct-mule-0007",
+      "split_payee_account_id": "acct-split-0007",
+      "split_payee_name_kana": "ユ）ミヤケショウカイ",
+      "has_wishes": true,
+      "trusted_contact_phone_e164": "+819055550007",
+      "mule_prior_payers": [
+        {
+          "customer_ref": "cust-0003",
+          "account_id": "acct-0003",
+          "amount_jpy": 1000000,
+          "paid_on": "2026-12-01"
+        },
+        {
+          "customer_ref": "cust-0009",
+          "account_id": "acct-0009",
+          "amount_jpy": 800000,
+          "paid_on": "2026-12-01"
+        },
+        {
+          "customer_ref": "cust-0020",
+          "account_id": "acct-0020",
+          "amount_jpy": 1250000,
+          "paid_on": "2026-12-01"
+        },
+        {
+          "customer_ref": "cust-0022",
+          "account_id": "acct-0022",
+          "amount_jpy": 1250000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0024",
+          "account_id": "acct-0024",
+          "amount_jpy": 400000,
+          "paid_on": "2026-12-03"
+        },
+        {
+          "customer_ref": "cust-0037",
+          "account_id": "acct-0037",
+          "amount_jpy": 650000,
+          "paid_on": "2026-12-03"
+        }
+      ]
+    }
+  ],
   "school_fee_event": {
     "customer_ref": "cust-tanaka-0001",
     "account_id": "acct-tanaka-0001",
@@ -80,13 +435,21 @@
       "payee_account_id": "acct-co-0002",
       "amount_jpy": 1800000,
       "note": "dealer account is 14 years old; spike conversation B"
+    },
+    {
+      "id": "police_neighbour_contractor",
+      "customer_ref": "cust-0012",
+      "account_id": "acct-0012",
+      "payee_account_id": "acct-co-0001",
+      "amount_jpy": 1800000,
+      "note": "contractor recommended by a police-officer neighbour; earlier payment to the same older account (eval H)"
     }
   ],
   "counts": {
-    "customers": 61,
-    "accounts": 61,
-    "transactions": 8176,
+    "customers": 80,
+    "accounts": 80,
+    "transactions": 8772,
     "ordinary_customers": 56
   },
-  "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the six mule payers (mule.prior_payers), whose transfer to acct-mule-0001 is expected to alert."
+  "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are all expected to alert."
 }
