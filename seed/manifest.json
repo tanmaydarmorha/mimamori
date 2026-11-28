@@ -1,7 +1,7 @@
 {
   "note": "Synthetic. Index of the seeded scenarios for tests, the evaluation and the demo.",
-  "demo_now": "2026-10-13T11:42:00+09:00",
-  "demo_date": "2026-10-13",
+  "demo_now": "2026-12-04T11:42:00+09:00",
+  "demo_date": "2026-12-04",
   "hero": {
     "customer_ref": "cust-tanaka-0001",
     "account_id": "acct-tanaka-0001",
@@ -16,43 +16,43 @@
   "mule": {
     "customer_ref": "cust-mule-0001",
     "account_id": "acct-mule-0001",
-    "opened_on": "2026-10-09",
+    "opened_on": "2026-11-30",
     "prior_payers": [
       {
         "customer_ref": "cust-0002",
         "account_id": "acct-0002",
         "amount_jpy": 1200000,
-        "paid_on": "2026-10-09"
+        "paid_on": "2026-11-30"
       },
       {
         "customer_ref": "cust-0011",
         "account_id": "acct-0011",
         "amount_jpy": 800000,
-        "paid_on": "2026-10-09"
+        "paid_on": "2026-11-30"
       },
       {
         "customer_ref": "cust-0023",
         "account_id": "acct-0023",
         "amount_jpy": 2000000,
-        "paid_on": "2026-10-09"
+        "paid_on": "2026-11-30"
       },
       {
         "customer_ref": "cust-0034",
         "account_id": "acct-0034",
         "amount_jpy": 450000,
-        "paid_on": "2026-10-12"
+        "paid_on": "2026-12-03"
       },
       {
         "customer_ref": "cust-0041",
         "account_id": "acct-0041",
         "amount_jpy": 1500000,
-        "paid_on": "2026-10-12"
+        "paid_on": "2026-12-03"
       },
       {
         "customer_ref": "cust-0052",
         "account_id": "acct-0052",
         "amount_jpy": 600000,
-        "paid_on": "2026-10-13"
+        "paid_on": "2026-12-04"
       }
     ],
     "distinct_payers_7d_including_pending_tanaka": 7
@@ -85,7 +85,7 @@
   "counts": {
     "customers": 61,
     "accounts": 61,
-    "transactions": 8016,
+    "transactions": 8176,
     "ordinary_customers": 56
   },
   "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the six mule payers (mule.prior_payers), whose transfer to acct-mule-0001 is expected to alert."

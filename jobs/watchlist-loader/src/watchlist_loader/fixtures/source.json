@@ -3,7 +3,7 @@
     {
       "list_name": "dicj_frozen_accounts",
       "url": "https://example.invalid/dicj/frozen-accounts",
-      "fetched_at": "2026-10-12T03:00:00+09:00",
+      "fetched_at": "2026-12-03T03:00:00+09:00",
       "entries": [
         {
           "list_name": "dicj_frozen_accounts",
@@ -26,7 +26,7 @@
     {
       "list_name": "fsa_unregistered_firms",
       "url": "https://example.invalid/fsa/unregistered-firms",
-      "fetched_at": "2026-10-12T03:00:00+09:00",
+      "fetched_at": "2026-12-03T03:00:00+09:00",
       "entries": [
         {
           "list_name": "fsa_unregistered_firms",

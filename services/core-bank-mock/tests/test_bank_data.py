@@ -43,7 +43,7 @@ def test_pending_and_held_transfers_are_not_payers_but_a_released_one_is(client,
 
 def test_freeze_marks_the_account_frozen(client):
     assert client.get("/accounts/acct-mule-0001").json()["status"] == "active"
-    r = client.post("/freezes", json={"account_id": "acct-mule-0001", "case_id": "case-2026-1013-0001",
+    r = client.post("/freezes", json={"account_id": "acct-mule-0001", "case_id": "case-2026-1204-0001",
                                       "approved_by": "analyst-01", "rationale": "seven payers in a week, account 4 days old"})
     assert r.status_code == 200, r.text
     f = r.json()

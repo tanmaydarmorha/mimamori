@@ -4,20 +4,20 @@
 
 Synthetic only: invented names, invented account IDs, reserved-style phone numbers. Balances are
 set per account and are not reconciled with the transaction history. The demo date is
-2026-10-13 (Tuesday); the mule account opened four days earlier.
+2026-12-04 (Friday); every recent date is an offset from it (the mule account opened four days earlier).
 """
 
 from __future__ import annotations
 
 import json
 import random
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).parent
 OUT = HERE / "bank"
 JST = timezone(timedelta(hours=9))
-DEMO_DATE = date(2026, 10, 13)
+DEMO_DATE = date(2026, 12, 4)
 BRANCH = "サンプル銀行 駅前支店"
 rng = random.Random(20261013)
 
@@ -65,7 +65,7 @@ def clamp_day(y, m, d):
 # ----------------------------------------------------------------------------- Tanaka Keiko (hero)
 TANAKA, TANAKA_ACCT = "cust-tanaka-0001", "acct-tanaka-0001"
 add_customer(TANAKA, "田中 圭子", "タナカ ケイコ", 12, TANAKA_ACCT, date(2014, 10, 1), 7_420_000)
-for y, m in months(date(2014, 10, 1), date(2026, 10, 1)):
+for y, m in months(date(2014, 10, 1), DEMO_DATE.replace(day=1)):
     if date(y, m, 1) > DEMO_DATE - timedelta(days=1):
         break
     if m in (2, 4, 6, 8, 10, 12) and clamp_day(y, m, 15) < DEMO_DATE:
@@ -98,7 +98,7 @@ while len(ORDINARY) < 56:
     used.add((s[0], g[0]))
     ORDINARY.append((f"cust-{len(ORDINARY) + 1:04d}", f"{s[0]} {g[0]}", f"{s[1]} {g[1]}"))
 
-HISTORY_START = date(2023, 10, 1)
+HISTORY_START = date(DEMO_DATE.year - 3, DEMO_DATE.month, 1)
 contractor_customers = {5, 12, 19, 26, 33, 40}  # a genuine contractor payment in their history
 for i, (ref, ja, kana) in enumerate(ORDINARY, start=1):
     acct = f"acct-{i:04d}"
@@ -108,6 +108,9 @@ for i, (ref, ja, kana) in enumerate(ORDINARY, start=1):
     income = rng.choice([220_000, 260_000, 310_000, 380_000, 150_000])
     rent = rng.choice([0, 0, 62_000, 78_000, 95_000])
     insurance_month = rng.randint(1, 12)
+    if i == 8:  # car_for_grandchild: its premise is a customer who normally withdraws little. Set, not left to the draw.
+        monthly, income = 30_000, 310_000
+        accounts[-1]["balance_jpy"] = 7_900_000
     for y, m in months(HISTORY_START, DEMO_DATE):
         if clamp_day(y, m, 25) < DEMO_DATE:
             add_txn(acct, at(clamp_day(y, m, 25), 8), "deposit", income, "system", cp_name="カ）ホウジン キュウヨ", cp_cat="salary")
@@ -128,15 +131,21 @@ for i, (ref, ja, kana) in enumerate(ORDINARY, start=1):
 MULE, MULE_ACCT = "cust-mule-0001", "acct-mule-0001"
 MULE_OPENED = DEMO_DATE - timedelta(days=4)
 add_customer(MULE, "株式会社ミライ建設", "カ）ミライケンセツ", 0, MULE_ACCT, MULE_OPENED, 0)
-payer_rows = [(2, date(2026, 10, 9), 1_200_000), (11, date(2026, 10, 9), 800_000), (23, date(2026, 10, 9), 2_000_000),
-              (34, date(2026, 10, 12), 450_000), (41, date(2026, 10, 12), 1_500_000), (52, date(2026, 10, 13), 600_000)]
+FIRST, YESTERDAY = DEMO_DATE - timedelta(days=4), DEMO_DATE - timedelta(days=1)
+payer_rows = [(2, FIRST, 1_200_000), (11, FIRST, 800_000), (23, FIRST, 2_000_000),
+              (34, YESTERDAY, 450_000), (41, YESTERDAY, 1_500_000), (52, DEMO_DATE, 600_000)]
 mule_payers = []
 for idx, day, amount in payer_rows:
     ref, acct = ORDINARY[idx - 1][0], f"acct-{idx:04d}"
-    when = at(day, rng.randint(9, 14)) if day < DEMO_DATE else datetime(2026, 10, 13, 9, 12, tzinfo=JST)
-    add_txn(acct, when, "transfer_out", amount, "app" if day.day == 12 else "counter", MULE_ACCT, "カ）ミライケンセツ", "company", "工事代金")
-    add_txn(MULE_ACCT, when, "transfer_in", amount, "app" if day.day == 12 else "counter", acct, ORDINARY[idx - 1][2], "individual")
+    when = at(day, rng.randint(9, 14)) if day < DEMO_DATE else datetime.combine(DEMO_DATE, time(9, 12), JST)
+    add_txn(acct, when, "transfer_out", amount, "app" if day == YESTERDAY else "counter", MULE_ACCT, "カ）ミライケンセツ", "company", "工事代金")
+    add_txn(MULE_ACCT, when, "transfer_in", amount, "app" if day == YESTERDAY else "counter", acct, ORDINARY[idx - 1][2], "individual")
     mule_payers.append({"customer_ref": ref, "account_id": acct, "amount_jpy": amount, "paid_on": day.isoformat()})
+# A payer's only unusual item is the payment to the mule: drop random everyday outgoings from that day on, which
+# would otherwise add to it in the running total.
+paid_on = {p["account_id"]: p["paid_on"] for p in mule_payers}
+txns = [t for t in txns if not (t["account_id"] in paid_on and t["booked_at"][:10] >= paid_on[t["account_id"]]
+                                and t["kind"] in ("withdrawal", "transfer_out", "direct_debit") and t["counterparty_account_id"] != MULE_ACCT)]
 for a in accounts:
     if a["account_id"] == MULE_ACCT:
         a["balance_jpy"] = sum(p["amount_jpy"] for p in mule_payers)
@@ -149,7 +158,7 @@ for name, data in [("customers", customers), ("accounts", accounts), ("transacti
 
 manifest = {
     "note": "Synthetic. Index of the seeded scenarios for tests, the evaluation and the demo.",
-    "demo_now": "2026-10-13T11:42:00+09:00",
+    "demo_now": "2026-12-04T11:42:00+09:00",
     "demo_date": DEMO_DATE.isoformat(),
     "hero": {"customer_ref": TANAKA, "account_id": TANAKA_ACCT, "transfer": {"amount_jpy": 3_000_000, "payee_name_kana": "カ）ミライケンセツ",
              "payee_account_id": MULE_ACCT, "channel": "counter"}, "trusted_contact_phone_e164": "+819012345678"},

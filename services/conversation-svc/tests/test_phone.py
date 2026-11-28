@@ -42,7 +42,7 @@ def test_verified_tanaka_call_yields_the_contact_view(harness):
     assert_only_approved(out)
 
     [(case_id, outcome)] = harness.sink.posts
-    assert case_id == "case-2026-1013-0007" and outcome.outcome == "contact_view" and outcome.call_id == "call-0007-1"
+    assert case_id == "case-2026-1204-0007" and outcome.outcome == "contact_view" and outcome.call_id == "call-0007-1"
     view = outcome.contact_view
     assert view.nature.value == "information" if hasattr(view.nature, "value") else view.nature == "information"
     assert (view.reached, view.concerned, view.coming_to_branch) == (True, True, True)
@@ -90,7 +90,7 @@ def test_failed_verification_discloses_nothing_and_reports_verification_failed(h
     out = harness.call([turn("何があったんですか")], callback={**CALLBACK, **bad})
     assert out == [{"type": "verification", "ok": False}, {"type": "ended", "reason": "verification_failed"}]
     [(case_id, outcome)] = harness.sink.posts
-    assert case_id == "case-2026-1013-0007" and outcome.outcome == "verification_failed" and outcome.contact_view is None
+    assert case_id == "case-2026-1204-0007" and outcome.outcome == "verification_failed" and outcome.contact_view is None
     # the model was never consulted, and the failure does not say which check failed
     assert harness.model.calls == []
     assert "case_code" not in json.dumps(out) and "number" not in json.dumps(out)

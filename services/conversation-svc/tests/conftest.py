@@ -8,6 +8,7 @@ from mimamori_common.config import Settings
 from mimamori_common.llm import FakeClient
 from mimamori_common.models import CallRequest, ContactOutcomeRequest
 from mimamori_common.schemas import load_example
+from mimamori_common.seed import manifest
 
 from conversation_svc.app import Tunables, create_conversation_app
 
@@ -119,7 +120,7 @@ def turn(text: str) -> dict:
 def harness():
     model = FakeClient(json_handler=sensible_model)
     sink = RecordingSink()
-    app = create_conversation_app(Settings(demo_now="2026-10-13T12:00:00+09:00"), model=model, outcome_sink=sink,
+    app = create_conversation_app(Settings(demo_now=f"{manifest()['demo_date']}T12:00:00+09:00"), model=model, outcome_sink=sink,
                                   tunables=Tunables(model_timeout_s=5))
     with TestClient(app) as client:
         yield Harness(client, model, sink)

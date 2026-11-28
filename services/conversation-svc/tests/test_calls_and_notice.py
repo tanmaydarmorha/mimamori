@@ -71,8 +71,8 @@ def test_case_client_posts_to_the_contract_path_as_system():
     import asyncio
 
     outcome = ContactOutcomeRequest(call_id="call-0007-1", outcome="verification_failed")
-    assert asyncio.run(client.post_outcome("case-2026-1013-0007", outcome)) is True
-    assert seen["path"] == "/cases/case-2026-1013-0007/contact-outcome" and seen["role"] == "system"
+    assert asyncio.run(client.post_outcome("case-2026-1204-0007", outcome)) is True
+    assert seen["path"] == "/cases/case-2026-1204-0007/contact-outcome" and seen["role"] == "system"
     assert "verification_failed" in seen["body"]
 
 

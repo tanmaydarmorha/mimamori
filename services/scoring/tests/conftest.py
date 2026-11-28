@@ -13,7 +13,7 @@ from mimamori_common.store import open_case_repo, open_ref_repo, reset_memory_st
 from mimamori_scoring.app import create_scoring_app
 from mimamori_scoring.config import ScoringConfig
 
-DEMO_NOW = "2026-10-13T11:42:00+09:00"
+DEMO_NOW = manifest()["demo_now"]
 
 
 @pytest.fixture(scope="session")

@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from mimamori_common.config import Settings
 from mimamori_common.llm import FakeClient
 from mimamori_common.models import PayeeRef, TransferRequest
+from mimamori_common.seed import manifest
 from mimamori_common.store import reset_memory_stores
 
 from case_svc.app import create_case_app
@@ -21,7 +22,7 @@ from case_svc.deps import Deps, build_deps
 
 from fakes import FakeBank, FakeConversation, FakeScoring, compute_baseline
 
-DEMO_NOW = "2026-10-13T11:42:00+09:00"
+DEMO_NOW = manifest()["demo_now"]
 FIXTURES = Path(__file__).parent / "fixtures"
 REPLAY = json.loads((FIXTURES / "replay.json").read_text())
 REPLAY_EN = json.loads((FIXTURES / "replay_en.json").read_text())  # A, B, C in English

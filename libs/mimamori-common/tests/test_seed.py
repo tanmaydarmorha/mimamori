@@ -12,7 +12,7 @@ from mimamori_common.schemas import load_schema, schemas_dir
 from mimamori_common.seed import EVALUATION_CUTOFF_T, load_all, load_bank_data, manifest, playbooks
 from mimamori_common.store import open_case_repo, open_intel_repo, open_ref_repo
 
-DEMO = datetime.fromisoformat("2026-10-13T11:42:00+09:00")
+DEMO = datetime.fromisoformat(manifest()["demo_now"])
 
 
 def test_tanaka_history_matches_the_story():
@@ -79,7 +79,7 @@ def test_pending_playbook_matches_the_schema():
 
 def test_watchlist_snapshot_loads():
     load_all(Settings())
-    assert open_ref_repo().get_latest_snapshot()["snapshot_id"] == "2026-10-12"
+    assert open_ref_repo().get_latest_snapshot()["snapshot_id"] == (DEMO.date() - timedelta(days=1)).isoformat()
 
 
 def test_watchlist_snapshot_matches_the_model():

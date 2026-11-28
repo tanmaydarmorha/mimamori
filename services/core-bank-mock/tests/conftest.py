@@ -11,7 +11,7 @@ from core_bank_mock.app import create_core_bank_app
 from mimamori_common.config import JST, Settings
 from mimamori_common.seed import load_bank_data, manifest
 
-DEMO_NOW = datetime.fromisoformat("2026-10-13T11:42:00+09:00")  # a Tuesday
+DEMO_NOW = datetime.fromisoformat(manifest()["demo_now"])  # a Friday
 
 TANAKA_TRANSFER = {
     "customer_ref": "cust-tanaka-0001",
@@ -47,7 +47,7 @@ class FakeScoring:
     def __init__(self):
         self.requests: list[tuple[str, dict]] = []
         self.mode = "allow"  # allow | alert | error | timeout | connect_error | garbage | slow
-        self.case_id = "case-2026-1013-0001"
+        self.case_id = "case-2026-1204-0001"
 
     async def handle(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
@@ -65,7 +65,7 @@ class FakeScoring:
 
             await asyncio.sleep(2)
         decision = "alert" if self.mode == "alert" else "allow"
-        payload = {"decision": decision, "signals": [], "scored_at": "2026-10-13T11:42:00+09:00"}
+        payload = {"decision": decision, "signals": [], "scored_at": DEMO_NOW.isoformat()}
         if decision == "alert":
             payload["case_id"] = self.case_id
         return httpx.Response(200, json=payload)
@@ -116,6 +116,6 @@ def mani():
 
 def place_hold(client, transfer_id, overrides=None, window=None, placed_by="teller-01"):
     return client.post("/holds", json={
-        "account_id": "acct-tanaka-0001", "transfer_id": transfer_id, "case_id": "case-2026-1013-0001",
+        "account_id": "acct-tanaka-0001", "transfer_id": transfer_id, "case_id": "case-2026-1204-0001",
         "placed_by": placed_by, "window": window or WINDOW, "overrides": BOTH_OVERRIDES if overrides is None else overrides,
     })

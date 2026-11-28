@@ -9,6 +9,7 @@ from datetime import timedelta
 from conftest import score_body
 from mimamori_common.models import BankTransaction
 from mimamori_common.models.baseline import Baseline, WatchlistSnapshot
+from mimamori_common.seed import manifest
 
 
 def signal_values(body: dict) -> dict[tuple[str, str], object]:
@@ -202,10 +203,10 @@ async def test_legit_scenarios_are_scored(harness, seed_manifest):
 
 async def test_watchlist_hit_produces_a_signal_and_alerts(harness):
     snapshot = harness.ref_repo.get_latest_snapshot()
-    snapshot["snapshot_id"] = "2026-10-13"
+    snapshot["snapshot_id"] = manifest()["demo_date"]
     snapshot["entries"].append({
         "list_name": "dicj_frozen_accounts", "name_ja": "（架空）ミドリモータース", "name_kana": "ミドリモータース",
-        "account_hint": None, "notice_date": "2026-10-12", "source_ref": "synthetic-dicj-099",
+        "account_hint": None, "notice_date": "2026-12-03", "source_ref": "synthetic-dicj-099",
     })
     WatchlistSnapshot.model_validate(snapshot)
     harness.ref_repo.put_snapshot(snapshot)
