@@ -12,7 +12,7 @@ python3 -m venv .venv && .venv/bin/pip install -e "libs/mimamori-common[web,dev]
 .venv/bin/python -m pytest services/core-bank-mock/tests
 
 # locally (the demo clock keeps "account opened 4 days ago" and "payers in the last 7 days" true)
-MIMAMORI_DEMO_NOW=2026-10-13T11:42:00+09:00 SCORING_URL=http://localhost:8082 PORT=8081 \
+MIMAMORI_DEMO_DATE=2026-12-04 SCORING_URL=http://localhost:8082 PORT=8081 \
   .venv/bin/uvicorn core_bank_mock.main:app --port 8081
 
 docker build -f services/core-bank-mock/Dockerfile -t mimamori-core-bank-mock .   # from the repo root
@@ -20,7 +20,8 @@ docker run --rm -p 8081:8080 mimamori-core-bank-mock
 ```
 
 Config (all via `mimamori_common.config.Settings`): `SCORING_URL`, `SCORING_TIMEOUT_S` (0.5),
-`LARGE_TRANSFER_THRESHOLD_JPY` (1,000,000), `BUSINESS_DAY_CLOSE` (15:00), `MIMAMORI_DEMO_NOW`.
+`LARGE_TRANSFER_THRESHOLD_JPY` (1,000,000), `BUSINESS_DAY_CLOSE` (15:00), `MIMAMORI_DEMO_DATE`,
+`MIMAMORI_DEMO_NOW`.
 State resets on restart. Balances are static (the seed does not reconcile them with its history);
 executed transfers append transactions only.
 

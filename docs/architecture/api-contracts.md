@@ -23,7 +23,7 @@ then this file, then the services.
 | Browser access | The browser only talks to `web-ui`'s nginx, which proxies `/api/core/`, `/api/scoring/`, `/api/case/`, `/api/conversation/` to the service URLs (WebSocket upgrade on, `proxy_buffering off` for SSE). Services also allow CORS from `MIMAMORI_CORS_ORIGINS` for local development. |
 | IDs | `case-YYYY-MMDD-NNNN`, `tr-…` transfer, `hold-…`, `frz-…` freeze, `dec-…` decision, `call-NNNN-N`. Customer / account refs as in the seed (`cust-tanaka-0001`, `acct-tanaka-0001`). |
 | Idempotency | `POST /cases` is keyed by `transfer_id`: a repeat returns the existing case. |
-| Clock | Use `Settings.now()`. `MIMAMORI_DEMO_NOW=2026-10-13T11:42:00+09:00` fixes the demo clock so seeded ages hold. |
+| Clock | Use `Settings.now()`. `MIMAMORI_DEMO_DATE=2026-12-04` fixes the demo date (with the real JST time of day) so seeded ages hold; `MIMAMORI_DEMO_NOW` pins an instant and wins. |
 | Data boundary | Only `scoring` and `case-svc` open `case-db` (`open_case_repo` refuses other service names). `conversation-svc` receives only `CallRequest`. |
 
 ## Endpoints

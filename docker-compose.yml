@@ -19,7 +19,8 @@ x-common-env: &common-env
   OLLAMA_URL: http://host.docker.internal:11434
   MIMAMORI_SPEECH: typed
   MIMAMORI_MODEL_TIMEOUT_S: "400"   # one local Ollama serves the copilot and the investigation agent; turns queue
-  MIMAMORI_DEMO_NOW: ${MIMAMORI_DEMO_NOW:-2026-10-13T11:42:00+09:00}
+  MIMAMORI_DEMO_DATE: ${MIMAMORI_DEMO_DATE:-2026-12-04}   # this date, with the real JST time of day
+  MIMAMORI_DEMO_NOW: ${MIMAMORI_DEMO_NOW:-}   # optional fixed instant; wins over the date
   CORE_BANK_URL: http://core-bank-mock:8081
   SCORING_URL: http://scoring:8082
   CASE_SVC_URL: http://case-svc:8083

@@ -35,7 +35,7 @@ other failure (store unreachable, bad config).
 - **`content_hash`** = sha256 of the normalised entries as canonical JSON. List order, source order
   and stray whitespace in the source do not change it.
 - **Unchanged** hash: nothing written, `latest` unchanged, exit 0.
-- **Changed:** new snapshot `snapshot_id` = `YYYY-MM-DD` (JST, `MIMAMORI_DEMO_NOW` honoured), or
+- **Changed:** new snapshot `snapshot_id` = `YYYY-MM-DD` (JST, `MIMAMORI_DEMO_NOW` and `MIMAMORI_DEMO_DATE` honoured), or
   `YYYY-MM-DDTHHMM` for a second changed run on the same day; `latest` moves to it. Older snapshots are kept.
 - **Rejected, nothing written:** bad JSON, wrong shape, missing fields, an entry that fails
   `WatchlistEntry`, an entry whose `list_name` differs from its source, duplicate `source_ref`, no
@@ -46,7 +46,7 @@ other failure (store unreachable, bad config).
 Source format (`src/watchlist_loader/fixtures/source.json`, fictional entries):
 
 ```json
-{"sources": [{"list_name": "dicj_frozen_accounts", "url": "...", "fetched_at": "2026-10-12T03:00:00+09:00",
+{"sources": [{"list_name": "dicj_frozen_accounts", "url": "...", "fetched_at": "2026-12-03T03:00:00+09:00",
               "entries": [{"list_name": "dicj_frozen_accounts", "name_ja": "...", "name_kana": "...",
                            "account_hint": null, "notice_date": "2026-09-30", "source_ref": "..."}]}]}
 ```
