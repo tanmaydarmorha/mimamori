@@ -451,5 +451,5 @@
     "transactions": 8772,
     "ordinary_customers": 56
   },
-  "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are all expected to alert."
+  "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are expected to alert (except early ones, replayed before the mule's fan-in builds up)."
 }

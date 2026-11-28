@@ -290,7 +290,7 @@ manifest = {
          "amount_jpy": 1_800_000, "note": "contractor recommended by a police-officer neighbour; earlier payment to the same older account (eval H)"},
     ],
     "counts": {"customers": len(customers), "accounts": len(accounts), "transactions": len(txns), "ordinary_customers": len(ORDINARY)},
-    "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are all expected to alert.",
+    "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are expected to alert (except early ones, replayed before the mule's fan-in builds up).",
 }
 (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 print(manifest["counts"])
