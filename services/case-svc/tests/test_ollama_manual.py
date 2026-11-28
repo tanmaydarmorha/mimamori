@@ -8,7 +8,7 @@ decoding to copilot-turn.json). The spike saw 30-100 s per turn locally. Asserts
 import time
 
 import pytest
-from conftest import REPLAYS, SCENARIOS, STAFF  # noqa: E402
+from case_svc_testkit import REPLAYS, SCENARIOS, STAFF  # noqa: E402
 
 from mimamori_common.llm import OllamaClient, get_copilot_client
 from mimamori_common.config import Settings

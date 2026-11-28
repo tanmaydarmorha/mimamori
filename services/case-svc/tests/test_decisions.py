@@ -1,7 +1,7 @@
 """Build step 2: human decisions, holds, the police summary, and the audit trail."""
 
 import pytest
-from conftest import ANALYST, REPLAY, STAFF, replay
+from case_svc_testkit import ANALYST, REPLAY, STAFF, replay
 
 PAUSE = {"action": "pause", "basis": "advance_wishes", "rationale": "Police impersonation and secrecy at c4", "teller_id": "teller-sato"}
 

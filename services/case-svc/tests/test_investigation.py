@@ -3,7 +3,7 @@ that decide what reaches the card."""
 
 import json
 
-from conftest import PLAN, scripted_investigator, tool_results
+from case_svc_testkit import PLAN, scripted_investigator, tool_results
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 

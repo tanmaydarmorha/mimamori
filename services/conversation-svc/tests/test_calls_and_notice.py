@@ -8,7 +8,7 @@ from mimamori_common.schemas import load_example
 from conversation_svc.case_client import CaseSvcClient
 from conversation_svc.fixed_text import OPENING_JA
 
-from .conftest import LOCKED, make_request
+from conversation_testkit import LOCKED, make_request
 
 
 def test_post_calls_sends_a_notice_that_reveals_only_the_allowed_things(harness):

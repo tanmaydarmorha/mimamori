@@ -6,7 +6,7 @@ from conversation_svc.outgoing_check import amount_problems, check_outgoing, phr
 from conversation_svc.templates import TemplateBook
 from conversation_svc.verify import codes_match, normalise_e164, numbers_match
 
-from .conftest import DISCLOSABLE_ALL, make_request
+from conversation_testkit import DISCLOSABLE_ALL, make_request
 
 
 @pytest.mark.parametrize("text", [

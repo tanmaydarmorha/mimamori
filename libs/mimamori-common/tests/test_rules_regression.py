@@ -7,7 +7,7 @@ import pytest
 
 from mimamori_common.rules import RULE_VERSION, assess_risk, merge_indicators, verify_quotes
 
-from .conftest import SPIKE, load_json
+from common_testkit import SPIKE, load_json
 
 # (results file, conversations file): runs 1, 2, 3 and 3b of spikes/gemma-copilot/RESULTS.md
 RUNS = {

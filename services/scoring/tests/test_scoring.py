@@ -6,7 +6,7 @@ import statistics
 import time
 from datetime import timedelta
 
-from conftest import score_body
+from scoring_testkit import score_body
 from mimamori_common.models import BankTransaction
 from mimamori_common.models.baseline import Baseline, WatchlistSnapshot
 from mimamori_common.seed import manifest

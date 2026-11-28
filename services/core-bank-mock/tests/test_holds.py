@@ -2,7 +2,7 @@
 
 import pytest
 
-from conftest import TANAKA_TRANSFER, WINDOW, place_hold
+from core_bank_testkit import TANAKA_TRANSFER, WINDOW, place_hold
 
 
 @pytest.fixture

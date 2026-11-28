@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from conftest import TANAKA_TRANSFER, WINDOW, place_hold
+from core_bank_testkit import TANAKA_TRANSFER, WINDOW, place_hold
 from core_bank_mock.window import BusinessCalendar, compute_window
 from mimamori_common.models import HoldWindow
 from mimamori_common.seed import business_calendar

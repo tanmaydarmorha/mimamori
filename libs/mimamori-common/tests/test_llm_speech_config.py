@@ -11,7 +11,7 @@ from mimamori_common.llm import _GoogleRest, FakeClient, FakeClientExhausted, Mo
 from mimamori_common.schemas import inline_refs, load_schema
 from mimamori_common.speech import TextOnly, TypedInput, get_stt, get_tts
 
-from .conftest import SPIKE
+from common_testkit import SPIKE
 
 
 def run(coro):

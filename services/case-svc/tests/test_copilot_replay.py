@@ -7,7 +7,7 @@ accumulation, `risk-v1`, approved bank wording."""
 import json
 
 import pytest
-from conftest import REPLAY, replay
+from case_svc_testkit import REPLAY, replay
 
 from mimamori_common.llm import FakeClient
 from mimamori_common.schemas import load_schema

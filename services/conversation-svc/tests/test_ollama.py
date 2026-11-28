@@ -11,7 +11,7 @@ from conversation_svc.classifier import Classifier
 from conversation_svc.outgoing_check import amount_problems
 from conversation_svc.templates import TemplateBook
 
-from .conftest import make_request
+from conversation_testkit import make_request
 
 pytestmark = pytest.mark.ollama
 

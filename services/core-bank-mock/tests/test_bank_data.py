@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from conftest import TANAKA_TRANSFER, place_hold
+from core_bank_testkit import TANAKA_TRANSFER, place_hold
 
 
 def test_payers_of_the_mule_are_the_six_prior_payers(client, mani):

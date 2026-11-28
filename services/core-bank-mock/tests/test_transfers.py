@@ -2,7 +2,7 @@
 
 import pytest
 
-from conftest import TANAKA_TRANSFER
+from core_bank_testkit import TANAKA_TRANSFER
 from mimamori_common.seed import manifest
 
 

@@ -11,7 +11,7 @@ from conversation_svc.fixed_text import OPENING_JA
 from conversation_svc.outgoing_check import amount_problems
 from conversation_svc.templates import TemplateBook
 
-from .conftest import CALLBACK, CODE, DISCLOSABLE_ALL, LOCKED, make_request, sensible_model, turn
+from conversation_testkit import CALLBACK, CODE, DISCLOSABLE_ALL, LOCKED, make_request, sensible_model, turn
 
 BOOK = TemplateBook.load()
 

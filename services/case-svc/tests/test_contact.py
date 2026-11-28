@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timedelta
 
 import pytest
-from conftest import ANALYST, REPLAY, STAFF, replay
+from case_svc_testkit import ANALYST, REPLAY, STAFF, replay
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 

@@ -1,7 +1,7 @@
 """WI-005: the case's conversation language (ja | en): set before the first turn, locked after, audited,
 and carried into the contact brief with the matching customer reference."""
 
-from conftest import REPLAY, SCENARIOS, STAFF, replay
+from case_svc_testkit import REPLAY, SCENARIOS, STAFF, replay
 
 from mimamori_common.llm import FakeClient
 
