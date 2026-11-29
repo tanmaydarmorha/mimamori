@@ -1,0 +1,172 @@
+{
+  "id": "slot6-ja",
+  "story": "Slot 6, Nishimura-san, Japanese: alert, teller assistant, pause.",
+  "windows": [
+    "teller"
+  ],
+  "steps": [
+    {
+      "caption": "Nishimura-san is at the counter and wants to send ¥3,500,000 to a trading company, カ）グローバルトレードジャパン.",
+      "do": [
+        {
+          "a": "goto",
+          "path": "/teller"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=case-list]"
+        }
+      ]
+    },
+    {
+      "caption": "The teller picks the customer in the form. The sample data fills in.",
+      "do": [
+        {
+          "a": "openTransfer",
+          "slot": 6
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Submit. Before any money moves, the bank's rules check where it is going.",
+      "do": [
+        {
+          "a": "transfer",
+          "expect": "case"
+        }
+      ],
+      "hold": 0
+    },
+    {
+      "caption": "The payee account is 4 days old, and 7 different people have paid it this week. That is enough to raise an alert.",
+      "do": [
+        {
+          "a": "caseFromUrl"
+        }
+      ]
+    },
+    {
+      "caption": "Elevated. The money is held for now and the teller sees the reasons. A reason to ask a question, not an accusation.",
+      "do": [
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner][data-level=elevated]",
+          "thinking": true
+        }
+      ],
+      "hold": 3500
+    },
+    {
+      "caption": "The teller assistant suggests an approved question. The teller taps Say this and asks it.",
+      "do": [
+        {
+          "a": "click",
+          "target": "button:Say this"
+        },
+        {
+          "a": "click",
+          "target": "[data-testid=turn-panel] button[type=submit]"
+        }
+      ],
+      "hold": 1500
+    },
+    {
+      "caption": "The customer answers.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "こちらの口座に振込みをお願いします。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "The customer goes on. The teller assistant reads each turn.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "老後のためにと思って、少し投資を始めたんですよ。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "More of the story comes out.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "LINEで知り合った投資の先生がいてね。利益は出ているんだけど、解除手数料を払わないと引き出せないんですって。それが今日までなの。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "The story: an investment adviser met on LINE who wants a release fee today. The warning signs add up.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "限られた人だけのお話だから、周りには内緒にしてくださいと言われているの。息子にも言っていないのよ。",
+          "settle": true
+        },
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "今日中に払わないと、利益が全部なくなってしまうと言われて。だから息子にも内緒で来たの。",
+          "settle": true,
+          "unlessHigh": true
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "thinking": true
+        }
+      ]
+    },
+    {
+      "caption": "High: pause recommended. The bank's own wording to read to the customer is on the band, and the customer's words are quoted as said.",
+      "do": [
+        {
+          "a": "scroll",
+          "target": "[data-testid=hold-line]"
+        }
+      ],
+      "hold": 5000
+    },
+    {
+      "caption": "The teller decides, not the software: choose the basis for the pause and write down why.",
+      "do": [
+        {
+          "a": "select",
+          "target": "select[aria-label=Basis]",
+          "value": "advance_wishes"
+        },
+        {
+          "a": "type",
+          "target": "textarea[aria-label=Rationale]",
+          "text": "SNS investment: release fee demanded today, told to keep it quiet; advance wishes ask for a wait."
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Place pause. The transfer is held, and the band now says paused.",
+      "do": [
+        {
+          "a": "click",
+          "target": "button:Place pause"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner] .band-state",
+          "text": "/paused/i"
+        }
+      ],
+      "hold": 3500
+    }
+  ]
+}

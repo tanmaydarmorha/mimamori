@@ -8,7 +8,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ORDER = ["split", "small", "genuine", "impostor", "hero-en", "hero"]; // works on a fresh stack: see README
 // `video`: the English footage for the submission video (English-only rule), recorded with --record --clean.
 const VIDEO = ["split", "small", "genuine-en", "impostor-en", "hero-en-full"];
-const KNOWN = [...ORDER, ...VIDEO.filter((id) => !ORDER.includes(id))];
+// One per demo slot and trap, run by name (not part of `all`): see README, "Demo day".
+const SLOTS = [2, 3, 4, 5, 6, 7].flatMap((n) => [`slot${n}-en`, `slot${n}-ja`]);
+const EXTRA = [...SLOTS, "trap-secret-en", "trap-police-neighbour-en", "split-slot7"];
+const KNOWN = [...ORDER, ...VIDEO.filter((id) => !ORDER.includes(id)), ...EXTRA];
 const load = (id) => JSON.parse(fs.readFileSync(path.join(here, "scenarios", `${id}.json`), "utf8"));
 
 const args = process.argv.slice(2);
@@ -18,7 +21,7 @@ const target = args.find((a, i) => !a.startsWith("--") && !(i > 0 && ["--speed",
 
 if (!target) {
   console.log("Scenarios:\n");
-  for (const id of KNOWN) { const s = load(id); console.log(`  ${id.padEnd(9)} ${s.story}${s.needsFresh ? "  [needs --fresh]" : ""}`); }
+  for (const id of KNOWN) { const s = load(id); console.log(`  ${id.padEnd(24)} ${s.story}${s.needsFresh ? "  [needs --fresh]" : ""}`); }
   console.log("\nscripts/demo.sh <scenario|all|video> [--fresh] [--record] [--clean] [--hq] [--speed slow|normal|fast] [--url URL]");
   process.exit(0);
 }
@@ -46,5 +49,5 @@ for (const id of ids) {
     summary.push([id, "FAILED", e.message]);
   }
 }
-if (ids.length > 1) { console.log("\nSummary"); for (const [id, st, note] of summary) console.log(`  ${st.padEnd(8)} ${id.padEnd(9)} ${st === "ok" ? note : ""}`); }
+if (ids.length > 1) { console.log("\nSummary"); for (const [id, st, note] of summary) console.log(`  ${st.padEnd(8)} ${id.padEnd(24)} ${st === "ok" ? note : ""}`); }
 process.exit(summary.some(([, st]) => st === "FAILED") ? 1 : 0);
