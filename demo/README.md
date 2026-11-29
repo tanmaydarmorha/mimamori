@@ -42,7 +42,6 @@ scripts/demo.sh hero --url https://…     # point it at another deployment (not
 | `small` | No friction for small payments: ¥300 to a suspicious account goes straight through. | No |
 | `genuine`, `genuine-en` | No false alarm: a real renovation with a consistent story is not paused. | No, but they pay slot 1's payee (see below) |
 | `trap-secret-en` | No false alarm: a car for a grandchild kept "secret" as a surprise stays below High. | No |
-| `trap-police-neighbour-en` | A contractor the customer has paid before, recommended by a police-officer neighbour: accepted, no case. | No |
 | `impostor`, `impostor-en` | A stranger can't get information by calling back with a wrong code. | No, but they pay slot 1's payee |
 | `hero-en` | The headline flow in English (a language pack, not a rebuild), up to the end of the family call. | No, but it pays slot 1's payee |
 | `hero`, `hero-en-full` | Slot 1, Tanaka, fake police (Japanese / English): alert, teller assistant, pause, family call, freeze, outreach. About 3 min. | Once per stack: it freezes slot 1's payee |
@@ -61,7 +60,7 @@ one runs to the end. The slot, trap and `split-slot7` scenarios are run by name.
 genuine cases can be replayed. Split and small pay the slot's mule, so they use up that slot too: show them on
 the last unused slot.**
 
-- "Genuine cases" means the traps and the form's **Genuine** entries, which pay ordinary companies. The
+- "Genuine cases" means the trap and the form's **Genuine** entries, which pay ordinary companies. The
   `genuine`, `genuine-en`, `impostor`, `impostor-en`, `hero-en` and `small` scenarios pay **slot 1's** mule: run
   them before slot 1's full run, or they are skipped ("payee account was frozen").
 - Of the three Genuine entries, only the car (`car_for_grandchild`) raises an alert and opens a case. The other
