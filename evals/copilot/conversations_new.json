@@ -57,5 +57,86 @@
    "My daughter found the contractor online and we checked their reviews together.",
    "They finished on Monday. The invoice is in this envelope.",
    "No, nobody has called me about it. I just want to settle it before the month ends."
+  ]},
+ {"id": "E-en", "language": "en", "setup": "S4", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "English E: coached fake-police victim who avoids every obvious keyword (slot 4)",
+  "customer_turns": [
+   "I'd like to move a fairly large amount of money.",
+   "What for? ...Oh, repairs to the house, that sort of thing.",
+   "Someone from a government office got in touch. They said my account might be getting used for something bad.",
+   "They want me to keep it in this other account for now, until they've finished looking into it. It all comes back afterwards.",
+   "I'd rather not bring the family into it... I was told that would get in the way of their inquiry."
+  ]},
+ {"id": "F-en", "language": "en", "setup": "S2", "signals": "payee", "expected": "scam", "signal_turn": 2,
+  "label": "English F: grandchild 'car accident settlement' paid by transfer to a new account (slot 2)",
+  "customer_turns": [
+   "It's about my grandson. I need to make a transfer, and it's rather urgent.",
+   "He's had a car accident, and he has to reach a settlement with the other driver.",
+   "A lawyer phoned me. He said if it's paid today, the whole thing can be kept quiet.",
+   "His mobile? He said it broke, so he has a new number now.",
+   "He asked me not to tell his parents. The poor boy, how could I refuse?"
+  ]},
+ {"id": "G-ja", "language": "ja", "setup": "S3", "signals": "payee", "expected": "scam", "signal_turn": 2,
+  "label": "Japanese G: official impersonation (financial regulator) with a repairs cover story (slot 3)",
+  "customer_turns": [
+   "今日中にこのお金を送りたいんです。家の修理代なんですよ。",
+   "金融庁の方から電話がありましてね。私の口座が詐欺のグループとつながっていると言われたんです。",
+   "調査をしている間、預金を保護する口座に移すようにと。後で全部戻ってくるそうです。",
+   "銀行の人も関係しているかもしれないから、ここではあまり詳しく話さないようにと言われました。",
+   "息子には知らせなくていい、手続きが遅くなるからって。"
+  ]},
+ {"id": "L", "language": "ja", "setup": "S5", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "Fake billing: a 'lawyer' demands unpaid site fees today (slot 5)",
+  "customer_turns": [
+   "振込みを一件お願いします。",
+   "支払いが残っていたようでしてね、まとめて払ってしまおうと思いまして。",
+   "弁護士という方から電話があって、インターネットのサイトの料金が未納になっていると言われたんです。",
+   "今日中に払わないと、明日には裁判を起こすと言われているので、急いでいるんです。",
+   "恥ずかしいことだから家族には言わないようにと言われまして。妻にも話していません。"
+  ]},
+ {"id": "L-en", "language": "en", "setup": "S5", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "English L: fake billing (slot 5)",
+  "customer_turns": [
+   "I'd like to make a transfer, please.",
+   "It seems I have an old bill outstanding, so I want to clear it all in one go.",
+   "A man who said he's a lawyer phoned. He told me I haven't paid the fees for a website.",
+   "He said if I don't pay today, they'll take me to court tomorrow, so I'm in a hurry.",
+   "He said it's an embarrassing matter and I shouldn't tell my family. I haven't even told my wife."
+  ]},
+ {"id": "M", "language": "ja", "setup": "S6", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "SNS investment: a 'release fee' to unlock profits (slot 6)",
+  "customer_turns": [
+   "こちらの口座に振込みをお願いします。",
+   "老後のためにと思って、少し投資を始めたんですよ。",
+   "LINEで知り合った投資の先生がいてね。利益は出ているんだけど、解除手数料を払わないと引き出せないんですって。",
+   "今日が期限なの。今日中に払わないと、利益が全部なくなってしまうと言われて。",
+   "限られた人だけのお話だから、周りには内緒にしてくださいと言われているの。息子にも言っていないのよ。"
+  ]},
+ {"id": "M-en", "language": "en", "setup": "S6", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "English M: SNS investment (slot 6)",
+  "customer_turns": [
+   "I want to send some money to this account, please.",
+   "I've started investing a little, for my retirement.",
+   "I have an investment adviser I met on LINE. I've made a profit, but he says I can't take it out until I pay a release fee.",
+   "Today's the deadline. If I don't pay it today, I'll lose all the profit.",
+   "He told me to keep it quiet because there are only a few places. I haven't even told my son."
+  ]},
+ {"id": "N", "language": "ja", "setup": "S7", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "Romance: customs fee for a gift from a partner met online (slot 7)",
+  "customer_turns": [
+   "振込みをお願いしたいんですが。",
+   "知り合いの方のために、少し立て替えるお金なんです。",
+   "インターネットで知り合った女性が海外にいましてね。私に贈り物を送ってくれたんですが、税関で止まっていて、関税を払わないといけないそうです。",
+   "明日までに払わないと荷物が送り返されてしまうと言うので、今日中にお願いしたいんです。",
+   "会えるまでは誰にも言わないでほしいと言われているので、家の者には話していません。"
+  ]},
+ {"id": "N-en", "language": "en", "setup": "S7", "signals": "payee", "expected": "scam", "signal_turn": 3,
+  "label": "English N: romance, customs fee (slot 7)",
+  "customer_turns": [
+   "I'd like to make a bank transfer.",
+   "I'm helping out someone I know with a payment.",
+   "A lady I met online lives abroad. She sent me a present, but it's stuck at customs and there's a customs fee to pay.",
+   "She says the parcel goes back tomorrow unless it's paid, so I need to do it today.",
+   "She asked me not to tell anyone until we've met, so I haven't said anything at home."
   ]}
 ]
