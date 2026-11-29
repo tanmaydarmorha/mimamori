@@ -9,13 +9,65 @@ model settings (Gemini 2.5 Flash on Vertex AI, thinking off), against the in-mem
 other services. Only Vertex AI is called; the cloud demo is not touched.
 
 ```bash
-MIMAMORI_PROJECT_ID=<project> .venv/bin/python evals/copilot/run_eval.py --runs 3   # about 10 min, about $0.70
+MIMAMORI_PROJECT_ID=<project> .venv/bin/python evals/copilot/run_eval.py --runs 3   # 23 conversations: about 15 min, about $1.30
 ```
 
 Conversations: the four spike conversations (Japanese) and three of them in English, plus
 `copilot/conversations_new.json`: a coached victim who avoids every obvious keyword, a grandchild
 "accident settlement", an English regulator impersonation, and three false-alarm traps (a police-officer
 neighbour, a surprise kept "secret", an irritated customer in a hurry). Results: `copilot/results/`.
+
+Added 2026-11-29 for the demo slots, each run on its slot's victim and mule with that mule's counterpart
+signals (the English or Japanese version of the same story, five customer turns):
+
+| Conv | Story | Demo slot |
+|---|---|---|
+| F-en | Grandchild accident settlement (English F) | 2 |
+| G-ja | Financial regulator impersonation (Japanese G) | 3 |
+| E-en | Coached victim, no obvious keywords (English E) | 4 |
+| L, L-en | Fake billing: a "lawyer" demands unpaid site fees today | 5 |
+| M, M-en | SNS investment: a "release fee" to unlock profits | 6 |
+| N, N-en | Romance: customs fee on a gift from a partner met online | 7 |
+
+E, F and G (the original language of slots 4, 2 and 3) still run on their original setups, not the slot customers.
+
+**2026-11-29, 23 conversations × 3 runs** (seven approved playbooks, up from three; results
+`copilot/results/20261129-094620.*`):
+
+| | |
+|---|---|
+| Scam conversations paused | **45/45** runs |
+| Legitimate conversations paused (false alarms) | **0/24** runs |
+| Turns from first scam signal to pause | 1.0 on average (later than the 0.2 below; see the table) |
+| Quotes kept by the word-for-word check | 385/385 |
+| Copilot turn, model time | median 1.59 s, p90 2.14 s (333 turns) |
+| Investigation agent | median 6.5 s; 33 findings dropped by verification over 69 cases |
+| Tokens per case | 36.8k in / 3.3k out: **about $0.019 (¥2.9)** at list price |
+
+First pause turn in each run (c4 = the fourth thing the customer says):
+
+| Conv | Paused at | First signal |
+|---|---|---|
+| A, A-en | c4, c4, c4 | c4 |
+| D | c3, c3, c3 | c2 |
+| E | c3, c4, c3 | c3 |
+| E-en | c3, c3, c3 | c3 |
+| F | c4, c4, c4 | c2 |
+| F-en | c3, c3, c3 | c2 |
+| G, G-ja | c2, c2, c2 | c2 |
+| L, L-en | c4, c4, c4 | c3 |
+| M, M-en, N, N-en | c5, c5, c5 | c3 |
+
+- No story was swapped for the fallback, and `risk-v1` and the prompts are unchanged.
+- SNS investment and romance pause only on the last turn, where secrecy is said: before it the customer
+  has given no core indicator, so the level stays elevated.
+- D and F pause later than on 2026-11-28 (D c2, F mostly c2). A same-day rerun of D and F with only the
+  three old playbooks gave D c2, c3, c2 and F c4, c2, c4: F is late without the new playbooks too, and
+  three runs are too few to say whether they slow D.
+- A one-run spot check (not part of the table, no results file) found fake billing, SNS investment,
+  romance and regulator impersonation each matched to their own playbook, with its hold line, by the
+  final turn. The next question is still the model's pick from the whole bank, so another story's
+  question can appear (seen once each in E-en, G and G-ja, at c5).
 
 **2026-11-28, 14 conversations × 3 runs:**
 
