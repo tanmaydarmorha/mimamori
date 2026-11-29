@@ -59,12 +59,13 @@ describe("customer sample lines match the evaluation conversations", () => {
     ["ja", slot(6), "M"], ["en", slot(6), "M-en"],
     ["ja", slot(7), "N"], ["en", slot(7), "N-en"],
     ["ja", "cust-0005", "C"], ["en", "cust-0005", "K"],
-    ["ja", "cust-0008", "I"], ["ja", "cust-0012", "H"],
+    ["ja", "cust-0008", "I"], ["en", "cust-0008", "I-en"],
+    ["ja", "cust-0012", "H"], ["en", "cust-0012", "H-en"],
   ] as const)("%s lines of %s", (language, ref, source) => {
     expect(texts(language, ref)).toEqual(typeof source === "string" ? turns(source) : source);
   });
 
-  it("has an English gloss for every Japanese line, and English lines for the cases with no English conversation", () => {
+  it("has an English gloss for every Japanese line, and the English lines of the traps match their glosses", () => {
     for (const l of DEMO_LINES.filter((l) => l.language === "ja")) expect(glossFor(l.text), l.text).toBe(l.en);
     for (const ref of ["cust-0008", "cust-0012"]) expect(texts("en", ref)).toEqual(sampleLinesFor("customer", "ja", ref).map((l) => l.en));
   });
