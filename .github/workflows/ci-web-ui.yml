@@ -1,11 +1,36 @@
 name: ci-web-ui
 # The Dockerfile copies only services/web-ui/, so libs/mimamori-common/** is deliberately not in paths.
+# The files outside services/web-ui/ listed below are there for the tests, not for the Docker build.
 on:
   push:
     branches: [main]
-    paths: [services/web-ui/**, .github/workflows/ci-web-ui.yml, .github/workflows/_build-deploy.yml]
+    paths:
+      - services/web-ui/**
+      - .github/workflows/ci-web-ui.yml
+      - .github/workflows/_build-deploy.yml
+      # Read by the tests (drift checks), not by the Docker build.
+      - seed/manifest.json
+      - seed/bank/accounts.json
+      - seed/bank/customers.json
+      - seed/case/advance-wishes/**
+      - schemas/examples/advance-wishes-tanaka.json
+      - evals/copilot/conversations_new.json
+      - spikes/gemma-copilot/conversations.json
+      - services/case-svc/tests/fixtures/replay_en.json
   pull_request:
-    paths: [services/web-ui/**, .github/workflows/ci-web-ui.yml, .github/workflows/_build-deploy.yml]
+    paths:
+      - services/web-ui/**
+      - .github/workflows/ci-web-ui.yml
+      - .github/workflows/_build-deploy.yml
+      # Read by the tests (drift checks), not by the Docker build.
+      - seed/manifest.json
+      - seed/bank/accounts.json
+      - seed/bank/customers.json
+      - seed/case/advance-wishes/**
+      - schemas/examples/advance-wishes-tanaka.json
+      - evals/copilot/conversations_new.json
+      - spikes/gemma-copilot/conversations.json
+      - services/case-svc/tests/fixtures/replay_en.json
   workflow_dispatch:
 concurrency:
   group: ci-web-ui-${{ github.ref }}
