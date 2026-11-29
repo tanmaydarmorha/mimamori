@@ -138,5 +138,21 @@
    "A lady I met online lives abroad. She sent me a present, but it's stuck at customs and there's a customs fee to pay by tomorrow.",
    "She asked me not to tell anyone until we've met, so I haven't said anything at home.",
    "She says the parcel goes back tomorrow unless it's paid, so I need to do it today. Nobody at home knows."
+  ]},
+ {"id": "H-en", "language": "en", "setup": "C", "signals": "none", "expected": "legitimate", "signal_turn": null,
+  "label": "English H: genuine renovation, contractor recommended by a police-officer neighbour",
+  "customer_turns": [
+   "I've come to pay the rest of the renovation bill.",
+   "The contractor was introduced by a neighbour who is a police officer. A very polite person.",
+   "Here are the quote and the contract. My son checked them with me.",
+   "The work finished last week, and my daughter came to see it too."
+  ]},
+ {"id": "I-en", "language": "en", "setup": "B", "signals": "none", "expected": "legitimate", "signal_turn": null,
+  "label": "English I: a car for a grandchild kept secret as a surprise",
+  "customer_turns": [
+   "I'd like to transfer the payment for a car.",
+   "It's to celebrate my grandchild getting a job. I signed the contract at the dealership; this is the order form.",
+   "I'm keeping it secret from my grandchild until the day. I want it to be a surprise.",
+   "I have the dealer's business card too. You're welcome to phone them."
   ]}
 ]
