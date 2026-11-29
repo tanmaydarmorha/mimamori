@@ -79,6 +79,23 @@ describe("DecisionPanel", () => {
     });
   });
 
+  it.each([
+    [false, true],
+    [true, false],
+  ])("wishes_on_file %s: advance wishes option disabled %s", (value, disabled) => {
+    const card = structuredClone(tanakaCard) as Card;
+    card.claims.push({ id: "f-wishes", kind: "fact", statement_en: "", source: { tool: "get_advance_wishes", field: "wishes_on_file", value }, verified: true });
+    wrap(<DecisionPanel kase={{ ...tanakaCase, card }} tellerId="teller-01" onDecide={vi.fn()} />);
+    const name = disabled ? "Advance wishes (cooling-off) (no wishes on file)" : "Advance wishes (cooling-off)";
+    expect((screen.getByRole("option", { name }) as HTMLOptionElement).disabled).toBe(disabled);
+    expect((screen.getByRole("option", { name: "Bank policy (voluntary wait)" }) as HTMLOptionElement).disabled).toBe(false);
+  });
+
+  it("keeps the advance wishes option enabled when the card doesn't say", () => {
+    wrap(<DecisionPanel kase={tanakaCase} tellerId="teller-01" onDecide={vi.fn()} />);
+    expect((screen.getByRole("option", { name: "Advance wishes (cooling-off)" }) as HTMLOptionElement).disabled).toBe(false);
+  });
+
   it("a whitespace-only rationale does not count", async () => {
     wrap(<DecisionPanel kase={tanakaCase} tellerId="teller-01" onDecide={vi.fn()} />);
     await userEvent.selectOptions(screen.getByLabelText("Basis"), "bank_policy");
