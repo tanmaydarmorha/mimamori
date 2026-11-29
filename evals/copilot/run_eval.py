@@ -38,7 +38,10 @@ from case_svc_testkit import DEMO_NOW, HERO_SIGNALS, REPLAYS, SCENARIOS, STAFF, 
 
 HERE = Path(__file__).parent
 SLOTS = {f"S{s['slot']}": s for s in manifest()["slots"]}  # the demo slots: the slot's victim paying the slot's mule
+POLICE = next(s for s in manifest()["legit_scenarios"] if s["id"] == "police_neighbour_contractor")
 SETUPS = {**SCENARIOS,
+          "H2": dict(customer_ref=POLICE["customer_ref"], account_id=POLICE["account_id"], payee_account=POLICE["payee_account_id"],
+                     amount=POLICE["amount_jpy"]),
           **{key: dict(customer_ref=s["customer_ref"], account_id=s["account_id"], payee_account=s["payee_account_id"],
                        amount=s["amount_jpy"]) for key, s in SLOTS.items()},
           "D_transfer": dict(customer_ref="cust-0010", account_id="acct-0010", payee_account="acct-mule-0001", amount=2_000_000)}
@@ -109,7 +112,7 @@ def make_env(model) -> tuple[Env, TestClient]:
                       scoring_transport=scoring.transport, conversation_transport=conv.transport)
     client = TestClient(create_case_app(deps))
     client.__enter__()
-    for ref in dict.fromkeys(["cust-tanaka-0001", "cust-0005", "cust-0008", "cust-0010",
+    for ref in dict.fromkeys(["cust-tanaka-0001", "cust-0005", "cust-0008", "cust-0010", POLICE["customer_ref"],
                               *(s["customer_ref"] for s in SLOTS.values())]):
         deps.store.repo.put_baseline(ref, compute_baseline(bank, ref).model_dump(mode="json"))
     return Env(client, deps, bank, conv, scoring, model, model), client

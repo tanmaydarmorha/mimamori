@@ -73,6 +73,11 @@ First pause turn in each run (c4 = the fourth thing the customer says):
   final turn. The next question is still the model's pick from the whole bank, so another story's
   question can appear (seen once each in E-en, G and G-ja, at c5).
 
+**2026-11-29, the police-neighbour trap as a first payment × 3 runs** (`H2`, `H2-en`: `cust-0012` paying
+the contractor never paid before, `acct-co-0004`; no opening signals, as in `H`): **0/6** runs paused and
+none reached High. H2-en stayed Elevated; H2 was Elevated and ended Low at c4 in 2 of 3 runs. 9/9 quotes
+kept, about $0.019 per case (`copilot/results/20261129-115026.*`).
+
 **2026-11-29, the English trap lines × 3 runs** (`H-en` police-officer neighbour, `I-en` car kept
 secret: the lines the demo's sample buttons say): **0/6** runs paused, every turn stayed Elevated,
 14/14 quotes kept, about $0.018 per case (`copilot/results/20261129-103733.*`).
