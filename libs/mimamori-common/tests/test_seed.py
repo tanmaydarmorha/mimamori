@@ -119,7 +119,8 @@ def test_playbooks_respect_the_date_split_and_only_approved_are_served():
     load_all(Settings())
     repo = open_intel_repo()
     assert {p["id"] for p in repo.list_playbooks("approved")} == {
-        "pb.fake_police.safe_account", "pb.relative_in_trouble.callback_collector", "pb.gold_bullion.phone_instructed"}
+        "pb.fake_police.safe_account", "pb.relative_in_trouble.callback_collector", "pb.gold_bullion.phone_instructed",
+        "pb.other_scam.fake_billing", "pb.other_scam.sns_investment", "pb.other_scam.romance", "pb.other_scam.regulator_impersonation"}
     assert [p["id"] for p in repo.list_playbooks("pending")] == ["pb.other_scam.fee_sms"]
     assert repo.get_question_bank("general")["status"] == "approved"
 
