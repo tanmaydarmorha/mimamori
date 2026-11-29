@@ -10,7 +10,7 @@ const ORDER = ["split", "small", "genuine", "impostor", "hero-en", "hero"]; // w
 const VIDEO = ["split", "small", "genuine-en", "impostor-en", "hero-en-full"];
 // One per demo slot and trap, run by name (not part of `all`): see README, "Demo day".
 const SLOTS = [2, 3, 4, 5, 6, 7].flatMap((n) => [`slot${n}-en`, `slot${n}-ja`]);
-const EXTRA = [...SLOTS, "trap-secret-en", "trap-police-neighbour-en", "split-slot7"];
+const EXTRA = [...SLOTS, "trap-secret-en", "trap-police-neighbour-en", "trap-police-neighbour-ja", "split-slot7"];
 const KNOWN = [...ORDER, ...VIDEO.filter((id) => !ORDER.includes(id)), ...EXTRA];
 const load = (id) => JSON.parse(fs.readFileSync(path.join(here, "scenarios", `${id}.json`), "utf8"));
 

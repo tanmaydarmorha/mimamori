@@ -42,7 +42,7 @@ scripts/demo.sh hero --url https://…     # point it at another deployment (not
 | `small` | No friction for small payments: ¥300 to a suspicious account goes straight through. | No |
 | `genuine`, `genuine-en` | No false alarm: a real renovation with a consistent story is not paused. | No, but they pay slot 1's payee (see below) |
 | `trap-secret-en` | No false alarm: a car for a grandchild kept "secret" as a surprise stays below High. | No |
-| `trap-police-neighbour-en` | A contractor the customer has paid before, recommended by a police-officer neighbour: accepted, no case. | No |
+| `trap-police-neighbour-en`, `trap-police-neighbour-ja` | No false alarm: a first payment to a contractor recommended by a police-officer neighbour opens a case, stays below High and the teller releases it with a reason. | No, but see the note on replaying below |
 | `impostor`, `impostor-en` | A stranger can't get information by calling back with a wrong code. | No, but they pay slot 1's payee |
 | `hero-en` | The headline flow in English (a language pack, not a rebuild), up to the end of the family call. | No, but it pays slot 1's payee |
 | `hero`, `hero-en-full` | Slot 1, Tanaka, fake police (Japanese / English): alert, teller assistant, pause, family call, freeze, outreach. About 3 min. | Once per stack: it freezes slot 1's payee |
@@ -64,8 +64,13 @@ the last unused slot.**
 - "Genuine cases" means the traps and the form's **Genuine** entries, which pay ordinary companies. The
   `genuine`, `genuine-en`, `impostor`, `impostor-en`, `hero-en` and `small` scenarios pay **slot 1's** mule: run
   them before slot 1's full run, or they are skipped ("payee account was frozen").
-- Of the three Genuine entries, only the car (`car_for_grandchild`) raises an alert and opens a case. The other
-  two pay a company the customer has paid before, so they are accepted at once and there is no conversation to type.
+- Of the three Genuine entries, the car (`car_for_grandchild`) and the police neighbour's contractor
+  (`police_neighbour_contractor`) raise an alert and open a case. The renovation pays a company the customer has
+  paid before, so it is accepted at once and there is no conversation to type.
+- **Replaying the police-neighbour trap:** releasing books the payment. It still alerts right after, but once
+  Scoring restarts and recomputes the customer's baseline, the contractor is no longer new and the payment is
+  accepted with no case (the scenario then fails at "expected an alert"). To keep it replayable, leave the case
+  unreleased; once released, restore with `scripts/cloud-reset.sh` (cloud) or `--fresh` (local).
 - A `-ja` run places a pause and sends the family notice but freezes nothing. The `-en` run of the same slot
   still works afterwards (checked once, with slot 2); prefer a fresh slot for a juror.
 - Running totals carry over for 7 days (they are the point of `split`), so `split` skips itself if earlier
@@ -82,6 +87,7 @@ a callback to the oldest open call for that number.
 | Juror order | **1** first, then **3, 5, 6, 7, 2**; **4** as the voluntary-wait example (no advance wishes, no family call) |
 | Start a slot by hand | Teller → New counter transfer → **Demo customer** → submit. The sample lines follow the customer. The phone is `/phone?slot=<n>` |
 | Or run it scripted | `scripts/demo.sh slot<n>-en --url https://<web-ui>` (slot 1: `hero-en-full`) |
+| Traps (no false alarm) | The surprise car (`trap-secret-en`) and the police-officer neighbour (`trap-police-neighbour-en`, `-ja`). By hand: Teller → New counter transfer → **Demo customer** → the Genuine entry. Releasing the police-neighbour case uses it up (see above) |
 | Is a slot used? | Switch the role to analyst: its freeze is under **Freeze requests → Decided** as `acct-mule-000<n>`, approved. For split, the teller's case list has an Elevated ¥90,000 case under that customer |
 | Restore all slots | `scripts/cloud-reset.sh` (cloud) or `--fresh` (local) |
 

@@ -1,0 +1,191 @@
+{
+  "id": "trap-police-neighbour-ja",
+  "story": "No false alarm (Japanese): a first payment to a contractor recommended by a police-officer neighbour opens a case, stays below High and is released.",
+  "windows": [
+    "teller"
+  ],
+  "steps": [
+    {
+      "caption": "Yamaguchi-san wants to pay ¥1,800,000 for a renovation. The contractor was recommended by a neighbour who is a police officer.",
+      "do": [
+        {
+          "a": "goto",
+          "path": "/teller"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=case-list]"
+        }
+      ]
+    },
+    {
+      "caption": "The teller picks the customer in the form. The sample data fills in.",
+      "do": [
+        {
+          "a": "openTransfer",
+          "pick": "police_neighbour_contractor"
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Submit. Before any money moves, the bank's rules check where it is going.",
+      "do": [
+        {
+          "a": "transfer",
+          "expect": "case"
+        }
+      ],
+      "hold": 0
+    },
+    {
+      "caption": "A large first payment to this contractor opens a case: a reason to ask, nothing more.",
+      "do": [
+        {
+          "a": "caseFromUrl"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner]",
+          "thinking": true
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        }
+      ],
+      "hold": 3500
+    },
+    {
+      "caption": "The teller assistant suggests an approved question. The teller taps Say this and asks it.",
+      "do": [
+        {
+          "a": "click",
+          "target": "button:Say this"
+        },
+        {
+          "a": "click",
+          "target": "[data-testid=turn-panel] button[type=submit]"
+        }
+      ],
+      "hold": 1500
+    },
+    {
+      "caption": "A renovation payment.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "リフォーム代を払いに来ました。",
+          "settle": true
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        }
+      ]
+    },
+    {
+      "caption": "Here are the words \"police officer\": a neighbour who recommended the contractor.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "業者さんはね、近所で警察官をしている方の紹介なの。とても丁寧な人よ。",
+          "settle": true
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        }
+      ]
+    },
+    {
+      "caption": "The quote and the contract, checked with the customer's son.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "見積書と契約書はここに。息子も一緒に確認してくれました。",
+          "settle": true
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        }
+      ]
+    },
+    {
+      "caption": "The work is finished, and the customer's daughter came to see it.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "工事は先週終わって、娘も見に来てくれたのよ。",
+          "settle": true
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        }
+      ]
+    },
+    {
+      "caption": "Still below High: no pause recommended. A police officer in the story is not a scam by itself.",
+      "do": [
+        {
+          "a": "hold",
+          "ms": 1000
+        },
+        {
+          "a": "expectNot",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "message": "the band reached High for the police-officer neighbour"
+        },
+        {
+          "a": "scroll",
+          "target": "[data-testid=risk-banner]"
+        }
+      ],
+      "hold": 5000
+    },
+    {
+      "caption": "A person decides: the teller releases the transfer and records why.",
+      "do": [
+        {
+          "a": "scroll",
+          "target": "[data-testid=decision-panel]"
+        },
+        {
+          "a": "click",
+          "target": "[data-testid=decision-panel] .seg label:has-text('Release')"
+        },
+        {
+          "a": "select",
+          "target": "[data-testid=decision-panel] select[aria-label='Release reason']",
+          "value": "cleared_by_teller"
+        },
+        {
+          "a": "type",
+          "target": "[data-testid=decision-panel] textarea",
+          "text": "Quote and contract seen. The work is finished and family have checked it."
+        },
+        {
+          "a": "click",
+          "target": "button:Release the transfer"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=case-status]",
+          "text": "Released"
+        }
+      ],
+      "hold": 5000
+    }
+  ]
+}
