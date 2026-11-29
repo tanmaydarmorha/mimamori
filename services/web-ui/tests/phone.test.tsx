@@ -91,11 +91,11 @@ describe("simulated phone", () => {
     ws.push({ type: "say", language: "ja", text: "こちらは自動音声のアシスタントです。" });
     await screen.findByText(/自動音声のアシスタント/);
     expect(screen.getByRole("group", { name: "language" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "娘: 母は大丈夫?" }));
+    await userEvent.click(screen.getByRole("button", { name: "ご家族: 無事ですか?" }));
     expect(screen.getByLabelText("通話の発言")).toHaveValue("母は大丈夫ですか？");
     expect(ws.sent).toHaveLength(1); // only the callback
     await userEvent.click(screen.getByRole("button", { name: "EN" }));
-    expect(screen.getByRole("button", { name: "Daughter: is my mother safe?" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Family: are they safe?" })).toBeInTheDocument();
   });
 
   it("shows the notice text and, in English mode, its gloss; an English call shows no gloss", async () => {
@@ -165,9 +165,9 @@ describe("simulated phone", () => {
     ws.push({ type: "verification", ok: true });
     ws.push({ type: "say", language: "en", text: "This is an automated voice assistant." });
     await screen.findByText("This is an automated voice assistant.");
-    await userEvent.click(screen.getByRole("button", { name: "Daughter: how much?" }));
+    await userEvent.click(screen.getByRole("button", { name: "Family: how much?" }));
     expect(screen.getByLabelText("Call speech")).toHaveValue("How much is the transfer?");
-    expect(screen.queryByRole("button", { name: "Daughter: what happened?" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Daughter: is my mother safe?" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Family: what happened?" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Family: are they safe?" })).toBeInTheDocument();
   });
 });

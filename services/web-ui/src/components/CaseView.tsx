@@ -117,6 +117,7 @@ export function CaseView({ caseId }: { caseId: string }) {
           <TurnPanel
             caseId={caseId}
             transcript={kase.transcript}
+            customerRef={kase.customer_ref}
             language={language}
             prefill={prefill}
             speechOn={config.speech === "cloud"}
