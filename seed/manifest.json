@@ -68,8 +68,6 @@
       "amount_jpy": 3000000,
       "payee_name_kana": "カ）ミライケンセツ",
       "payee_account_id": "acct-mule-0001",
-      "split_payee_account_id": "acct-split-0001",
-      "split_payee_name_kana": "コウノ マサト",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819012345678",
       "mule_prior_payers": [
@@ -121,8 +119,6 @@
       "amount_jpy": 2000000,
       "payee_name_kana": "ミナト ホウムジムショ",
       "payee_account_id": "acct-mule-0002",
-      "split_payee_account_id": "acct-split-0002",
-      "split_payee_name_kana": "ハセガワ ミキ",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819055550002",
       "mule_prior_payers": [
@@ -168,8 +164,6 @@
       "amount_jpy": 4500000,
       "payee_name_kana": "カ）セイワアセットカンリ",
       "payee_account_id": "acct-mule-0003",
-      "split_payee_account_id": "acct-split-0003",
-      "split_payee_name_kana": "ユ）ノダショウテン",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819055550003",
       "mule_prior_payers": [
@@ -221,39 +215,37 @@
       "amount_jpy": 2800000,
       "payee_name_kana": "カ）アオバリフォーム",
       "payee_account_id": "acct-mule-0004",
-      "split_payee_account_id": "acct-split-0004",
-      "split_payee_name_kana": "カ）ヒノデサービス",
       "has_wishes": false,
       "trusted_contact_phone_e164": null,
       "mule_prior_payers": [
         {
           "customer_ref": "cust-0004",
           "account_id": "acct-0004",
-          "amount_jpy": 1500000,
+          "amount_jpy": 700000,
           "paid_on": "2026-11-30"
         },
         {
           "customer_ref": "cust-0013",
           "account_id": "acct-0013",
-          "amount_jpy": 450000,
+          "amount_jpy": 1250000,
           "paid_on": "2026-11-30"
         },
         {
           "customer_ref": "cust-0016",
           "account_id": "acct-0016",
-          "amount_jpy": 1400000,
+          "amount_jpy": 1150000,
           "paid_on": "2026-12-03"
         },
         {
           "customer_ref": "cust-0035",
           "account_id": "acct-0035",
-          "amount_jpy": 1400000,
+          "amount_jpy": 850000,
           "paid_on": "2026-12-03"
         },
         {
           "customer_ref": "cust-0056",
           "account_id": "acct-0056",
-          "amount_jpy": 650000,
+          "amount_jpy": 1500000,
           "paid_on": "2026-12-03"
         }
       ]
@@ -268,8 +260,6 @@
       "amount_jpy": 1500000,
       "payee_name_kana": "ユ）サイケンカンリセンター",
       "payee_account_id": "acct-mule-0005",
-      "split_payee_account_id": "acct-split-0005",
-      "split_payee_name_kana": "ウエダ ショウタ",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819055550005",
       "mule_prior_payers": [
@@ -315,8 +305,6 @@
       "amount_jpy": 3500000,
       "payee_name_kana": "カ）グローバルトレードジャパン",
       "payee_account_id": "acct-mule-0006",
-      "split_payee_account_id": "acct-split-0006",
-      "split_payee_name_kana": "マルヤマ リエ",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819055550006",
       "mule_prior_payers": [
@@ -368,8 +356,6 @@
       "amount_jpy": 1200000,
       "payee_name_kana": "カ）カイガイユソウサービス",
       "payee_account_id": "acct-mule-0007",
-      "split_payee_account_id": "acct-split-0007",
-      "split_payee_name_kana": "ユ）ミヤケショウカイ",
       "has_wishes": true,
       "trusted_contact_phone_e164": "+819055550007",
       "mule_prior_payers": [
@@ -446,8 +432,8 @@
     }
   ],
   "counts": {
-    "customers": 80,
-    "accounts": 80,
+    "customers": 73,
+    "accounts": 73,
     "transactions": 8772,
     "ordinary_customers": 56
   },

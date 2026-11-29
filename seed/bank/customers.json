@@ -427,20 +427,6 @@
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {
-"customer_ref":"cust-split-0001",
-"display_name_ja":"コウノ マサト",
-"display_name_kana":"コウノ マサト",
-"tenure_years":5,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
-"customer_ref":"cust-split-0002",
-"display_name_ja":"長谷川 美樹",
-"display_name_kana":"ハセガワ ミキ",
-"tenure_years":7,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
 "customer_ref":"cust-slot2-0001",
 "display_name_ja":"鈴木 文子",
 "display_name_kana":"スズキ フミコ",
@@ -452,13 +438,6 @@
 "display_name_ja":"ミナト法務事務所",
 "display_name_kana":"ミナト ホウムジムショ",
 "tenure_years":0,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
-"customer_ref":"cust-split-0003",
-"display_name_ja":"有限会社ノダ商店",
-"display_name_kana":"ユ）ノダショウテン",
-"tenure_years":11,
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {
@@ -476,13 +455,6 @@
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {
-"customer_ref":"cust-split-0004",
-"display_name_ja":"株式会社ヒノデサービス",
-"display_name_kana":"カ）ヒノデサービス",
-"tenure_years":8,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
 "customer_ref":"cust-slot4-0001",
 "display_name_ja":"遠藤 澄子",
 "display_name_kana":"エンドウ スミコ",
@@ -494,13 +466,6 @@
 "display_name_ja":"株式会社アオバリフォーム",
 "display_name_kana":"カ）アオバリフォーム",
 "tenure_years":0,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
-"customer_ref":"cust-split-0005",
-"display_name_ja":"上田 翔太",
-"display_name_kana":"ウエダ ショウタ",
-"tenure_years":4,
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {
@@ -518,13 +483,6 @@
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {
-"customer_ref":"cust-split-0006",
-"display_name_ja":"丸山 理恵",
-"display_name_kana":"マルヤマ リエ",
-"tenure_years":6,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
 "customer_ref":"cust-slot6-0001",
 "display_name_ja":"西村 弘子",
 "display_name_kana":"ニシムラ ヒロコ",
@@ -536,13 +494,6 @@
 "display_name_ja":"株式会社グローバルトレードジャパン",
 "display_name_kana":"カ）グローバルトレードジャパン",
 "tenure_years":0,
-"branch_name_ja":"サンプル銀行 駅前支店"
-},
-{
-"customer_ref":"cust-split-0007",
-"display_name_ja":"有限会社ミヤケ商会",
-"display_name_kana":"ユ）ミヤケショウカイ",
-"tenure_years":13,
 "branch_name_ja":"サンプル銀行 駅前支店"
 },
 {

@@ -549,29 +549,11 @@
 "status":"active"
 },
 {
-"account_id":"acct-split-0001",
-"customer_ref":"cust-split-0001",
-"holder_name_kana":"コウノ マサト",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2021-05-01",
-"balance_jpy":3900000,
-"status":"active"
-},
-{
-"account_id":"acct-split-0002",
-"customer_ref":"cust-split-0002",
-"holder_name_kana":"ハセガワ ミキ",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2019-08-01",
-"balance_jpy":800000,
-"status":"active"
-},
-{
 "account_id":"acct-slot2-0001",
 "customer_ref":"cust-slot2-0001",
 "holder_name_kana":"スズキ フミコ",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2008-02-01",
+"opened_on":"2008-09-01",
 "balance_jpy":5300000,
 "status":"active"
 },
@@ -585,20 +567,11 @@
 "status":"active"
 },
 {
-"account_id":"acct-split-0003",
-"customer_ref":"cust-split-0003",
-"holder_name_kana":"ユ）ノダショウテン",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2015-03-01",
-"balance_jpy":1100000,
-"status":"active"
-},
-{
 "account_id":"acct-slot3-0001",
 "customer_ref":"cust-slot3-0001",
 "holder_name_kana":"コンドウ ヨシオ",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2002-06-01",
+"opened_on":"2002-02-01",
 "balance_jpy":9800000,
 "status":"active"
 },
@@ -612,20 +585,11 @@
 "status":"active"
 },
 {
-"account_id":"acct-split-0004",
-"customer_ref":"cust-split-0004",
-"holder_name_kana":"カ）ヒノデサービス",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2018-11-01",
-"balance_jpy":800000,
-"status":"active"
-},
-{
 "account_id":"acct-slot4-0001",
 "customer_ref":"cust-slot4-0001",
 "holder_name_kana":"エンドウ スミコ",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2011-06-01",
+"opened_on":"2011-01-01",
 "balance_jpy":6100000,
 "status":"active"
 },
@@ -635,16 +599,7 @@
 "holder_name_kana":"カ）アオバリフォーム",
 "branch_name_ja":"サンプル銀行 駅前支店",
 "opened_on":"2026-11-30",
-"balance_jpy":5400000,
-"status":"active"
-},
-{
-"account_id":"acct-split-0005",
-"customer_ref":"cust-split-0005",
-"holder_name_kana":"ウエダ ショウタ",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2022-04-01",
-"balance_jpy":1800000,
+"balance_jpy":5450000,
 "status":"active"
 },
 {
@@ -652,7 +607,7 @@
 "customer_ref":"cust-slot5-0001",
 "holder_name_kana":"アオキ マサル",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2015-03-01",
+"opened_on":"2015-11-01",
 "balance_jpy":3900000,
 "status":"active"
 },
@@ -666,20 +621,11 @@
 "status":"active"
 },
 {
-"account_id":"acct-split-0006",
-"customer_ref":"cust-split-0006",
-"holder_name_kana":"マルヤマ リエ",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2020-02-01",
-"balance_jpy":1600000,
-"status":"active"
-},
-{
 "account_id":"acct-slot6-0001",
 "customer_ref":"cust-slot6-0001",
 "holder_name_kana":"ニシムラ ヒロコ",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2006-10-01",
+"opened_on":"2006-03-01",
 "balance_jpy":8200000,
 "status":"active"
 },
@@ -693,20 +639,11 @@
 "status":"active"
 },
 {
-"account_id":"acct-split-0007",
-"customer_ref":"cust-split-0007",
-"holder_name_kana":"ユ）ミヤケショウカイ",
-"branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2013-07-01",
-"balance_jpy":3600000,
-"status":"active"
-},
-{
 "account_id":"acct-slot7-0001",
 "customer_ref":"cust-slot7-0001",
 "holder_name_kana":"フクダ アキラ",
 "branch_name_ja":"サンプル銀行 駅前支店",
-"opened_on":"2013-06-01",
+"opened_on":"2013-08-01",
 "balance_jpy":4400000,
 "status":"active"
 },

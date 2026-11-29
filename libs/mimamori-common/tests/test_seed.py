@@ -58,11 +58,11 @@ def test_seeded_wishes_validate_and_load():
     assert wishes["cooling_off"]["minimum_hours"] == 4 and wishes["outbound_notice_consent"] is True
 
 
-def test_seven_slots_with_their_own_victim_mule_and_split_payee():
+def test_seven_slots_with_their_own_victim_and_mule():
     data = load_bank_data()
     slots = manifest()["slots"]
     assert [s["slot"] for s in slots] == [1, 2, 3, 4, 5, 6, 7]
-    for key in ("story", "customer_ref", "account_id", "payee_account_id", "split_payee_account_id", "trusted_contact_phone_e164"):
+    for key in ("story", "customer_ref", "account_id", "payee_account_id", "trusted_contact_phone_e164"):
         values = [s[key] for s in slots if s[key] is not None]
         assert len(values) == len(set(values)), key
     for ids in ([c.customer_ref for c in data.customers], [a.account_id for a in data.accounts], [t.txn_id for t in data.transactions]):
@@ -84,11 +84,6 @@ def test_seven_slots_with_their_own_victim_mule_and_split_payee():
         assert not payers & excluded
         assert all(t.kind == "transfer_in" and DEMO - timedelta(days=7) <= t.booked_at < DEMO.replace(hour=0, minute=0) for t in incoming)
         assert mule.balance_jpy == sum(t.amount_jpy for t in incoming)
-        split = accounts[s["split_payee_account_id"]]
-        assert split.holder_name_kana == s["split_payee_name_kana"]
-        assert (DEMO.date() - date.fromisoformat(split.opened_on)).days >= 365
-        assert not [t for t in data.transactions if t.booked_at > DEMO - timedelta(days=7)
-                    and split.account_id in (t.account_id, t.counterparty_account_id)]
 
 
 def test_slot_one_is_the_hero():

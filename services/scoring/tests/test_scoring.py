@@ -182,11 +182,9 @@ async def test_no_ordinary_customer_alerts_when_their_last_14_days_are_replayed(
 SLOTS = manifest()["slots"]
 
 
-def slot_body(slot: dict, transfer_id: str, *, split: bool = False, **kw) -> dict:
-    prefix = "split_payee" if split else "payee"
-    name = slot["split_payee_name_kana"] if split else slot["payee_name_kana"]
+def slot_body(slot: dict, transfer_id: str, **kw) -> dict:
     return score_body(transfer_id=transfer_id, customer_ref=slot["customer_ref"], account_id=slot["account_id"],
-                      payee={"name_kana": name, "relation": "same_bank", "account_id": slot[f"{prefix}_account_id"]}, **kw)
+                      payee={"name_kana": slot["payee_name_kana"], "relation": "same_bank", "account_id": slot["payee_account_id"]}, **kw)
 
 
 @pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])
@@ -199,10 +197,28 @@ async def test_every_slot_transfer_alerts_and_opens_a_case(harness, slot):
     assert [o.customer_ref for o in harness.case_svc.opened] == [slot["customer_ref"]]
 
 
+@pytest.mark.parametrize("after_small", [False, True], ids=["fresh", "after_300"])
 @pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])
-async def test_every_slot_first_90k_to_its_split_payee_is_accepted(harness, slot):
-    out = (await harness.client.post("/v1/score", json=slot_body(slot, "tr-split-1", split=True, amount_jpy=90_000))).json()
-    assert out["decision"] == "allow" and out["case_id"] is None, out
+async def test_every_slot_split_into_90k_pieces_alerts_on_the_second(harness, slot, after_small):
+    now = harness.settings.now()
+
+    async def pay(transfer_id: str, amount_jpy: int, minutes_ago: int) -> dict:
+        at = now - timedelta(minutes=minutes_ago)
+        body = slot_body(slot, transfer_id, amount_jpy=amount_jpy, occurred_at=at.isoformat())
+        out = (await harness.client.post("/v1/score", json=body)).json()
+        if out["decision"] == "allow":  # the bank books an accepted payment; the running total reads those rows
+            harness.bank.state.book(booked(f"txn-{transfer_id}", slot["account_id"], at, "transfer_out", amount_jpy,
+                                           to_account=slot["payee_account_id"]))
+        return out
+
+    if after_small:
+        assert (await pay("tr-small", 300, 3))["decision"] == "allow"
+    first = await pay("tr-split-1", 90_000, 2)
+    assert first["decision"] == "allow" and first["case_id"] is None, first
+    assert harness.case_svc.opened == []
+    second = await pay("tr-split-2", 90_000, 1)
+    assert second["decision"] == "alert" and second["case_id"], second
+    assert [o.customer_ref for o in harness.case_svc.opened] == [slot["customer_ref"]]
 
 
 @pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])

@@ -6,7 +6,7 @@ Synthetic only: invented names, invented account IDs, reserved-style phone numbe
 set per account and are not reconciled with the transaction history. The demo date is
 2026-12-04 (Friday); every recent date is an offset from it (the mule account opened four days earlier).
 
-The demo has seven slots (`SLOTS`), each with its own victim, mule and split payee, so that several
+The demo has seven slots (`SLOTS`), each with its own victim and mule, so that several
 people can run it without a reset. Slot 1 is the Tanaka hero.
 """
 
@@ -165,32 +165,25 @@ mule_payers = add_mule_payments(MULE_ACCT, "カ）ミライケンセツ", payer_
 
 # ----------------------------------------------------------------------------- demo slots 2-7
 # Added after everything above, so the ids and random draws of slot 1 and the ordinary customers do not move.
-# One row per slot: its own victim, mule (new account with fan-in) and split payee. WI-020 writes the conversations.
+# One row per slot: its own victim and mule (new account with fan-in). WI-020 writes the conversations.
 SLOTS = [
-    {"slot": 1, "story": "fake_police", "display_name_en": "Tanaka Keiko", "amount_jpy": 3_000_000,
-     "split": ("コウノ マサト", "コウノ マサト", date(2021, 5, 1))},
+    {"slot": 1, "story": "fake_police", "display_name_en": "Tanaka Keiko", "amount_jpy": 3_000_000},
     {"slot": 2, "story": "grandchild_accident", "display_name_en": "Suzuki Fumiko", "amount_jpy": 2_000_000,
      "victim": ("鈴木 文子", "スズキ フミコ", 18, 5_300_000), "mule": ("ミナト法務事務所", "ミナト ホウムジムショ", 3, 5),
-     "split": ("長谷川 美樹", "ハセガワ ミキ", date(2019, 8, 1)),
      "contact": ("鈴木 健一", "child", "+819055550002", "2026-07-08T14:10:00+09:00")},
     {"slot": 3, "story": "regulator", "display_name_en": "Kondo Yoshio", "amount_jpy": 4_500_000,
      "victim": ("近藤 義男", "コンドウ ヨシオ", 24, 9_800_000), "mule": ("株式会社セイワアセット管理", "カ）セイワアセットカンリ", 2, 6),
-     "split": ("有限会社ノダ商店", "ユ）ノダショウテン", date(2015, 3, 1)),
      "contact": ("近藤 直美", "child", "+819055550003", "2026-06-17T11:35:00+09:00")},
     {"slot": 4, "story": "coached_no_keywords", "display_name_en": "Endo Sumiko", "amount_jpy": 2_800_000,
-     "victim": ("遠藤 澄子", "エンドウ スミコ", 15, 6_100_000), "mule": ("株式会社アオバリフォーム", "カ）アオバリフォーム", 4, 5),
-     "split": ("株式会社ヒノデサービス", "カ）ヒノデサービス", date(2018, 11, 1))},  # no advance wishes, no trusted contact
+     "victim": ("遠藤 澄子", "エンドウ スミコ", 15, 6_100_000), "mule": ("株式会社アオバリフォーム", "カ）アオバリフォーム", 4, 5),},  # no advance wishes, no trusted contact
     {"slot": 5, "story": "fake_billing", "display_name_en": "Aoki Masaru", "amount_jpy": 1_500_000,
      "victim": ("青木 勝", "アオキ マサル", 11, 3_900_000), "mule": ("有限会社債権管理センター", "ユ）サイケンカンリセンター", 2, 5),
-     "split": ("上田 翔太", "ウエダ ショウタ", date(2022, 4, 1)),
      "contact": ("青木 和代", "spouse", "+819055550005", "2026-08-03T10:05:00+09:00")},
     {"slot": 6, "story": "sns_investment", "display_name_en": "Nishimura Hiroko", "amount_jpy": 3_500_000,
      "victim": ("西村 弘子", "ニシムラ ヒロコ", 20, 8_200_000), "mule": ("株式会社グローバルトレードジャパン", "カ）グローバルトレードジャパン", 4, 6),
-     "split": ("丸山 理恵", "マルヤマ リエ", date(2020, 2, 1)),
      "contact": ("西村 拓也", "child", "+819055550006", "2026-05-26T15:20:00+09:00")},
     {"slot": 7, "story": "romance", "display_name_en": "Fukuda Akira", "amount_jpy": 1_200_000,
      "victim": ("福田 昭", "フクダ アキラ", 13, 4_400_000), "mule": ("株式会社海外輸送サービス", "カ）カイガイユソウサービス", 3, 6),
-     "split": ("有限会社ミヤケ商会", "ユ）ミヤケショウカイ", date(2013, 7, 1)),
      "contact": ("福田 洋平", "sibling", "+819055550007", "2026-09-10T13:45:00+09:00")},
 ]
 
@@ -202,10 +195,6 @@ slot_payers: dict[int, list] = {1: mule_payers}
 
 for slot in SLOTS:
     n = slot["slot"]
-    split_ja, split_kana, split_opened = slot["split"]
-    slot["split_account_id"], slot["split_kana"] = f"acct-split-{n:04d}", split_kana
-    add_customer(f"cust-split-{n:04d}", split_ja, split_kana, DEMO_DATE.year - split_opened.year, slot["split_account_id"],
-                 split_opened, rng.randint(5, 60) * 100_000)  # no transactions: nothing paid in or out recently
     if n == 1:
         slot.update(customer_ref=TANAKA, account_id=TANAKA_ACCT, mule_account_id=MULE_ACCT, mule_kana="カ）ミライケンセツ")
         continue
@@ -266,7 +255,6 @@ def slot_entry(slot):
     return {"slot": slot["slot"], "story": slot["story"], "customer_ref": slot["customer_ref"], "account_id": slot["account_id"],
             "display_name_ja": names_ja[slot["customer_ref"]], "display_name_en": slot["display_name_en"],
             "amount_jpy": slot["amount_jpy"], "payee_name_kana": slot["mule_kana"], "payee_account_id": slot["mule_account_id"],
-            "split_payee_account_id": slot["split_account_id"], "split_payee_name_kana": slot["split_kana"],
             "has_wishes": phone is not None, "trusted_contact_phone_e164": phone, "mule_prior_payers": slot_payers[slot["slot"]]}
 
 
