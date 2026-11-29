@@ -3,6 +3,7 @@ that decide what reaches the card."""
 
 import json
 
+import pytest
 from case_svc_testkit import PLAN, scripted_investigator, tool_results
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
@@ -89,7 +90,7 @@ def test_ungrounded_and_mismatched_facts_are_dropped_with_reasons(make_env):
     card = env.case(case_id)["card"]
     validate_card(card)
     f = facts(card)
-    assert f == {"get_baseline.contractor_payments_count_12y": 0}  # only the verified one
+    assert f == {"get_baseline.contractor_payments_count_12y": 0, "get_advance_wishes.wishes_on_file": True}  # verified, plus the code-run one
     reasons = sorted(d["reason"] for d in card["dropped"])
     assert reasons == ["no_citation", "ungrounded_inference", "ungrounded_inference", "value_mismatch"]
     inferences = [c["statement_en"] for c in card["claims"] if c["kind"] == "inference"]
@@ -245,3 +246,41 @@ def test_hero_investigation_takes_at_most_three_model_calls_with_the_same_verifi
     f = facts(env.case(case_id)["card"])
     assert f["counterpart_graph.account_age_days"] == 4 and f["counterpart_graph.distinct_payers_7d"] == 7
     assert f["get_advance_wishes.wishes_on_file"] is True
+
+
+# ---- WI-024: the advance-wishes fact is on the card whatever the model does
+
+def wishes_claims(card: dict) -> list[object]:
+    return [c["source"]["value"] for c in card["claims"]
+            if c["kind"] == "fact" and (c["source"]["tool"], c["source"]["field"]) == ("get_advance_wishes", "wishes_on_file")]
+
+
+@pytest.mark.parametrize("customer_ref, account_id, on_file",
+                         [("cust-tanaka-0001", "acct-tanaka-0001", True), ("cust-0008", "acct-0008", False)])
+def test_wishes_fact_is_on_the_card_when_the_model_never_calls_the_tool(make_env, customer_ref, account_id, on_file):
+    env = make_env(investigator=scripted_investigator(plan=["get_baseline"]))
+    case_id = env.open_case(customer_ref=customer_ref, account_id=account_id, signals=[])
+    assert env.deps.store.state(case_id)["investigation"]["tools_called"] == ["get_baseline"]
+    card = env.case(case_id)["card"]
+    validate_card(card)
+    assert wishes_claims(card) == [on_file]
+
+
+@pytest.mark.parametrize("claimed", [True, False])  # False is wrong for this customer
+def test_wishes_fact_appears_once_when_the_model_reports_it_itself(make_env, claimed):
+    claim = [{"tool": "get_advance_wishes", "field": "wishes_on_file", "value": claimed, "statement_en": "wishes"}]
+    env = make_env(investigator=scripted_investigator(plan=["get_advance_wishes"], finish=finish_with(claim)))
+    card = env.case(env.open_case(signals=[]))["card"]
+    validate_card(card)
+    assert wishes_claims(card) == [True]
+    assert [d["reason"] for d in card["dropped"]] == ([] if claimed else ["value_mismatch"])
+
+
+def test_wishes_fact_survives_an_agent_failure(make_env):
+    def boom(system, user, schema):
+        raise RuntimeError("model endpoint down")
+
+    env = make_env(investigator=FakeClient(json_handler=boom))
+    case_id = env.open_case(signals=[])
+    assert env.deps.store.state(case_id)["investigation"]["status"] == "failed"
+    assert wishes_claims(env.case(case_id)["card"]) == [True]
