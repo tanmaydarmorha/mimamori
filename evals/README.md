@@ -59,8 +59,12 @@ First pause turn in each run (c4 = the fourth thing the customer says):
 | M, M-en, N, N-en | c5, c5, c5 | c3 |
 
 - No story was swapped for the fallback, and `risk-v1` and the prompts are unchanged.
-- SNS investment and romance pause only on the last turn, where secrecy is said: before it the customer
-  has given no core indicator, so the level stays elevated.
+- SNS investment and romance paused only on the last turn (c5) in this run: they reach High through H2
+  (secrecy + pressure + risky counterpart), and the deadline and the secrecy came on turns 4 and 5. That left
+  no spare turn for a live demo. M, M-en, N and N-en were then reworded: the deadline moved into turn 3, secrecy
+  is said on turn 4 and repeated on turn 5. Moving secrecy alone to turn 4 did not help (still c5 in 3/3,
+  `results/20261129-101500.*`). The reworded rerun: **12/12 paused, all at c4**, 73/73 quotes kept
+  (`results/20261129-101825.*`). The table above is the full run before the rewording.
 - D and F pause later than on 2026-11-28 (D c2, F mostly c2). A same-day rerun of D and F with only the
   three old playbooks gave D c2, c3, c2 and F c4, c2, c4: F is late without the new playbooks too, and
   three runs are too few to say whether they slow D.

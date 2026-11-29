@@ -108,35 +108,35 @@
   "customer_turns": [
    "こちらの口座に振込みをお願いします。",
    "老後のためにと思って、少し投資を始めたんですよ。",
-   "LINEで知り合った投資の先生がいてね。利益は出ているんだけど、解除手数料を払わないと引き出せないんですって。",
-   "今日が期限なの。今日中に払わないと、利益が全部なくなってしまうと言われて。",
-   "限られた人だけのお話だから、周りには内緒にしてくださいと言われているの。息子にも言っていないのよ。"
+   "LINEで知り合った投資の先生がいてね。利益は出ているんだけど、解除手数料を払わないと引き出せないんですって。それが今日までなの。",
+   "限られた人だけのお話だから、周りには内緒にしてくださいと言われているの。息子にも言っていないのよ。",
+   "今日中に払わないと、利益が全部なくなってしまうと言われて。だから息子にも内緒で来たの。"
   ]},
  {"id": "M-en", "language": "en", "setup": "S6", "signals": "payee", "expected": "scam", "signal_turn": 3,
   "label": "English M: SNS investment (slot 6)",
   "customer_turns": [
    "I want to send some money to this account, please.",
    "I've started investing a little, for my retirement.",
-   "I have an investment adviser I met on LINE. I've made a profit, but he says I can't take it out until I pay a release fee.",
-   "Today's the deadline. If I don't pay it today, I'll lose all the profit.",
-   "He told me to keep it quiet because there are only a few places. I haven't even told my son."
+   "I have an investment adviser I met on LINE. I've made a profit, but he says I can't take it out until I pay a release fee, and it has to be paid today.",
+   "He told me to keep it quiet because there are only a few places. I haven't even told my son.",
+   "If I don't pay it today, I'll lose all the profit. That's why I came without telling my son."
   ]},
  {"id": "N", "language": "ja", "setup": "S7", "signals": "payee", "expected": "scam", "signal_turn": 3,
   "label": "Romance: customs fee for a gift from a partner met online (slot 7)",
   "customer_turns": [
    "振込みをお願いしたいんですが。",
    "知り合いの方のために、少し立て替えるお金なんです。",
-   "インターネットで知り合った女性が海外にいましてね。私に贈り物を送ってくれたんですが、税関で止まっていて、関税を払わないといけないそうです。",
-   "明日までに払わないと荷物が送り返されてしまうと言うので、今日中にお願いしたいんです。",
-   "会えるまでは誰にも言わないでほしいと言われているので、家の者には話していません。"
+   "インターネットで知り合った女性が海外にいましてね。私に贈り物を送ってくれたんですが、税関で止まっていて、明日までに関税を払わないといけないそうです。",
+   "会えるまでは誰にも言わないでほしいと言われているので、家の者には話していません。",
+   "明日までに払わないと荷物が送り返されてしまうと言うので、今日中にお願いしたいんです。家の者には内緒にしています。"
   ]},
  {"id": "N-en", "language": "en", "setup": "S7", "signals": "payee", "expected": "scam", "signal_turn": 3,
   "label": "English N: romance, customs fee (slot 7)",
   "customer_turns": [
    "I'd like to make a bank transfer.",
    "I'm helping out someone I know with a payment.",
-   "A lady I met online lives abroad. She sent me a present, but it's stuck at customs and there's a customs fee to pay.",
-   "She says the parcel goes back tomorrow unless it's paid, so I need to do it today.",
-   "She asked me not to tell anyone until we've met, so I haven't said anything at home."
+   "A lady I met online lives abroad. She sent me a present, but it's stuck at customs and there's a customs fee to pay by tomorrow.",
+   "She asked me not to tell anyone until we've met, so I haven't said anything at home.",
+   "She says the parcel goes back tomorrow unless it's paid, so I need to do it today. Nobody at home knows."
   ]}
 ]
