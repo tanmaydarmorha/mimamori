@@ -368,6 +368,15 @@ async function closeAll(wins, record, rawDir, outDir, id, stamp, result) {
 
 // ---- actions ---------------------------------------------------------------------------------------
 
+/** `slot: 3` or `pick: "split-3"` on a transfer action: choose that demo customer in the open form. */
+async function pickCustomer(w, a) {
+  const value = a.pick ?? a.slot;
+  if (value === undefined) return;
+  const select = w.page.locator('[data-testid="demo-slot"]');
+  await w.moveTo(select);
+  await select.selectOption(String(value));
+}
+
 async function doAction(raw, wins, vars, baseUrl, f, sc) {
   const tAct = Date.now();
   try { return await doActionInner(raw, wins, vars, baseUrl, f, sc); } finally {
@@ -439,11 +448,14 @@ async function doActionInner(raw, wins, vars, baseUrl, f, sc) {
 
     case "openTransfer": // open the "New counter transfer" form
       if (!(await page.locator('[data-testid="transfer-form"]').evaluate((el) => el.open))) await w.click(L('[data-testid="transfer-form"] summary'));
+      await pickCustomer(w, a);
       return;
 
     case "transfer": { // the "New counter transfer" form; the defaults are the Tanaka demo transfer
       const form = '[data-testid="transfer-form"]';
       if (!(await page.locator(form).evaluate((el) => el.open))) await w.click(L(`${form} summary`));
+      await pickCustomer(w, a);
+      const choice = await page.locator('[data-testid="demo-slot"]').inputValue(); // "3", "split-3" or a genuine id
       if (a.amount) await w.type(L(`${form} input[aria-label="Amount"]`), String(a.amount));
       // textContent() on an element that isn't there yet waits out Playwright's 30 s default: count first.
       const textOf = async (loc) => ((await loc.count()) ? await loc.first().textContent() : "") ?? "";
@@ -464,7 +476,8 @@ async function doActionInner(raw, wins, vars, baseUrl, f, sc) {
       if (process.env.DEMO_TIMING) console.log(`    transfer: result shown ${((Date.now() - tSubmit) / 1000).toFixed(1)}s after the click began`);
       if (await refused.count()) {
         const why = ((await refused.first().textContent()) ?? "").trim();
-        if (/frozen/i.test(why)) throw new Skip("The payee account was frozen by an earlier `hero` run (the freeze is permanent), so transfers to it are refused. Run with --fresh.");
+        const slot = /\d+$/.exec(choice)?.[0];
+        if (/frozen/i.test(why)) throw new Skip(`${slot ? `Slot ${slot}'s` : "This"} payee account was frozen by an earlier full run of ${slot ? `slot ${slot}` : "the same payee"} (the freeze is permanent), so transfers to it are refused. Use another slot, or run with --fresh.`);
         throw new Error(`the transfer was refused: ${why}`);
       }
       const text = await textOf(result);
@@ -480,6 +493,8 @@ async function doActionInner(raw, wins, vars, baseUrl, f, sc) {
     case "turn": { // type a customer/teller turn in the conversation panel and send it
       const who = a.who === "teller" ? "Teller" : "Customer";
       const panel = '[data-testid="turn-panel"]';
+      // a spare line for when the model needs one more turn: skipped once the band is already High
+      if (a.unlessHigh && (await page.locator('[data-testid="risk-banner"][data-level="high"]').count())) return;
       const before = await page.locator(`${panel} .turn`).count();
       await w.click(page.locator(`${panel} .seg label`).filter({ hasText: who }).first());
       await w.type(L(`${panel} input[aria-label="Turn text"]`), a.text);
