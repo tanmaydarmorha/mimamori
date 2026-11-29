@@ -1,5 +1,6 @@
 import asyncio
 import json
+import random
 import re
 from datetime import date, datetime, timedelta
 
@@ -167,7 +168,8 @@ def _rest(statuses, *, timeout_s=120.0, max_retries=4):
     return rest, waits, calls
 
 
-def test_vertex_retries_429_with_growing_backoff():
+def test_vertex_retries_429_with_growing_backoff(monkeypatch):
+    monkeypatch.setattr(random, "uniform", lambda a, b: 1.0)  # jitter can otherwise shorten the second wait
     rest, waits, calls = _rest([(429, {}), (429, {}), (200, {})])
     data, _ = run(rest.post("https://x/y", {"a": 1}))
     assert data == {"ok": True} and len(calls) == 3
