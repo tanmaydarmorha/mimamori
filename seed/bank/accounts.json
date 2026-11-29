@@ -655,5 +655,14 @@
 "opened_on":"2026-12-01",
 "balance_jpy":5350000,
 "status":"active"
+},
+{
+"account_id":"acct-co-0004",
+"customer_ref":"cust-co-0004",
+"holder_name_kana":"カ）ハヤシコウムテン",
+"branch_name_ja":"サンプル銀行 駅前支店",
+"opened_on":"2011-05-01",
+"balance_jpy":18000000,
+"status":"active"
 }
 ]

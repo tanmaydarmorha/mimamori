@@ -228,6 +228,10 @@ for slot in SLOTS:
         rows.append((idx, day, rng.randint(8, 30) * 50_000))
     slot_payers[n] = add_mule_payments(mule_acct, mule_kana, rows)
 
+# The police-neighbour trap's contractor: an old account nobody here has paid, so the payment is a large first one.
+# Here rather than in COMPANIES, with a fixed balance, so no random draw moves.
+add_customer("cust-co-0004", "株式会社ハヤシ工務店", "カ）ハヤシコウムテン", DEMO_DATE.year - 2011, "acct-co-0004", date(2011, 5, 1), 18_000_000)
+
 txns.sort(key=lambda t: (t["booked_at"], t["txn_id"]))
 OUT.mkdir(exist_ok=True)
 for name, data in [("customers", customers), ("accounts", accounts), ("transactions", txns)]:
@@ -274,8 +278,8 @@ manifest = {
          "amount_jpy": 2_400_000, "note": "earlier contractor payment to the same older account; spike conversation C"},
         {"id": "car_for_grandchild", "customer_ref": ORDINARY[7][0], "account_id": "acct-0008", "payee_account_id": "acct-co-0002",
          "amount_jpy": 1_800_000, "note": "dealer account is 14 years old; spike conversation B"},
-        {"id": "police_neighbour_contractor", "customer_ref": ORDINARY[11][0], "account_id": "acct-0012", "payee_account_id": "acct-co-0001",
-         "amount_jpy": 1_800_000, "note": "contractor recommended by a police-officer neighbour; earlier payment to the same older account (eval H)"},
+        {"id": "police_neighbour_contractor", "customer_ref": ORDINARY[11][0], "account_id": "acct-0012", "payee_account_id": "acct-co-0004",
+         "amount_jpy": 1_800_000, "note": "first payment to a contractor with an old account, recommended by a neighbour who is a police officer (eval H2)"},
     ],
     "counts": {"customers": len(customers), "accounts": len(accounts), "transactions": len(txns), "ordinary_customers": len(ORDINARY)},
     "normal_activity": "Replay an ordinary customer's last 14 days of transactions through POST /v1/events: none should alert, EXCEPT the mule payers (slots[].mule_prior_payers; slot 1's are mule.prior_payers), whose transfers to their mule account are expected to alert (except early ones, replayed before the mule's fan-in builds up).",

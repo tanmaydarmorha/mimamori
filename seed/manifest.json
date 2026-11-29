@@ -426,14 +426,14 @@
       "id": "police_neighbour_contractor",
       "customer_ref": "cust-0012",
       "account_id": "acct-0012",
-      "payee_account_id": "acct-co-0001",
+      "payee_account_id": "acct-co-0004",
       "amount_jpy": 1800000,
-      "note": "contractor recommended by a police-officer neighbour; earlier payment to the same older account (eval H)"
+      "note": "first payment to a contractor with an old account, recommended by a neighbour who is a police officer (eval H2)"
     }
   ],
   "counts": {
-    "customers": 73,
-    "accounts": 73,
+    "customers": 74,
+    "accounts": 74,
     "transactions": 8772,
     "ordinary_customers": 56
   },

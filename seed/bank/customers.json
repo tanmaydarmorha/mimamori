@@ -509,5 +509,12 @@
 "display_name_kana":"カ）カイガイユソウサービス",
 "tenure_years":0,
 "branch_name_ja":"サンプル銀行 駅前支店"
+},
+{
+"customer_ref":"cust-co-0004",
+"display_name_ja":"株式会社ハヤシ工務店",
+"display_name_kana":"カ）ハヤシコウムテン",
+"tenure_years":15,
+"branch_name_ja":"サンプル銀行 駅前支店"
 }
 ]

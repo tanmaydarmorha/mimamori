@@ -232,20 +232,23 @@ async def test_every_slot_small_payment_to_its_mule_is_accepted(harness, slot):
 
 
 async def test_legit_scenarios_are_scored(harness, seed_manifest):
-    """Outcomes are documented in the README. Renovation (and the police neighbour's contractor) to a payee the customer has paid before: allow.
-    Car for a grandchild to a brand-new payee with an old account: alert (a large first payment is what
-    the counter conversation is for); the copilot, not Scoring, clears it."""
+    """Outcomes are documented in the README. Renovation to a payee the customer has paid before: allow.
+    Car for a grandchild, and the police neighbour's contractor, to a brand-new payee with an old account: alert
+    (a large first payment is what the counter conversation is for); the copilot, not Scoring, clears it."""
     outcomes = {}
     for sc in seed_manifest["legit_scenarios"]:
         payee_acct = {"genuine_renovation": "カ）サクラコウムテン", "car_for_grandchild": "カ）ミドリモータース",
-                      "police_neighbour_contractor": "カ）サクラコウムテン"}[sc["id"]]
+                      "police_neighbour_contractor": "カ）ハヤシコウムテン"}[sc["id"]]
         r = await harness.client.post("/v1/score", json=score_body(
             transfer_id=f"tr-{sc['id']}", customer_ref=sc["customer_ref"], account_id=sc["account_id"], amount_jpy=sc["amount_jpy"],
             payee={"name_kana": payee_acct, "relation": "same_bank", "account_id": sc["payee_account_id"]}))
         outcomes[sc["id"]] = r.json()
     reno, car = outcomes["genuine_renovation"], outcomes["car_for_grandchild"]
     assert reno["decision"] == "allow"
-    assert outcomes["police_neighbour_contractor"]["decision"] == "allow"
+    police = outcomes["police_neighbour_contractor"]
+    assert police["decision"] == "alert"
+    assert signal_values(police)[("get_baseline", "new_payee")] is True
+    assert ("counterpart_graph", "account_age_days") not in signal_values(police)
     assert car["decision"] == "alert"
     vals = signal_values(car)
     assert vals[("get_baseline", "new_payee")] is True
