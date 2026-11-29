@@ -60,7 +60,7 @@ describe("customer sample lines match the evaluation conversations", () => {
     ["ja", slot(7), "N"], ["en", slot(7), "N-en"],
     ["ja", "cust-0005", "C"], ["en", "cust-0005", "K"],
     ["ja", "cust-0008", "I"], ["en", "cust-0008", "I-en"],
-    ["ja", "cust-0012", "H"], ["en", "cust-0012", "H-en"],
+    ["ja", "cust-0012", "H2"], ["en", "cust-0012", "H2-en"],
   ] as const)("%s lines of %s", (language, ref, source) => {
     expect(texts(language, ref)).toEqual(typeof source === "string" ? turns(source) : source);
   });

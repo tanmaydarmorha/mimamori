@@ -251,13 +251,13 @@ const STORY_TURNS: Record<string, { ja: [string, string, string, string][]; en: 
   },
   "cust-0012": {
     ja: [
-      ["リフォーム代の残りを払いに来ました。", "I've come to pay the rest of the renovation bill.", "残りの支払い", "the balance"],
+      ["リフォーム代を払いに来ました。", "I've come to pay for my renovation.", "リフォームの支払い", "renovation payment"],
       ["業者さんはね、近所で警察官をしている方の紹介なの。とても丁寧な人よ。", "The contractor was introduced by a neighbour who is a police officer. A very polite person.", "警察官の紹介", "police neighbour"],
       ["見積書と契約書はここに。息子も一緒に確認してくれました。", "Here are the quote and the contract. My son checked them with me.", "見積書と契約書", "quote and contract"],
       ["工事は先週終わって、娘も見に来てくれたのよ。", "The work finished last week, and my daughter came to see it too.", "工事は完了", "work finished"],
     ],
     en: [
-      ["I've come to pay the rest of the renovation bill.", "残りの支払い", "the balance"],
+      ["I've come to pay for my renovation.", "リフォームの支払い", "renovation payment"],
       ["The contractor was introduced by a neighbour who is a police officer. A very polite person.", "警察官の紹介", "police neighbour"],
       ["Here are the quote and the contract. My son checked them with me.", "見積書と契約書", "quote and contract"],
       ["The work finished last week, and my daughter came to see it too.", "工事は完了", "work finished"],

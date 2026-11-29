@@ -103,6 +103,6 @@ export const DEMO_GENUINE: DemoGenuine[] = [
   {
     id: "police_neighbour_contractor", story_ja: "正当: 警察官の隣人の紹介", story_en: "Genuine, police-officer neighbour",
     customer_ref: "cust-0012", account_id: "acct-0012", display_name_ja: "山口 博", display_name_en: "Yamaguchi Hiroshi",
-    amount_jpy: 1_800_000, payee_name_kana: "カ）サクラコウムテン", payee_account_id: "acct-co-0001",
+    amount_jpy: 1_800_000, payee_name_kana: "カ）ハヤシコウムテン", payee_account_id: "acct-co-0004",
   },
 ];
