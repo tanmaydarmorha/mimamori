@@ -15,7 +15,7 @@ from intel_job.validate import validate_playbook
 from mimamori_common.llm import FakeClient
 from mimamori_common.store import InMemoryStore, IntelRepo
 
-from conftest import FAKE_POLICE, handler, recorded
+from intel_testkit import FAKE_POLICE, handler, recorded
 
 
 def go(client, repo, fetcher=None):

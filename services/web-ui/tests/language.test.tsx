@@ -44,7 +44,7 @@ describe("conversation language on the case view", () => {
   });
 
   it("replaces the selector with a read-only badge once there is a turn", async () => {
-    renderCase({ ...tanakaCase, language: "en", transcript: [{ turn_id: "c1", speaker: "customer", text: "リフォーム代なんです", at: "2026-10-13T11:42:00+09:00" }] });
+    renderCase({ ...tanakaCase, language: "en", transcript: [{ turn_id: "c1", speaker: "customer", text: "リフォーム代なんです", at: "2026-12-04T11:42:00+09:00" }] });
     const badge = await screen.findByTestId("language-badge");
     expect(badge).toHaveTextContent("English");
     expect(screen.queryByTestId("language-select")).not.toBeInTheDocument();
@@ -61,10 +61,8 @@ describe("counter in an English case (WI-006)", () => {
 
   it("offers the English customer lines, not the Japanese ones", async () => {
     renderCase(withQuestion);
-    expect(await screen.findByRole("button", { name: "Customer: home renovation" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Customer: it's for renovation" })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Customer: police called, keep it secret" }));
-    expect(screen.getByLabelText("Turn text")).toHaveValue("The police called me and told me not to tell anyone, not even my family.");
+    await userEvent.click(await screen.findByRole("button", { name: "Customer: police called" }));
+    expect(screen.getByLabelText("Turn text")).toHaveValue("The police called me and told me not to tell anyone. Really, I shouldn't be saying this.");
   });
 
   it("shows the English question first, and Say this fills the teller input without sending", async () => {
@@ -84,7 +82,7 @@ describe("counter in an English case (WI-006)", () => {
     renderCase({ ...withQuestion, language: "ja" });
     const q = await screen.findByTestId("next-question");
     expect(q.querySelector("p")).toHaveTextContent("お電話の相手の方");
-    expect(screen.getByRole("button", { name: "Customer: it's for renovation" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Customer: police called" })).toHaveAttribute("title", "…警察の人から電話があってね。誰にも言うなって言われてるの。あなたにも言っちゃいけないのよ、本当は。");
     await userEvent.click(screen.getByRole("button", { name: "Say this" }));
     expect(screen.getByLabelText("Turn text")).toHaveValue("お電話の相手の方は、どのようなお話をされていましたか。");
   });

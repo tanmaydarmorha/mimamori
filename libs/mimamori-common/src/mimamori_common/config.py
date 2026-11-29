@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 JST = timezone(timedelta(hours=9), "Asia/Tokyo")
@@ -72,8 +72,9 @@ class Settings:
     branch_name_en: str = "Sample Bank, Ekimae Branch"
     branch_published_phone_e164: str = "+81312345678"
 
-    # Demo clock: fixed "now" so seeded relative dates (account opened 4 days ago) hold. Empty = real time.
-    demo_now: str | None = None
+    # Demo clock, so seeded relative dates (account opened 4 days ago) hold. Both empty = real time.
+    demo_now: str | None = None  # a fixed instant (tests)
+    demo_date: str | None = None  # a fixed date with the real JST time of day (the demo)
     schemas_dir: str | None = None
 
     @classmethod
@@ -119,14 +120,21 @@ class Settings:
             branch_name_en=_env("BRANCH_NAME_EN", cls.branch_name_en),
             branch_published_phone_e164=_env("BRANCH_PUBLISHED_PHONE", cls.branch_published_phone_e164),
             demo_now=os.environ.get("MIMAMORI_DEMO_NOW") or None,
+            demo_date=os.environ.get("MIMAMORI_DEMO_DATE") or None,
             schemas_dir=os.environ.get("MIMAMORI_SCHEMAS_DIR") or None,
         )
 
     def now(self) -> datetime:
-        """Current time in JST, or the fixed demo time (MIMAMORI_DEMO_NOW=2026-10-13T11:42:00+09:00)."""
+        """Current time in JST. In order of precedence:
+        MIMAMORI_DEMO_NOW=2026-12-04T11:42:00+09:00 is a fixed instant;
+        MIMAMORI_DEMO_DATE=2026-12-04 is that date with the real JST time of day;
+        neither is the real time."""
         if self.demo_now:
             return datetime.fromisoformat(self.demo_now).astimezone(JST)
-        return datetime.now(JST)
+        real = datetime.now(JST)
+        if self.demo_date:
+            return datetime.combine(date.fromisoformat(self.demo_date), real.timetz())
+        return real
 
 
 def get_settings() -> Settings:

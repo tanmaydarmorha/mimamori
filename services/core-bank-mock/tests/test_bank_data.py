@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from conftest import TANAKA_TRANSFER, place_hold
+from core_bank_testkit import TANAKA_TRANSFER, place_hold
 
 
 def test_payers_of_the_mule_are_the_six_prior_payers(client, mani):
@@ -43,7 +43,7 @@ def test_pending_and_held_transfers_are_not_payers_but_a_released_one_is(client,
 
 def test_freeze_marks_the_account_frozen(client):
     assert client.get("/accounts/acct-mule-0001").json()["status"] == "active"
-    r = client.post("/freezes", json={"account_id": "acct-mule-0001", "case_id": "case-2026-1013-0001",
+    r = client.post("/freezes", json={"account_id": "acct-mule-0001", "case_id": "case-2026-1204-0001",
                                       "approved_by": "analyst-01", "rationale": "seven payers in a week, account 4 days old"})
     assert r.status_code == 200, r.text
     f = r.json()

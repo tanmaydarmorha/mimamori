@@ -48,7 +48,7 @@ python3 -m venv .venv && .venv/bin/pip install -e "libs/mimamori-common[dev]" -e
 
 # 2. Real evaluation. core-bank-mock's API is read-only, so the sim hands the services an extended seed.
 .venv/bin/python -m sim_job seed --out /tmp/sim-seed
-MIMAMORI_SEED_DIR=/tmp/sim-seed MIMAMORI_DEMO_NOW=2026-10-13T11:42:00+09:00 \
+MIMAMORI_SEED_DIR=/tmp/sim-seed MIMAMORI_DEMO_NOW=2026-12-04T11:42:00+09:00 \
   docker compose up core-bank-mock scoring case-svc        # e.g.; fresh containers for every run, same seed dir for all three
 MIMAMORI_GENERAL_BACKEND=ollama .venv/bin/python -m sim_job run --out sim-report.md
 ```

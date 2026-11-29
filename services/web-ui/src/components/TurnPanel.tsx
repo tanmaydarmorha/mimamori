@@ -18,6 +18,7 @@ export function TurnPanel({
   disabled,
   onSend,
   language = "ja",
+  customerRef,
   prefill,
 }: {
   caseId: string;
@@ -27,6 +28,8 @@ export function TurnPanel({
   onSend: (speaker: "customer" | "teller", text: string) => Promise<void>;
   /** The case language: the sample-line buttons are the lines in this language. */
   language?: Language;
+  /** Whose sample lines to offer. */
+  customerRef?: string;
   /** "Say this": fills the input (never sends). `n` changes on every click. */
   prefill?: { speaker: "customer" | "teller"; text: string; n: number } | null;
 }) {
@@ -134,6 +137,7 @@ export function TurnPanel({
       <SampleLines
         who="customer"
         language={language}
+        customerRef={customerRef}
         disabled={disabled}
         onPick={(ja) => {
           setSpeaker("customer");

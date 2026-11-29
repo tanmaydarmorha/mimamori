@@ -13,7 +13,7 @@ from conversation_svc.outgoing_check import (
 )
 from conversation_svc.templates import TemplateBook
 
-from .conftest import DISCLOSABLE_ALL, make_request, turn
+from conversation_testkit import DISCLOSABLE_ALL, make_request, turn
 
 BOOK = TemplateBook.load()
 SLOT = re.compile(r"\{([a-z_]+)\}")

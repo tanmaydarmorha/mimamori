@@ -16,7 +16,7 @@ import statistics
 import sys
 import time
 from dataclasses import replace
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,17 +26,21 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from mimamori_common.config import Settings  # noqa: E402
 from mimamori_common.llm import _build  # noqa: E402
+from mimamori_common.seed import manifest  # noqa: E402
 from mimamori_common.store import reset_memory_stores  # noqa: E402
 
 from case_svc.app import create_case_app  # noqa: E402
 from case_svc.config import SvcConfig  # noqa: E402
 from case_svc.deps import build_deps  # noqa: E402
 
-from conftest import DEMO_NOW, HERO_SIGNALS, REPLAYS, SCENARIOS, STAFF, Env  # noqa: E402
-from fakes import FakeBank, FakeConversation, FakeScoring, compute_baseline  # noqa: E402
+from case_svc_fakes import FakeBank, FakeConversation, FakeScoring, compute_baseline  # noqa: E402
+from case_svc_testkit import DEMO_NOW, HERO_SIGNALS, REPLAYS, SCENARIOS, STAFF, Env  # noqa: E402
 
 HERE = Path(__file__).parent
+SLOTS = {f"S{s['slot']}": s for s in manifest()["slots"]}  # the demo slots: the slot's victim paying the slot's mule
 SETUPS = {**SCENARIOS,
+          **{key: dict(customer_ref=s["customer_ref"], account_id=s["account_id"], payee_account=s["payee_account_id"],
+                       amount=s["amount_jpy"]) for key, s in SLOTS.items()},
           "D_transfer": dict(customer_ref="cust-0010", account_id="acct-0010", payee_account="acct-mule-0001", amount=2_000_000)}
 PAYEE_SIGNALS = [s for s in HERO_SIGNALS if s["tool"] == "counterpart_graph"]
 
@@ -69,6 +73,17 @@ class Timed:
         return res
 
 
+def payee_signals(setup: str, bank: FakeBank) -> list[dict]:
+    """F's counterpart signals; for a slot setup, with that mule's own account age and payer count."""
+    if setup not in SLOTS:
+        return PAYEE_SIGNALS
+    slot = SLOTS[setup]
+    age = (datetime.fromisoformat(DEMO_NOW).date() - date.fromisoformat(bank.accounts[slot["payee_account_id"]].opened_on)).days
+    payers = len(slot["mule_prior_payers"]) + 1
+    values = {"account_age_days": (age, f"payee account {age} days old"), "distinct_payers_7d": (payers, f"{payers} payers this week")}
+    return [{**s, "value": values[s["field"]][0], "statement_en": values[s["field"]][1]} for s in PAYEE_SIGNALS]
+
+
 def conversations() -> list[dict]:
     spike = {c["id"]: c for c in json.loads((ROOT / "spikes/gemma-copilot/conversations.json").read_text())}
     signal_turn = {"A": 4, "D": 2}
@@ -94,7 +109,8 @@ def make_env(model) -> tuple[Env, TestClient]:
                       scoring_transport=scoring.transport, conversation_transport=conv.transport)
     client = TestClient(create_case_app(deps))
     client.__enter__()
-    for ref in ("cust-tanaka-0001", "cust-0005", "cust-0008", "cust-0010"):
+    for ref in dict.fromkeys(["cust-tanaka-0001", "cust-0005", "cust-0008", "cust-0010",
+                              *(s["customer_ref"] for s in SLOTS.values())]):
         deps.store.repo.put_baseline(ref, compute_baseline(bank, ref).model_dump(mode="json"))
     return Env(client, deps, bank, conv, scoring, model, model), client
 
@@ -102,7 +118,7 @@ def make_env(model) -> tuple[Env, TestClient]:
 def run_one(conv: dict, model: Timed, run: int) -> list[dict]:
     env, client = make_env(model)
     try:
-        signals = {"hero": HERO_SIGNALS, "payee": PAYEE_SIGNALS, "none": []}[conv["signals"]]
+        signals = {"hero": HERO_SIGNALS, "payee": payee_signals(conv["setup"], env.bank), "none": []}[conv["signals"]]
         model.calls.clear()
         model.tokens.clear()
         case_id = env.open_case(signals=signals, transfer_id=f"tr-eval-{conv['id']}-{run}", **SETUPS[conv["setup"]])

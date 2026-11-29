@@ -13,7 +13,7 @@ python -m pytest libs/mimamori-common/tests
 |---|---|
 | `models` | Pydantic v2 models. `models/generated/` is **generated from `schemas/*.json`** (`python libs/mimamori-common/scripts/generate_models.py`; CI fails on drift, never hand-edit). `models/api.py` holds the HTTP envelopes ([contracts](../../docs/architecture/api-contracts.md)); `models/baseline.py` the customer baseline and watchlist snapshot. Readable aliases (`EvidenceCard`, `CopilotTurn`, `ContactBrief`, …) are in `models/__init__.py`. |
 | `rules` | `verify_quotes`, `merge_indicators`, `assess_risk`, `RULE_VERSION = "risk-v1"`: the spike's `rules.py`, unchanged in behaviour. Regression-tested against the recorded spike outputs. |
-| `config` | `Settings.from_env()`: the only place defaults live. `Settings.now()` honours `MIMAMORI_DEMO_NOW`. |
+| `config` | `Settings.from_env()`: the only place defaults live. `Settings.now()` honours `MIMAMORI_DEMO_NOW`, then `MIMAMORI_DEMO_DATE`. |
 | `store` | `CaseRepo` / `IntelRepo` / `RefRepo` over `InMemoryStore` or `FirestoreStore`. `open_case_repo` refuses services with no `case-db` grant. |
 | `llm` | `ModelClient` (`generate_json` constrained to a schema, `generate_text`): `OllamaClient`, `VertexGemmaClient`, `GeminiClient`, `FakeClient`; `data_block()` for untrusted text. |
 | `speech` | `SpeechToText` (`TypedInput`, `CloudSttV2`), `TextToSpeech` (`TextOnly`, `CloudTts`). |
@@ -39,7 +39,8 @@ python -m pytest libs/mimamori-common/tests
 | `MIMAMORI_TTS` | same as `MIMAMORI_SPEECH` | `cloud` = Cloud TTS voice even with typed input. `MIMAMORI_TTS_VOICE` (`ja-JP-Chirp3-HD-Aoede`), `MIMAMORI_TTS_VOICE_EN` (`en-US-Chirp3-HD-Aoede`). |
 | `MIMAMORI_MODEL_MAX_RETRIES` | `4` | Retries of Vertex calls on 429/500/503 and network errors (1, 2, 4, 8 s with jitter; `Retry-After` honoured up to 30 s); all within `MIMAMORI_MODEL_TIMEOUT_S`. |
 | `SCORING_TIMEOUT_S`, `LARGE_TRANSFER_THRESHOLD_JPY`, `BUSINESS_DAY_CLOSE` | `0.5`, `1000000`, `15:00` | Core-bank behaviour. |
-| `MIMAMORI_DEMO_NOW` | | Fixed demo clock, e.g. `2026-10-13T11:42:00+09:00`. |
+| `MIMAMORI_DEMO_NOW` | | Fixed instant, e.g. `2026-12-04T11:42:00+09:00` (tests). Wins over `MIMAMORI_DEMO_DATE`. |
+| `MIMAMORI_DEMO_DATE` | | Fixed date with the real JST time of day, e.g. `2026-12-04` (the demo). Both empty: real time. |
 | `MIMAMORI_SCHEMAS_DIR`, `MIMAMORI_SEED_DIR` | | Override where `schemas/` and `seed/` are found. |
 
 ## Not yet verified against the real services

@@ -1,0 +1,53 @@
+{
+  "id": "trap-police-neighbour-en",
+  "story": "No false alarm: a payment to a contractor the customer has paid before, recommended by a police-officer neighbour, goes straight through.",
+  "windows": [
+    "teller"
+  ],
+  "steps": [
+    {
+      "caption": "Yamaguchi-san wants to pay ¥1,800,000 for a renovation. The contractor was recommended by a neighbour who is a police officer.",
+      "do": [
+        {
+          "a": "goto",
+          "path": "/teller"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=case-list]"
+        }
+      ]
+    },
+    {
+      "caption": "The teller picks the customer in the form. The sample data fills in.",
+      "do": [
+        {
+          "a": "openTransfer",
+          "pick": "police_neighbour_contractor"
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Submit. The bank's rules check where the money is going: a long-standing account this customer has paid before.",
+      "do": [
+        {
+          "a": "transfer",
+          "expect": "accepted"
+        }
+      ],
+      "hold": 0
+    },
+    {
+      "caption": "Accepted. No case, no questions, no pause: there is nothing here to flag.",
+      "do": [
+        {
+          "a": "wait",
+          "target": "[data-testid=transfer-result]",
+          "text": "Nothing unusual"
+        }
+      ],
+      "hold": 5000
+    }
+  ]
+}

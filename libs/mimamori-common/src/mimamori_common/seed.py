@@ -1,6 +1,6 @@
 """Load the synthetic seed (`seed/`) into the stores, and read the core-banking seed data.
 
-    load_case_db(repo)   advance wishes (Tanaka)
+    load_case_db(repo)   advance wishes (Tanaka and the other demo slots)
     load_intel_db(repo)  approved playbooks, the general question bank, one pending playbook
     load_ref_db(repo)    watchlist snapshot
     load_bank_data()     customers, accounts, transactions for core-bank-mock (its own store, not case-db)
@@ -66,6 +66,8 @@ def playbooks() -> list[dict]:
 
 def load_case_db(repo: CaseRepo) -> None:
     repo.put_wishes(load_example("advance-wishes-tanaka.json"))
+    for path in sorted(seed_dir().joinpath("case", "advance-wishes").glob("*.json")):
+        repo.put_wishes(json.loads(path.read_text()))
 
 
 def load_intel_db(repo: IntelRepo) -> None:

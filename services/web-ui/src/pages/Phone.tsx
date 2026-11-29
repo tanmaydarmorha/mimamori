@@ -4,15 +4,26 @@ import { PHONE_MENU_RETURN_CALL, type Notice, type PhoneClientMessage, type Phon
 import { useAuth } from "../auth/Auth";
 import { playBase64Audio, speak, startMic, type MicHandle } from "../audio";
 import { Gloss, SampleLines } from "../components/SampleLines";
+import { DEMO_SLOTS } from "../demoSlots";
 import { useLang } from "../i18n";
 
 /**
- * Simulated phone for the trusted contact (Yuki). Everything the contact reads or hears stays Japanese;
+ * Simulated phone for a customer's trusted contact (Yuki by default; `?slot=<n>` or `?n=<e164>` picks another). Everything the contact reads or hears stays Japanese;
  * English appears beside it (labels via `tr`, "EN:" glosses for demo lines and fixed prompts). Flow: the notice arrives (it reveals nothing), she calls the PUBLISHED number
  * back, picks the menu item for returning a call about a case, keys the case code, and talks to the
  * automated assistant over `WS /phone` (typed, or voice when STT is on).
  */
 const DEFAULT_NUMBER = "+819012345678"; // Yuki's number as locked in the (synthetic) wishes
+
+const CONTACT_PHONES = DEMO_SLOTS.flatMap((s) => (s.contact && s.trusted_contact_phone_e164 ? [{ ...s.contact, phone: s.trusted_contact_phone_e164, slot: s.slot, customer_ref: s.customer_ref }] : []));
+
+/** `?n=<e164>` or `?slot=<n>`; Yuki's number otherwise (also for a slot with no trusted contact). */
+function numberFromUrl(): string {
+  const q = new URLSearchParams(window.location.search);
+  const n = q.get("n")?.trim(); // an unescaped "+" arrives as a space, which trim drops
+  if (n) return n.startsWith("+") ? n : `+${n}`;
+  return CONTACT_PHONES.find((c) => String(c.slot) === q.get("slot"))?.phone ?? DEFAULT_NUMBER;
+}
 
 type Stage = "home" | "menu" | "code" | "call";
 interface Line {
@@ -26,7 +37,7 @@ export function Phone() {
   const { config } = useAuth();
   const { lang, setLang, tr } = useLang();
   const [stage, setStage] = useState<Stage>("home");
-  const [myNumber, setMyNumber] = useState(DEFAULT_NUMBER);
+  const [myNumber, setMyNumber] = useState(numberFromUrl);
   const [notices, setNotices] = useState<Notice[]>([]);
   const [dialed, setDialed] = useState<string>("");
   const [callLang, setCallLang] = useState<"ja" | "en">("ja"); // the case language, from the notice and then each reply
@@ -44,10 +55,15 @@ export function Phone() {
   useEffect(() => {
     chatRef.current?.scrollTo?.({ top: chatRef.current.scrollHeight }); // keep the newest line in view
   }, [lines.length]);
+  const owner = CONTACT_PHONES.find((c) => c.phone === myNumber);
+  const changeNumber = (n: string) => {
+    setNotices([]); // the other phone's messages must not show while this one loads
+    setMyNumber(n);
+  };
   const voiceRef = useRef(voiceOut);
   voiceRef.current = voiceOut;
 
-  // Notices for Yuki's number: poll while she is on the home screen.
+  // Notices for this phone's number: poll while on the home screen.
   useEffect(() => {
     if (stage !== "home") return;
     let alive = true;
@@ -145,10 +161,10 @@ export function Phone() {
     <main className="phone-wrap">
       <h1 className="sr-only">{tr("見守り: 携帯電話(シミュレーション)", "Mimamori: simulated phone")}</h1>
       <aside className="phone-explain">
-        <h2>{tr("娘さんの携帯電話", "The daughter's phone")}</h2>
+        <h2>{tr("ご家族の携帯電話", "The family member's phone")}</h2>
         <p>
           {tr(
-            "これは、事前に登録されたご連絡先(娘さん)の携帯電話の代わりです。銀行から届くメッセージには、折り返し先の番号と確認番号だけが書かれ、取引の内容は何も書かれていません。",
+            "これは、事前に登録されたご連絡先(ご家族)の携帯電話の代わりです。銀行から届くメッセージには、折り返し先の番号と確認番号だけが書かれ、取引の内容は何も書かれていません。",
             "This stands in for the trusted contact's phone. The message from the bank holds only a number to call back and a code, and nothing about the transaction.",
           )}
         </p>
@@ -179,6 +195,16 @@ export function Phone() {
           <span className="muted small" data-testid="my-number">
             {myNumber}
           </span>
+          {stage === "home" && (
+            <select aria-label={tr("電話の持ち主", "Phone of")} data-testid="phone-of" value={myNumber} onChange={(e) => changeNumber(e.target.value)}>
+              {!owner && <option value={myNumber}>{tr("その他の番号", "Another number")}</option>}
+              {CONTACT_PHONES.map((c) => (
+                <option key={c.phone} value={c.phone}>
+                  {tr(`${c.display_name_ja}さんの電話`, `Phone of ${c.display_name_en}`)}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
 
         {stage === "home" && (
@@ -218,7 +244,7 @@ export function Phone() {
               <summary>{tr("この端末の番号(テスト用)", "This phone's number (for testing)")}</summary>
               <label className="field">
                 {tr("発信者番号", "Caller number")}
-                <input value={myNumber} onChange={(e) => setMyNumber(e.target.value)} aria-label={tr("発信者番号", "Caller number")} />
+                <input value={myNumber} onChange={(e) => changeNumber(e.target.value)} aria-label={tr("発信者番号", "Caller number")} />
               </label>
             </details>
           </div>
@@ -311,7 +337,7 @@ export function Phone() {
                 </p>
               )}
             </div>
-            {!ended && <SampleLines who="contact" language={callLang} disabled={verified !== true} onPick={setText} />}
+            {!ended && <SampleLines who="contact" language={callLang} customerRef={owner?.customer_ref} disabled={verified !== true} onPick={setText} />}
             {!ended && (
               <form onSubmit={sendTurn} className="turn-form">
                 <input lang={callLang} value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("話す内容を入力", "Type what you say")} aria-label={tr("通話の発言", "Call speech")} />

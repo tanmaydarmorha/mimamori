@@ -26,7 +26,10 @@ class BankView:
         return next((p for p in self.playbooks if p["id"] == playbook_id), None)
 
     def playbook_for(self, hypothesis: str) -> dict | None:
-        return next((p for p in self.playbooks if p.get("hypothesis") == hypothesis), None)
+        """The only approved playbook for the hypothesis. With several (`other_scam`), none: only the matched
+        playbook id says which story it is, and guessing would show another story's playbook."""
+        found = [p for p in self.playbooks if p.get("hypothesis") == hypothesis]
+        return found[0] if len(found) == 1 else None
 
     def playbooks_for_model(self) -> list[dict]:
         return [{k: pb[k] for k in PLAYBOOK_KEYS if k in pb} for pb in self.playbooks]

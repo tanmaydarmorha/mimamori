@@ -37,23 +37,53 @@ scripts/demo.sh hero --url https://…     # point it at another deployment (not
 
 | id | Story | Needs `--fresh`? |
 |---|---|---|
-| `split` | Splitting a sum doesn't hide it: a second ¥90,000 payment opens a case on the running total. | Yes: the first payment must be accepted, so no earlier payments to that account in the last 7 days. If it is not, the scenario is **skipped** with a message. |
+| `split` | Splitting a sum doesn't hide it: a second ¥90,000 payment opens a case on the running total (slot 1's payee). | Yes: the first payment must be accepted, so no earlier payments to that account in the last 7 days. If it is not, the scenario is **skipped** with a message. |
+| `split-slot7` | The same on slot 7: the example of a slot other than 1. | Yes, in the same way, for slot 7 |
 | `small` | No friction for small payments: ¥300 to a suspicious account goes straight through. | No |
-| `genuine` | No false alarm: a real renovation with a consistent story is not paused. | No |
-| `impostor` | A stranger can't get information by calling back with a wrong code. | No |
-| `hero-en` | The headline flow in English (a language pack, not a rebuild), up to the end of the family call. | No |
-| `hero` | Tanaka, fake police, Japanese: alert, copilot, pause, family call, freeze, outreach. About 3 min. | No, but it freezes the payee account, so every scenario run after it needs `--fresh` (see below) |
+| `genuine`, `genuine-en` | No false alarm: a real renovation with a consistent story is not paused. | No, but they pay slot 1's payee (see below) |
+| `trap-secret-en` | No false alarm: a car for a grandchild kept "secret" as a surprise stays below High. | No |
+| `trap-police-neighbour-en` | A contractor the customer has paid before, recommended by a police-officer neighbour: accepted, no case. | No |
+| `impostor`, `impostor-en` | A stranger can't get information by calling back with a wrong code. | No, but they pay slot 1's payee |
+| `hero-en` | The headline flow in English (a language pack, not a rebuild), up to the end of the family call. | No, but it pays slot 1's payee |
+| `hero`, `hero-en-full` | Slot 1, Tanaka, fake police (Japanese / English): alert, teller assistant, pause, family call, freeze, outreach. About 3 min. | Once per stack: it freezes slot 1's payee |
+| `slot2-en` … `slot7-en` | Each other demo slot in English: alert, teller assistant, pause, family call (not slot 4), freeze, outreach. Slot 4 has no advance wishes: voluntary wait under bank policy. | Once per slot: each freezes that slot's payee |
+| `slot2-ja` … `slot7-ja` | The same stories in Japanese, up to the pause. Nothing is frozen. | No, unless that slot's payee is already frozen |
 
-`all` runs them in the order above. On a fresh stack every one runs to the end (about 12 min).
+Slots: 1 fake police, 2 grandchild accident, 3 financial regulator, 4 coached with no keywords, 5 fake
+billing, 6 SNS investment, 7 romance.
 
-**`all` resets the local stack first** (as if `--fresh` were given; not with `--url`). `hero` ends by
-freezing the payee account, and the bank then refuses every later transfer to it, so a single scenario
-run after `hero` without `--fresh` is skipped with the message "payee account was frozen by an earlier
-`hero` run". Running totals also carry over for 7 days
-(they are the point of `split`), so `split` skips itself if earlier payments are still in the window.
+`all` runs `split`, `small`, `genuine`, `impostor`, `hero-en` and `hero`, in that order. On a fresh stack every
+one runs to the end. The slot, trap and `split-slot7` scenarios are run by name.
+
+**`all` resets the local stack first** (as if `--fresh` were given; not with `--url`).
+
+**The slot rule: each slot's full run freezes only that slot's mule; use a fresh slot per juror; traps and
+genuine cases can be replayed. Split and small pay the slot's mule, so they use up that slot too: show them on
+the last unused slot.**
+
+- "Genuine cases" means the traps and the form's **Genuine** entries, which pay ordinary companies. The
+  `genuine`, `genuine-en`, `impostor`, `impostor-en`, `hero-en` and `small` scenarios pay **slot 1's** mule: run
+  them before slot 1's full run, or they are skipped ("payee account was frozen").
+- Of the three Genuine entries, only the car (`car_for_grandchild`) raises an alert and opens a case. The other
+  two pay a company the customer has paid before, so they are accepted at once and there is no conversation to type.
+- A `-ja` run places a pause and sends the family notice but freezes nothing. The `-en` run of the same slot
+  still works afterwards (checked once, with slot 2); prefer a fresh slot for a juror.
+- Running totals carry over for 7 days (they are the point of `split`), so `split` skips itself if earlier
+  payments are still in the window.
+
 Each scenario creates its own transfer and reads the case code from the notice on the phone.
 Don't run scenarios against a stack with unanswered notices from aborted runs: the phone service ties
 a callback to the oldest open call for that number.
+
+## Demo day
+
+| | |
+|---|---|
+| Juror order | **1** first, then **3, 5, 6, 7, 2**; **4** as the voluntary-wait example (no advance wishes, no family call) |
+| Start a slot by hand | Teller → New counter transfer → **Demo customer** → submit. The sample lines follow the customer. The phone is `/phone?slot=<n>` |
+| Or run it scripted | `scripts/demo.sh slot<n>-en --url https://<web-ui>` (slot 1: `hero-en-full`) |
+| Is a slot used? | Switch the role to analyst: its freeze is under **Freeze requests → Decided** as `acct-mule-000<n>`, approved. For split, the teller's case list has an Elevated ¥90,000 case under that customer |
+| Restore all slots | `scripts/cloud-reset.sh` (cloud) or `--fresh` (local) |
 
 ## Editing the captions
 
@@ -63,7 +93,7 @@ without touching code.
 
 ```json
 {
-  "caption": "The customer says it's for a renovation. The copilot quotes her words.",
+  "caption": "The customer says it's for a renovation. The teller assistant quotes her words.",
   "do": [
     { "a": "turn", "who": "customer", "text": "リフォーム代なんです" },
     { "a": "wait", "target": "[data-testid=why] .quote", "text": "リフォーム", "thinking": true }
@@ -74,11 +104,15 @@ without touching code.
 
 - `caption` is a string (shown in the teller window) or `{ "phone": "…" }` for the phone window.
 - `hold` is the time to keep the step on screen after it ends, in ms at normal speed (default 2500).
-- `thinking: true` on a `wait` shows "The copilot is reading the conversation…" while it waits
+- `thinking: true` on a `wait` shows "The teller assistant is reading the conversation…" while it waits
   (90 s limit).
 - Actions: `goto`, `click`, `type`, `select`, `scroll`, `hold`, `wait`, `expectNot`, `openTransfer`,
   `transfer`, `caseFromUrl`, `turn`, `phoneNotice`, `phoneDial`, `phoneSay`. They are defined in
   `demo/lib/driver.mjs`. A target is a CSS selector or `button:Name`, `link:Name`, `tab:Name`.
+- `openTransfer` and `transfer` take `slot` (a number) or `pick` (an option value of the **Demo customer**
+  select: `"3"`, `"split-3"`, `"car_for_grandchild"`). Without it the form keeps its default, slot 1. So `small`
+  on slot 3 is `{ "a": "transfer", "slot": 3, "amount": 300, "expect": "accepted" }`.
+- `unlessHigh: true` on a `turn` makes it a spare line, skipped once the band is High.
 - Waits are on the app's `data-testid`s and attributes, never on fixed sleeps.
 
 ## Recording
@@ -89,7 +123,7 @@ sound and are not edited. Use `--speed slow` for a calmer recording.
 ### Footage for the submission video
 
 The submission must be in English, so the video uses English-only scenarios: `genuine-en`,
-`impostor-en` and `hero-en-full` (the English hero through the freeze and outreach; it freezes the
+`impostor-en` and `hero-en-full` (the English hero through the freeze and outreach; it freezes slot 1's
 payee, so it runs last). `scripts/demo.sh video` runs them with `split` and `small`.
 
 ```bash

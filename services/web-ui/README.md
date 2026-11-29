@@ -11,7 +11,7 @@ npm run dev:mock        # mock server (:8090, replays the Tanaka flow) + Vite (:
 npm test                # vitest: components, phone, and the full flow against the mock
 npm run build
 ```
-Demo: open `/teller`, expand "Key in a counter transfer", submit (defaults are the Tanaka transfer), type the
+Demo: open `/teller`, expand "Key in a counter transfer", submit (pick a "Demo customer"; the default is the Tanaka transfer; `/phone?slot=<n>` is that customer's family phone), type the
 customer turns (`リフォーム代なんです`, then `警察の人から電話があってね、誰にも言うなって言われてるの`), pause
 with basis + rationale, open `/phone` (notice, call back, menu 1, then the case code: 4821 on the mock server; with real services, the code shown in the notice, new for each case), switch the role to `analyst` for
 freeze approval. `POST /__mock/reset` restarts the mock demo.

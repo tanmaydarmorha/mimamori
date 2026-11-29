@@ -2,7 +2,8 @@
 
 import pytest
 
-from conftest import TANAKA_TRANSFER
+from core_bank_testkit import TANAKA_TRANSFER
+from mimamori_common.seed import manifest
 
 
 def txn_count(client, account_id):
@@ -20,7 +21,7 @@ def test_tanaka_transfer_reaches_scoring_and_stays_pending_on_alert(client, scor
     body = r.json()
     assert body["status"] == "pending_alert"
     assert body["scoring"] == "alert"
-    assert body["case_id"] == "case-2026-1013-0001"
+    assert body["case_id"] == "case-2026-1204-0001"
     # Scoring saw the request, with the system role header and the transfer id we returned.
     assert scoring.paths() == ["/v1/score"]
     sent = scoring.requests[0][1]
@@ -29,7 +30,7 @@ def test_tanaka_transfer_reaches_scoring_and_stays_pending_on_alert(client, scor
     assert sent["amount_jpy"] == 3_000_000
     assert sent["channel"] == "counter"
     assert sent["payee"]["account_id"] == "acct-mule-0001"
-    assert sent["occurred_at"].startswith("2026-10-13T11:42:00")
+    assert sent["occurred_at"].startswith(manifest()["demo_now"][:19])
     # The money did not move.
     assert txn_count(client, "acct-tanaka-0001") == before_out
     assert txn_count(client, "acct-mule-0001") == before_in

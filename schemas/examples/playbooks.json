@@ -296,5 +296,424 @@
         }
       ]
     }
+  },
+  {
+    "id": "pb.other_scam.fake_billing",
+    "version": 1,
+    "status": "approved",
+    "approved_by": "seed (team), pending analyst review",
+    "approved_at": "2026-11-29T00:00:00+09:00",
+    "regions": [
+      "JP"
+    ],
+    "first_seen": null,
+    "sources": [
+      {
+        "publisher": "警察庁組織犯罪対策部 (特殊詐欺の手口と対策)",
+        "url": "https://www.npa.go.jp/bureau/criminal/souni/tokusyusagi/teguchi-taisaku.pdf",
+        "published_at": "2023-04-13"
+      }
+    ],
+    "hypothesis": "other_scam",
+    "name": "Fake billing: pay an unpaid fee today or be sued",
+    "impersonates": [
+      "lawyer",
+      "debt collection agency",
+      "company claiming unpaid fees"
+    ],
+    "contact_channels": [
+      "phone",
+      "sms",
+      "letter"
+    ],
+    "script_phrases": [
+      "未納料金があります",
+      "本日中に支払わないと裁判になる",
+      "訴訟を取り下げる手続き",
+      "ご家族に知られないうちに"
+    ],
+    "victim_instructions": [
+      "act_today",
+      "secrecy_from_family",
+      "transfer_to_designated_account"
+    ],
+    "cover_stories": [
+      {
+        "ja": "未払いの料金の支払い",
+        "en": "paying an unpaid fee"
+      },
+      {
+        "ja": "解決金",
+        "en": "a settlement fee"
+      }
+    ],
+    "payment_methods": [
+      "transfer"
+    ],
+    "targets": "anyone who receives the call or message; no age rule",
+    "question_bank": {
+      "questions": [
+        {
+          "id": "q.other_scam.billing_call_official",
+          "ja": "念のため、請求元の公式ホームページに載っている番号へ、ご一緒にお電話してみませんか。",
+          "en": "Shall we call the company on a number from its official website?",
+          "purpose": "verify_purpose",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.billing_service_used",
+          "ja": "その料金は、ご自身で利用されたお覚えのあるサービスのものですか。",
+          "en": "Is this charge for a service you remember using yourself?",
+          "purpose": "verify_purpose",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.billing_how_told",
+          "ja": "未納のお知らせは、どなたから、どのような方法で届きましたか。",
+          "en": "Who told you about the unpaid charge, and how did it reach you?",
+          "purpose": "check_contact",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        }
+      ],
+      "hold_lines": [
+        {
+          "id": "h.other_scam.fake_billing",
+          "ja": "急いで支払うように言われた請求は、念のため確認が必要な場合がございます。請求元を確認する間、少しお待ちいただけますでしょうか。",
+          "en": "A bill you are pressed to pay at once is worth checking first. May I ask you to wait a little while we confirm who is asking?",
+          "for_hypotheses": [
+            "other_scam"
+          ],
+          "source": "team wording"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pb.other_scam.sns_investment",
+    "version": 1,
+    "status": "approved",
+    "approved_by": "seed (team), pending analyst review",
+    "approved_at": "2026-11-29T00:00:00+09:00",
+    "regions": [
+      "JP"
+    ],
+    "first_seen": null,
+    "sources": [
+      {
+        "publisher": "警察庁 (令和6年における特殊詐欺及びSNS型投資・ロマンス詐欺の認知・検挙状況等について 確定値版)",
+        "url": "https://www.npa.go.jp/bureau/criminal/souni/tokusyusagi/hurikomesagi_toukei2024.pdf",
+        "published_at": "2025-05-23"
+      }
+    ],
+    "hypothesis": "other_scam",
+    "name": "SNS investment: pay a fee to release 'profits'",
+    "impersonates": [
+      "investment adviser",
+      "investment company staff"
+    ],
+    "contact_channels": [
+      "messaging_app",
+      "phone"
+    ],
+    "script_phrases": [
+      "必ず儲かる",
+      "利益を引き出すには手数料が必要",
+      "枠が限られているので内緒に",
+      "今日が期限"
+    ],
+    "victim_instructions": [
+      "act_today",
+      "secrecy_from_family",
+      "transfer_to_designated_account"
+    ],
+    "cover_stories": [
+      {
+        "ja": "投資の追加資金",
+        "en": "adding money to an investment"
+      },
+      {
+        "ja": "出金手数料",
+        "en": "a withdrawal fee"
+      }
+    ],
+    "payment_methods": [
+      "transfer"
+    ],
+    "targets": "people approached on social media; no age rule",
+    "question_bank": {
+      "questions": [
+        {
+          "id": "q.other_scam.investment_withdraw_first",
+          "ja": "先に何もお支払いせずに、利益を引き出すことはできますか。",
+          "en": "Can you withdraw your profits without paying anything first?",
+          "purpose": "verify_purpose",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.investment_met_adviser",
+          "ja": "その投資の担当の方には、直接お会いになったことがありますか。",
+          "en": "Have you met the investment adviser in person?",
+          "purpose": "check_contact",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.investment_registered",
+          "ja": "その会社が金融庁に登録されているか、ご一緒に確認してみませんか。",
+          "en": "Shall we check together whether the company is registered with the Financial Services Agency?",
+          "purpose": "verify_purpose",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        }
+      ],
+      "hold_lines": [
+        {
+          "id": "h.other_scam.sns_investment",
+          "ja": "利益を受け取る前にお金を求められる投資は、注意が必要な場合がございます。確認する間、少しお待ちいただけますでしょうか。",
+          "en": "An investment that asks for money before paying out can be a warning sign. May I ask you to wait a little while we check?",
+          "for_hypotheses": [
+            "other_scam"
+          ],
+          "source": "team wording"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pb.other_scam.romance",
+    "version": 1,
+    "status": "approved",
+    "approved_by": "seed (team), pending analyst review",
+    "approved_at": "2026-11-29T00:00:00+09:00",
+    "regions": [
+      "JP"
+    ],
+    "first_seen": null,
+    "sources": [
+      {
+        "publisher": "警察庁 (令和6年における特殊詐欺及びSNS型投資・ロマンス詐欺の認知・検挙状況等について 確定値版)",
+        "url": "https://www.npa.go.jp/bureau/criminal/souni/tokusyusagi/hurikomesagi_toukei2024.pdf",
+        "published_at": "2025-05-23"
+      }
+    ],
+    "hypothesis": "other_scam",
+    "name": "Romance: pay customs for a gift from a partner met online",
+    "impersonates": [
+      "partner met online who lives abroad",
+      "customs or delivery company"
+    ],
+    "contact_channels": [
+      "messaging_app",
+      "email"
+    ],
+    "script_phrases": [
+      "荷物を送った",
+      "税関で止まっている",
+      "関税を立て替えてほしい",
+      "会うまで誰にも言わないで"
+    ],
+    "victim_instructions": [
+      "act_today",
+      "secrecy_from_family",
+      "transfer_to_designated_account"
+    ],
+    "cover_stories": [
+      {
+        "ja": "海外からの荷物の関税",
+        "en": "customs fees for a parcel from abroad"
+      },
+      {
+        "ja": "知人への送金",
+        "en": "helping a friend"
+      }
+    ],
+    "payment_methods": [
+      "transfer"
+    ],
+    "targets": "people approached on social media or matching apps; no age rule",
+    "question_bank": {
+      "questions": [
+        {
+          "id": "q.other_scam.romance_met_in_person",
+          "ja": "お相手の方には、直接お会いになったことがありますか。",
+          "en": "Have you met this person in person?",
+          "purpose": "check_contact",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.romance_customs_notice",
+          "ja": "税関や配送会社の公式の窓口に、ご自身で確認されましたか。",
+          "en": "Have you checked with customs or the delivery company through their official contacts?",
+          "purpose": "verify_purpose",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.romance_asked_before",
+          "ja": "お相手の方から、これまでにもお金を頼まれたことはありますか。",
+          "en": "Has this person asked you for money before?",
+          "purpose": "check_instructions",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        }
+      ],
+      "hold_lines": [
+        {
+          "id": "h.other_scam.romance",
+          "ja": "お会いしたことのない方のためのお支払いは、念のため確認が必要な場合がございます。少しの間お待ちいただけますでしょうか。",
+          "en": "A payment for someone you have not met is worth checking first. May I ask you to wait a little, just in case?",
+          "for_hypotheses": [
+            "other_scam"
+          ],
+          "source": "team wording"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pb.other_scam.regulator_impersonation",
+    "version": 1,
+    "status": "approved",
+    "approved_by": "seed (team), pending analyst review",
+    "approved_at": "2026-11-29T00:00:00+09:00",
+    "regions": [
+      "JP"
+    ],
+    "first_seen": null,
+    "sources": [
+      {
+        "publisher": "警察庁組織犯罪対策部 (特殊詐欺の手口と対策)",
+        "url": "https://www.npa.go.jp/bureau/criminal/souni/tokusyusagi/teguchi-taisaku.pdf",
+        "published_at": "2023-04-13"
+      }
+    ],
+    "hypothesis": "other_scam",
+    "name": "Financial regulator impersonation: move savings to a protected account",
+    "impersonates": [
+      "Financial Services Agency official",
+      "national association of banks staff"
+    ],
+    "contact_channels": [
+      "phone",
+      "letter"
+    ],
+    "script_phrases": [
+      "口座が詐欺グループに使われている",
+      "保護口座に移す",
+      "銀行員も関係しているかもしれない",
+      "調査後に返金する"
+    ],
+    "victim_instructions": [
+      "secrecy_from_family",
+      "secrecy_from_bank",
+      "act_today",
+      "transfer_to_designated_account"
+    ],
+    "cover_stories": [
+      {
+        "ja": "家の修理代",
+        "en": "home repairs"
+      },
+      {
+        "ja": "資産の保全",
+        "en": "protecting savings"
+      }
+    ],
+    "payment_methods": [
+      "transfer"
+    ],
+    "targets": "account holders reached by phone; no age rule",
+    "question_bank": {
+      "questions": [
+        {
+          "id": "q.other_scam.regulator_call_back",
+          "ja": "金融庁の代表番号を調べて、こちらから一緒にお電話してみませんか。",
+          "en": "Shall we look up the Financial Services Agency's main number and call them together?",
+          "purpose": "check_contact",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.regulator_account_owner",
+          "ja": "お振込先の口座は、どなたの名義だと説明を受けていますか。",
+          "en": "Whose account were you told you are sending the money to?",
+          "purpose": "confirm_details",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        },
+        {
+          "id": "q.other_scam.regulator_told_not_to_explain",
+          "ja": "銀行の窓口では詳しく話さないように、と言われていませんか。",
+          "en": "Were you told not to explain this to bank staff?",
+          "purpose": "check_instructions",
+          "separates": [
+            "legitimate",
+            "other_scam"
+          ],
+          "slots": [],
+          "source": "team wording"
+        }
+      ],
+      "hold_lines": [
+        {
+          "id": "h.other_scam.regulator_impersonation",
+          "ja": "金融庁が、お電話で預金を別の口座に移すようお願いすることはございません。確認する間、少しお待ちいただけますでしょうか。",
+          "en": "The Financial Services Agency never asks by phone for savings to be moved to another account. May I ask you to wait a little while we check?",
+          "for_hypotheses": [
+            "other_scam"
+          ],
+          "source": "team wording"
+        }
+      ]
+    }
   }
 ]

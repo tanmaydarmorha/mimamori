@@ -2,7 +2,7 @@
 
 import json
 
-from conftest import ANALYST, REPLAY, STAFF, replay
+from case_svc_testkit import ANALYST, REPLAY, STAFF, replay
 
 from mimamori_common.llm import FakeClient
 from mimamori_common.seed import manifest

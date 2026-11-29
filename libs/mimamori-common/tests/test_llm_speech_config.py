@@ -1,6 +1,8 @@
 import asyncio
 import json
+import random
 import re
+from datetime import date, datetime, timedelta
 
 import httpx
 import pytest
@@ -10,7 +12,7 @@ from mimamori_common.llm import _GoogleRest, FakeClient, FakeClientExhausted, Mo
 from mimamori_common.schemas import inline_refs, load_schema
 from mimamori_common.speech import TextOnly, TypedInput, get_stt, get_tts
 
-from .conftest import SPIKE
+from common_testkit import SPIKE
 
 
 def run(coro):
@@ -27,9 +29,37 @@ def test_settings_defaults_and_env(monkeypatch):
 
 
 def test_demo_clock(monkeypatch):
-    monkeypatch.setenv("MIMAMORI_DEMO_NOW", "2026-10-13T11:42:00+09:00")
-    assert Settings.from_env().now().isoformat() == "2026-10-13T11:42:00+09:00"
+    monkeypatch.setenv("MIMAMORI_DEMO_NOW", "2026-12-04T11:42:00+09:00")
+    assert Settings.from_env().now().isoformat() == "2026-12-04T11:42:00+09:00"
     assert Settings().now().tzinfo == JST
+
+
+def _seconds_of_day(t):
+    return t.hour * 3600 + t.minute * 60 + t.second + t.microsecond / 1e6
+
+
+def _assert_real_time_of_day(now):
+    gap = abs(_seconds_of_day(now) - _seconds_of_day(datetime.now(JST)))
+    assert min(gap, 86_400 - gap) < 1  # allows for a run across midnight
+
+
+def test_demo_date_keeps_the_real_time_of_day(monkeypatch):
+    monkeypatch.delenv("MIMAMORI_DEMO_NOW", raising=False)
+    monkeypatch.setenv("MIMAMORI_DEMO_DATE", "2026-12-04")
+    now = Settings.from_env().now()
+    assert now.date() == date(2026, 12, 4) and now.utcoffset() == timedelta(hours=9)
+    _assert_real_time_of_day(now)
+
+
+def test_demo_now_wins_over_demo_date():
+    s = Settings(demo_now="2026-04-10T10:35:00+09:00", demo_date="2026-12-04")
+    assert s.now().isoformat() == "2026-04-10T10:35:00+09:00"
+
+
+def test_no_demo_clock_is_real_time(monkeypatch):
+    monkeypatch.delenv("MIMAMORI_DEMO_NOW", raising=False)
+    monkeypatch.delenv("MIMAMORI_DEMO_DATE", raising=False)
+    assert abs((Settings.from_env().now() - datetime.now(JST)).total_seconds()) < 1
 
 
 def test_parse_json_accepts_fences_and_rejects_prose():
@@ -138,7 +168,8 @@ def _rest(statuses, *, timeout_s=120.0, max_retries=4):
     return rest, waits, calls
 
 
-def test_vertex_retries_429_with_growing_backoff():
+def test_vertex_retries_429_with_growing_backoff(monkeypatch):
+    monkeypatch.setattr(random, "uniform", lambda a, b: 1.0)  # jitter can otherwise shorten the second wait
     rest, waits, calls = _rest([(429, {}), (429, {}), (200, {})])
     data, _ = run(rest.post("https://x/y", {"a": 1}))
     assert data == {"ok": True} and len(calls) == 3

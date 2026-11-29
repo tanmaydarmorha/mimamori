@@ -1,13 +1,13 @@
-import { DEMO_LINES, glossFor } from "../demoLines";
+import { glossFor, sampleLinesFor } from "../demoLines";
 import { useLang } from "../i18n";
 
 /** Quiet row of sample-line buttons. Clicking fills the input; it never sends. */
-export function SampleLines({ who, language = "ja", onPick, disabled }: { who: "customer" | "contact"; language?: "ja" | "en"; onPick: (text: string) => void; disabled?: boolean }) {
+export function SampleLines({ who, language = "ja", customerRef, onPick, disabled }: { who: "customer" | "contact"; language?: "ja" | "en"; customerRef?: string; onPick: (text: string) => void; disabled?: boolean }) {
   const { tr } = useLang();
   return (
     <div className="sample-lines" data-testid="sample-lines">
       <span className="muted small">{tr("例文", "Sample lines")}</span>
-      {DEMO_LINES.filter((l) => l.who === who && l.language === language).map((l) => (
+      {sampleLinesFor(who, language, customerRef).map((l) => (
         <button key={l.id} type="button" className="sample" disabled={disabled} onClick={() => onPick(l.text)} title={l.text}>
           {tr(l.label_ja, l.label_en)}
         </button>

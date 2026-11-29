@@ -32,12 +32,16 @@ export function DecisionPanel({
 
   const recommended = kase.card?.risk.pause_recommended ?? false;
   const contactReached = kase.contact_view?.reached === true;
+  // case-svc refuses basis advance_wishes (409) without wishes on file; unknown keeps the option enabled
+  const noWishes =
+    kase.card?.claims.some((c) => c.kind === "fact" && c.source.tool === "get_advance_wishes" && c.source.field === "wishes_on_file" && c.source.value === false) ?? false;
+  const basisOk = basis === "bank_policy" || (basis === "advance_wishes" && !noWishes);
   const decided = kase.status === "released" || kase.status === "closed";
   const needsManager = mode === "release" && reason === "manager_review_second_confirmation";
   const rationaleOk = rationale.trim().length > 0;
   const managerOk = !needsManager || (managerId.trim() !== "" && second.trim() !== "" && managerId.trim() !== second.trim());
   const valid =
-    rationaleOk && managerOk && (mode === "pause" ? basis !== "" : reason !== "") && !(reason === "customer_override_after_contact_reached" && !contactReached);
+    rationaleOk && managerOk && (mode === "pause" ? basisOk : reason !== "") && !(reason === "customer_override_after_contact_reached" && !contactReached);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -106,7 +110,10 @@ export function DecisionPanel({
               {tr("根拠(必須)", "Basis (required)")}
               <select value={basis} onChange={(e) => setBasis(e.target.value as typeof basis)} aria-label={tr("根拠", "Basis")}>
                 <option value="">{tr("選択してください", "Select a basis")}</option>
-                <option value="advance_wishes">{tr("事前のご希望(待機の取り決め)", "Advance wishes (cooling-off)")}</option>
+                <option value="advance_wishes" disabled={noWishes}>
+                  {tr("事前のご希望(待機の取り決め)", "Advance wishes (cooling-off)")}
+                  {noWishes ? tr("(ご希望の登録なし)", " (no wishes on file)") : ""}
+                </option>
                 <option value="bank_policy">{tr("銀行の方針(任意の待機)", "Bank policy (voluntary wait)")}</option>
               </select>
             </label>

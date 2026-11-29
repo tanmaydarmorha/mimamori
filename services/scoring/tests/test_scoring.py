@@ -6,9 +6,11 @@ import statistics
 import time
 from datetime import timedelta
 
-from conftest import score_body
+import pytest
+from scoring_testkit import score_body
 from mimamori_common.models import BankTransaction
 from mimamori_common.models.baseline import Baseline, WatchlistSnapshot
+from mimamori_common.seed import manifest
 
 
 def signal_values(body: dict) -> dict[tuple[str, str], object]:
@@ -148,7 +150,7 @@ async def test_contractor_history_is_counted(harness):
 
 async def test_no_ordinary_customer_alerts_when_their_last_14_days_are_replayed(harness, bank_data, seed_manifest):
     now = harness.settings.now()
-    mule_payers = {p["customer_ref"] for p in seed_manifest["mule"]["prior_payers"]}
+    paid_mule = {p["customer_ref"]: s["payee_account_id"] for s in seed_manifest["slots"] for p in s["mule_prior_payers"]}
     accounts = {a.account_id: a for a in bank_data.accounts}
     ordinary = [c for c in bank_data.customers if c.customer_ref.startswith("cust-0")]
     assert len(ordinary) == seed_manifest["counts"]["ordinary_customers"]
@@ -166,11 +168,63 @@ async def test_no_ordinary_customer_alerts_when_their_last_14_days_are_replayed(
                     alerts.append((c.customer_ref, t.txn_id, t.counterparty_account_id, [s["code"] for s in out["signals"]]))
     print(f"\nreplayed {replayed} outgoing events for {len(ordinary)} customers; alerts: {alerts}")
     assert replayed > 50
-    # The six customers who paid the mule in the last week are the scenario's victims: their transfer to
-    # the mule is the one thing in their last 14 days that is not normal. Nothing else may alert.
-    unexpected = [a for a in alerts if not (a[0] in mule_payers and a[2] == "acct-mule-0001")]
+    # The customers who paid a slot's mule in the last week are the scenario's victims: their transfer to
+    # that mule is the one thing in their last 14 days that is not normal. Nothing else may alert. (The first payers
+    # into a mule replay before its fan-in has built up, so not all of them do.)
+    unexpected = [a for a in alerts if paid_mule.get(a[0]) != a[2]]
     assert unexpected == []
-    assert {a[0] for a in alerts} <= mule_payers
+    assert {a[0] for a in alerts} <= set(paid_mule)
+    assert harness.case_svc.opened == []
+
+
+# ------------------------------------------------------------------ demo slots
+
+SLOTS = manifest()["slots"]
+
+
+def slot_body(slot: dict, transfer_id: str, **kw) -> dict:
+    return score_body(transfer_id=transfer_id, customer_ref=slot["customer_ref"], account_id=slot["account_id"],
+                      payee={"name_kana": slot["payee_name_kana"], "relation": "same_bank", "account_id": slot["payee_account_id"]}, **kw)
+
+
+@pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])
+async def test_every_slot_transfer_alerts_and_opens_a_case(harness, slot):
+    out = (await harness.client.post("/v1/score", json=slot_body(slot, "tr-slot", amount_jpy=slot["amount_jpy"]))).json()
+    assert out["decision"] == "alert" and out["case_id"]
+    codes = [s["code"] for s in out["signals"]]
+    assert {"new_payee", "payee_account_age", "payer_fan_in"} <= set(codes)
+    assert signal_values(out)[("counterpart_graph", "distinct_payers_7d")] == len(slot["mule_prior_payers"]) + 1
+    assert [o.customer_ref for o in harness.case_svc.opened] == [slot["customer_ref"]]
+
+
+@pytest.mark.parametrize("after_small", [False, True], ids=["fresh", "after_300"])
+@pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])
+async def test_every_slot_split_into_90k_pieces_alerts_on_the_second(harness, slot, after_small):
+    now = harness.settings.now()
+
+    async def pay(transfer_id: str, amount_jpy: int, minutes_ago: int) -> dict:
+        at = now - timedelta(minutes=minutes_ago)
+        body = slot_body(slot, transfer_id, amount_jpy=amount_jpy, occurred_at=at.isoformat())
+        out = (await harness.client.post("/v1/score", json=body)).json()
+        if out["decision"] == "allow":  # the bank books an accepted payment; the running total reads those rows
+            harness.bank.state.book(booked(f"txn-{transfer_id}", slot["account_id"], at, "transfer_out", amount_jpy,
+                                           to_account=slot["payee_account_id"]))
+        return out
+
+    if after_small:
+        assert (await pay("tr-small", 300, 3))["decision"] == "allow"
+    first = await pay("tr-split-1", 90_000, 2)
+    assert first["decision"] == "allow" and first["case_id"] is None, first
+    assert harness.case_svc.opened == []
+    second = await pay("tr-split-2", 90_000, 1)
+    assert second["decision"] == "alert" and second["case_id"], second
+    assert [o.customer_ref for o in harness.case_svc.opened] == [slot["customer_ref"]]
+
+
+@pytest.mark.parametrize("slot", SLOTS, ids=lambda s: s["story"])
+async def test_every_slot_small_payment_to_its_mule_is_accepted(harness, slot):
+    out = (await harness.client.post("/v1/score", json=slot_body(slot, "tr-small", amount_jpy=300))).json()
+    assert out["decision"] == "allow" and out["case_id"] is None, out
     assert harness.case_svc.opened == []
 
 
@@ -178,18 +232,20 @@ async def test_no_ordinary_customer_alerts_when_their_last_14_days_are_replayed(
 
 
 async def test_legit_scenarios_are_scored(harness, seed_manifest):
-    """Outcomes are documented in the README. Renovation to a payee the customer has paid before: allow.
+    """Outcomes are documented in the README. Renovation (and the police neighbour's contractor) to a payee the customer has paid before: allow.
     Car for a grandchild to a brand-new payee with an old account: alert (a large first payment is what
     the counter conversation is for); the copilot, not Scoring, clears it."""
     outcomes = {}
     for sc in seed_manifest["legit_scenarios"]:
-        payee_acct = {"genuine_renovation": "カ）サクラコウムテン", "car_for_grandchild": "カ）ミドリモータース"}[sc["id"]]
+        payee_acct = {"genuine_renovation": "カ）サクラコウムテン", "car_for_grandchild": "カ）ミドリモータース",
+                      "police_neighbour_contractor": "カ）サクラコウムテン"}[sc["id"]]
         r = await harness.client.post("/v1/score", json=score_body(
             transfer_id=f"tr-{sc['id']}", customer_ref=sc["customer_ref"], account_id=sc["account_id"], amount_jpy=sc["amount_jpy"],
             payee={"name_kana": payee_acct, "relation": "same_bank", "account_id": sc["payee_account_id"]}))
         outcomes[sc["id"]] = r.json()
     reno, car = outcomes["genuine_renovation"], outcomes["car_for_grandchild"]
     assert reno["decision"] == "allow"
+    assert outcomes["police_neighbour_contractor"]["decision"] == "allow"
     assert car["decision"] == "alert"
     vals = signal_values(car)
     assert vals[("get_baseline", "new_payee")] is True
@@ -202,10 +258,10 @@ async def test_legit_scenarios_are_scored(harness, seed_manifest):
 
 async def test_watchlist_hit_produces_a_signal_and_alerts(harness):
     snapshot = harness.ref_repo.get_latest_snapshot()
-    snapshot["snapshot_id"] = "2026-10-13"
+    snapshot["snapshot_id"] = manifest()["demo_date"]
     snapshot["entries"].append({
         "list_name": "dicj_frozen_accounts", "name_ja": "（架空）ミドリモータース", "name_kana": "ミドリモータース",
-        "account_hint": None, "notice_date": "2026-10-12", "source_ref": "synthetic-dicj-099",
+        "account_hint": None, "notice_date": "2026-12-03", "source_ref": "synthetic-dicj-099",
     })
     WatchlistSnapshot.model_validate(snapshot)
     harness.ref_repo.put_snapshot(snapshot)

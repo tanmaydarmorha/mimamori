@@ -1,0 +1,177 @@
+{
+  "id": "slot4-ja",
+  "story": "Slot 4, Endo-san, Japanese: alert, teller assistant, pause.",
+  "windows": [
+    "teller"
+  ],
+  "steps": [
+    {
+      "caption": "Endo-san is at the counter and wants to send ¥2,800,000 to a renovation company, カ）アオバリフォーム.",
+      "do": [
+        {
+          "a": "goto",
+          "path": "/teller"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=case-list]"
+        }
+      ]
+    },
+    {
+      "caption": "The teller picks the customer in the form. The sample data fills in.",
+      "do": [
+        {
+          "a": "openTransfer",
+          "slot": 4
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Submit. Before any money moves, the bank's rules check where it is going.",
+      "do": [
+        {
+          "a": "transfer",
+          "expect": "case"
+        }
+      ],
+      "hold": 0
+    },
+    {
+      "caption": "The payee account is 4 days old, and 6 different people have paid it this week. That is enough to raise an alert.",
+      "do": [
+        {
+          "a": "caseFromUrl"
+        }
+      ]
+    },
+    {
+      "caption": "Elevated. The money is held for now and the teller sees the reasons. A reason to ask a question, not an accusation.",
+      "do": [
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner][data-level=elevated]",
+          "thinking": true
+        }
+      ],
+      "hold": 3500
+    },
+    {
+      "caption": "The teller assistant suggests an approved question. The teller taps Say this and asks it.",
+      "do": [
+        {
+          "a": "click",
+          "target": "button:Say this"
+        },
+        {
+          "a": "click",
+          "target": "[data-testid=turn-panel] button[type=submit]"
+        }
+      ],
+      "hold": 1500
+    },
+    {
+      "caption": "The customer answers.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "ちょっとまとまったお金を移したくて。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "The customer goes on. The teller assistant reads each turn.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "理由？…家の修理とか、そういうのに使うの。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "More of the story comes out.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "ある役所の方から連絡があってね、私の口座が悪いことに使われてるかもしれないって。",
+          "settle": true
+        }
+      ]
+    },
+    {
+      "caption": "The story: someone from a government office, with no obvious scam keyword. The warning signs add up.",
+      "do": [
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "調べが終わるまで、こちらの口座に一時的に移しておくようにって。後で全部戻るそうなの。",
+          "settle": true
+        },
+        {
+          "a": "turn",
+          "who": "customer",
+          "text": "家族にはちょっと…。話すと調べの邪魔になるって言われてるから。",
+          "settle": true,
+          "unlessHigh": true
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner][data-level=high]",
+          "thinking": true
+        }
+      ]
+    },
+    {
+      "caption": "High: pause recommended. The bank's own wording to read to the customer is on the band, and the customer's words are quoted as said.",
+      "do": [
+        {
+          "a": "scroll",
+          "target": "[data-testid=hold-line]"
+        }
+      ],
+      "hold": 5000
+    },
+    {
+      "caption": "This customer has no advance wishes on file, so that basis is greyed out. The teller offers a voluntary wait under bank policy.",
+      "do": [
+        {
+          "a": "expectNot",
+          "target": "select[aria-label=Basis] option[value=advance_wishes]:not([disabled])",
+          "message": "slot 4 has no wishes on file, but the advance-wishes basis can be chosen"
+        },
+        {
+          "a": "select",
+          "target": "select[aria-label=Basis]",
+          "value": "bank_policy"
+        },
+        {
+          "a": "type",
+          "target": "textarea[aria-label=Rationale]",
+          "text": "Coached by a caller from a \"government office\" to move money; voluntary wait under bank policy."
+        }
+      ],
+      "hold": 2000
+    },
+    {
+      "caption": "Place pause. The transfer is held, and the band now says paused.",
+      "do": [
+        {
+          "a": "click",
+          "target": "button:Place pause"
+        },
+        {
+          "a": "wait",
+          "target": "[data-testid=risk-banner] .band-state",
+          "text": "/paused/i"
+        }
+      ],
+      "hold": 3500
+    }
+  ]
+}

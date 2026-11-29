@@ -1,6 +1,6 @@
 {
   "id": "hero",
-  "story": "Tanaka, fake police, Japanese: alert, copilot, pause, family call, freeze, outreach (about 3 min).",
+  "story": "Tanaka, fake police, Japanese: alert, teller assistant, pause, family call, freeze, outreach (about 3 min).",
   "windows": [
     "teller",
     "phone"
@@ -63,7 +63,7 @@
       "hold": 4000
     },
     {
-      "caption": "The copilot suggests an approved question. The teller taps Say this and asks it.",
+      "caption": "The teller assistant suggests an approved question. The teller taps Say this and asks it.",
       "do": [
         {
           "a": "click",
@@ -77,7 +77,7 @@
       "hold": 1500
     },
     {
-      "caption": "The customer says it's for a renovation. The copilot quotes her words.",
+      "caption": "The customer says it's for a renovation. The teller assistant quotes her words.",
       "do": [
         {
           "a": "turn",
@@ -321,12 +321,12 @@
       "do": [
         {
           "a": "type",
-          "target": "textarea[aria-label='Decision rationale']",
+          "target": "article.freeze-row:has-text(\"acct-mule-0001\") textarea[aria-label='Decision rationale']",
           "text": "Evidence card reviewed: new account, many payers, fake police call."
         },
         {
           "a": "click",
-          "target": "button:Approve freeze"
+          "target": "article.freeze-row:has-text(\"acct-mule-0001\") button:has-text(\"Approve freeze\")"
         }
       ],
       "hold": 2000
@@ -340,8 +340,8 @@
         },
         {
           "a": "wait",
-          "target": "[data-testid=outreach-count]",
-          "text": "6"
+          "target": "article.outreach-case:has-text(\"acct-mule-0001\") [data-testid=outreach-count]",
+          "text": "/^6$/"
         }
       ],
       "hold": 6000

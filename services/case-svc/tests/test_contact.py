@@ -3,14 +3,16 @@ POST /calls (stubbed), the outcome, and wishes frozen during an open case (DA 12
 
 import json
 import re
+from datetime import datetime, timedelta
 
 import pytest
-from conftest import ANALYST, REPLAY, STAFF, replay
+from case_svc_testkit import ANALYST, REPLAY, STAFF, replay
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from mimamori_common.models import ContactBrief
 from mimamori_common.schemas import load_example, load_schema
+from mimamori_common.seed import manifest
 
 PAUSE = {"action": "pause", "basis": "advance_wishes", "rationale": "Police impersonation and secrecy", "teller_id": "teller-sato"}
 
@@ -98,8 +100,12 @@ def set_wishes(env, **changes):
     env.deps.store.repo.put_wishes(w)
 
 
+def days_before_demo(days: int) -> str:
+    return (datetime.fromisoformat(manifest()["demo_now"]) - timedelta(days=days)).isoformat()
+
+
 @pytest.mark.parametrize("setup,reason", [
-    (lambda env: set_wishes(env, contact={"phone_changed_at": "2026-10-05T10:00:00+09:00"}), "contact_number_changed_recently"),
+    (lambda env: set_wishes(env, contact={"phone_changed_at": days_before_demo(8)}), "contact_number_changed_recently"),
     (lambda env: set_wishes(env, contact={"display_name": "ミライケンセツ代表"}), None),  # a different name: not linked
     (lambda env: set_wishes(env, outbound_notice_consent=False), "no_notice_consent"),
 ])

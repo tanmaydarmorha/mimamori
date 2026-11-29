@@ -24,7 +24,7 @@ docker build -f services/scoring/Dockerfile . && docker run -p 8082:8080 <image>
 ```
 
 Settings come from `mimamori_common.config.Settings` (`MIMAMORI_STORE`, `CORE_BANK_URL`, `CASE_SVC_URL`,
-`MIMAMORI_DEMO_NOW`, `LARGE_TRANSFER_THRESHOLD_JPY`, ...). Thresholds are in `mimamori_scoring/config.py`
+`MIMAMORI_DEMO_DATE`, `MIMAMORI_DEMO_NOW`, `LARGE_TRANSFER_THRESHOLD_JPY`, ...). Thresholds are in `mimamori_scoring/config.py`
 (`SCORING_*` env overrides), e.g. `SCORING_MULE_ALERT_MIN_AMOUNT_JPY` (default 100000): the mule pattern
 (young payee account and fan-in) alone alerts only at or above this amount; below it the decision is
 `allow` with the signals still stored. A watchlist hit alerts at any amount.

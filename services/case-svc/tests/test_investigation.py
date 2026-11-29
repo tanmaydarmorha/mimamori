@@ -3,12 +3,13 @@ that decide what reaches the card."""
 
 import json
 
-from conftest import PLAN, scripted_investigator, tool_results
+from case_svc_testkit import PLAN, scripted_investigator, tool_results
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from mimamori_common.llm import FakeClient
 from mimamori_common.schemas import load_schema
+from mimamori_common.seed import manifest
 
 from case_svc.investigation.tools import TOOL_NAMES
 from case_svc.investigation.verify import values_equal, verify_findings
@@ -142,7 +143,7 @@ def test_other_bank_payee_has_no_counterpart_facts(make_env):
     env.bank.add_transfer("tr-x", __import__("mimamori_common.models", fromlist=["TransferRequest"]).TransferRequest(
         customer_ref="cust-0008", account_id="acct-0008", channel="counter", kind="transfer", amount_jpy=2_500_000,
         payee=__import__("mimamori_common.models", fromlist=["PayeeRef"]).PayeeRef(name_kana="トヨタモビリティ", relation="other_bank")))
-    body = {"transfer_id": "tr-x", "customer_ref": "cust-0008", "account_id": "acct-0008", "opened_at": "2026-10-13T11:42:00+09:00",
+    body = {"transfer_id": "tr-x", "customer_ref": "cust-0008", "account_id": "acct-0008", "opened_at": manifest()["demo_now"],
             "request": {"channel": "counter", "kind": "transfer", "amount_jpy": 2_500_000, "payee": {"name_kana": "トヨタモビリティ", "relation": "other_bank"}},
             "signals": []}
     case_id = env.client.post("/cases", json=body).json()["case_id"]
@@ -161,7 +162,7 @@ def test_open_case_is_idempotent_per_transfer(make_env):
     first = env.open_case()
     again = env.client.post("/cases", json={"transfer_id": "tr-0001", "customer_ref": "cust-tanaka-0001", "account_id": "acct-tanaka-0001",
                                             "request": {"channel": "counter", "kind": "transfer", "amount_jpy": 3_000_000, "payee": None},
-                                            "signals": [], "opened_at": "2026-10-13T11:42:00+09:00"})
+                                            "signals": [], "opened_at": manifest()["demo_now"]})
     assert again.json()["case_id"] == first and len(env.client.get("/cases").json()) == 1
 
 

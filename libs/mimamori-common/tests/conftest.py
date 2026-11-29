@@ -1,12 +1,6 @@
-import json
-from pathlib import Path
-
 import pytest
 
 from mimamori_common.store import reset_memory_stores
-
-REPO = Path(__file__).resolve().parents[3]
-SPIKE = REPO / "spikes" / "gemma-copilot"
 
 
 @pytest.fixture(autouse=True)
@@ -17,7 +11,3 @@ def _clean(monkeypatch):
     reset_memory_stores()
     yield
     reset_memory_stores()
-
-
-def load_json(path: Path):
-    return json.loads(path.read_text())

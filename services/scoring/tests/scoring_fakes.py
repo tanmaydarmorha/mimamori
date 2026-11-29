@@ -93,5 +93,5 @@ class FakeCaseSvc:
                 raise HTTPException(503, "down")
             self.opened.append(body)
             if body.transfer_id not in self.by_transfer:
-                self.by_transfer[body.transfer_id] = OpenCaseResponse(case_id=f"case-2026-1013-{len(self.by_transfer) + 1:04d}", status="open")
+                self.by_transfer[body.transfer_id] = OpenCaseResponse(case_id=f"case-2026-1204-{len(self.by_transfer) + 1:04d}", status="open")
             return self.by_transfer[body.transfer_id].model_dump(mode="json")

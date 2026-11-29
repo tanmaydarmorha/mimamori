@@ -91,7 +91,7 @@ def test_police_summary_needs_officer_name_and_title():
 def test_transfer_and_hold_models_compose():
     req = m.TransferRequest(customer_ref="c", account_id="a", channel="counter", kind="transfer", amount_jpy=3_000_000,
                             payee=m.PayeeRef(name_kana="カ）ミライケンセツ", relation="same_bank", account_id="acct-mule-0001"))
-    t = m.Transfer(transfer_id="tr-1", status="pending_alert", scoring="alert", case_id="case-2026-1013-0007", request=req,
+    t = m.Transfer(transfer_id="tr-1", status="pending_alert", scoring="alert", case_id="case-2026-1204-0007", request=req,
                    created_at="2026-10-13T11:40:00+09:00")
     assert t.hold is None and t.request.amount_jpy == 3_000_000
 

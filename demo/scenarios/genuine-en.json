@@ -72,7 +72,7 @@
       "hold": 3500
     },
     {
-      "caption": "The copilot suggests an approved question. The teller taps Say this and asks it.",
+      "caption": "The teller assistant suggests an approved question. The teller taps Say this and asks it.",
       "do": [
         {
           "a": "click",

@@ -202,6 +202,8 @@ details > summary { cursor: pointer; }
 .phone-top .seg button { color: var(--on-accent); font-size: var(--fs-small); padding: 0 var(--s2); white-space: nowrap; }
 .phone-top .seg button.on { background: var(--asagi); }
 .phone-top .muted { color: var(--on-accent); opacity: 0.8; }
+.phone-top:has(select) { flex-wrap: wrap; }
+.phone-top select { color: var(--ink); padding: var(--s1) var(--s2); } /* its own row: the bar is too narrow beside the number */
 .phone-body { flex: 1; padding: var(--s5) var(--s4) var(--s4); overflow-y: auto; display: flex; flex-direction: column; gap: var(--s3); }
 .phone-body h2 { font-size: var(--fs-title); }
 .notice { max-width: 100%; width: 100%; }
