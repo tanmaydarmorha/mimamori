@@ -74,9 +74,20 @@ async def run_investigation(deps: Deps, case_id: str) -> None:
                     run.results[sig["tool"]] = await TOOLS[sig["tool"]](env)
                 except ApiProblem as err:
                     notes.append(f"{sig['tool']} unavailable: {err.detail}")
+        # The wishes check decides which pause basis is lawful, so it never depends on the model choosing to run it.
+        if "get_advance_wishes" not in run.results:
+            try:
+                run.results["get_advance_wishes"] = await TOOLS["get_advance_wishes"](env)
+            except ApiProblem as err:
+                notes.append(f"get_advance_wishes unavailable: {err.detail}")
         final = run.final or {}
         candidates = [{"tool": s["tool"], "field": s["field"], "value": s["value"], "statement_en": s["statement_en"]} for s in case["signals"]]
         candidates += final.get("facts", [])
+        if wishes := run.results.get("get_advance_wishes"):
+            # Last, so a true claim from the model wins; verify_findings keeps one per field and drops a wrong one.
+            on_file = wishes["wishes_on_file"]
+            candidates.append({"tool": "get_advance_wishes", "field": "wishes_on_file", "value": on_file,
+                               "statement_en": f"Advance wishes on file: {on_file}."})
         verified = verify_findings(candidates, final.get("inferences", []), run.results)
 
         log.info("investigation done case=%s status=%s model_calls=%d tools=%d (%s) seconds=%.1f", case_id, status,
