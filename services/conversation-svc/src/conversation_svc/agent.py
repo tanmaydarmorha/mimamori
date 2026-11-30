@@ -11,7 +11,7 @@ from mimamori_common.models import CallRequest
 from .classifier import Classified, Classifier
 from .fixed_text import text_for
 from .outgoing_check import check_outgoing
-from .templates import TemplateBook
+from .templates import TemplateBook, branch_name
 
 log = logging.getLogger("conversation_svc.agent")
 
@@ -43,11 +43,12 @@ class TurnAgent:
         if phrase and language == "ja" and phrase[-1] not in "。！？、":
             phrase += "。"  # the lead-in and the template body are separate sentences
         text = (phrase + sep if phrase else "") + filled.text
-        verdict = check_outgoing(text, bodies, phrase, language=language)
+        literals = (branch_name(call),)  # allowed as in the notice: a branch name may contain a numeral
+        verdict = check_outgoing(text, bodies, phrase, allowed_literals=literals, language=language)
         if not verdict.ok and phrase:  # drop the connecting phrase silently, keep the template
             log.info("connecting phrase dropped by rule check: %s", verdict.reasons)
             phrase, text = None, filled.text
-            verdict = check_outgoing(text, bodies, language=language)
+            verdict = check_outgoing(text, bodies, allowed_literals=literals, language=language)
         if not verdict.ok:  # should be unreachable: templates are tested clean
             log.error("template failed the rule check (%s): intent=%s", verdict.reasons, filled.intent)
             return TurnReply(text_for(language).safe_fallback, "other", (), classified.signals, True, False, None, classified)

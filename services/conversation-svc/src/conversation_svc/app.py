@@ -237,7 +237,7 @@ def create_conversation_app(settings: Settings | None = None, *, model: ModelCli
                 call.disclosed.extend(reply.disclosed)
                 call.intents.append(reply.intent)
                 await say(ws, reply.text, reply.intent, language, reply.gloss_en)
-                if reply.intent == "coming_to_branch" or call.turns >= tunables.max_turns:
+                if reply.intent in ("coming_to_branch", "goodbye") or call.turns >= tunables.max_turns:
                     ended_reason = "completed"
                     break
         finally:

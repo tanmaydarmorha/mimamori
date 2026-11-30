@@ -14,7 +14,7 @@ from mimamori_common.schemas import load_example
 
 from .fixed_text import NEUTRAL_REFERENCE_EN, REASON_CATEGORY_EN, REASON_CATEGORY_JA, REFERENCE_EN_FOR_JA
 
-SLOTS = {"customer_reference", "reason_category_ja", "reason_category_en"}
+SLOTS = {"customer_reference", "reason_category_ja", "reason_category_en", "branch"}
 _SLOT_RE = re.compile(r"\{([a-z_]+)\}")
 
 
@@ -37,6 +37,12 @@ def _available(field: str, value: object) -> bool:
     if isinstance(value, bool):
         return value  # "customer_at_branch: false" is not something a template can say
     return True
+
+
+def branch_name(call: CallRequest) -> str:
+    """The branch as spoken in the call's language."""
+    branch = call.brief.branch
+    return (branch.name_en or branch.name_ja) if call.brief.language.value == "en" else branch.name_ja
 
 
 def _fill(text: str, slots: dict[str, str]) -> str:
@@ -74,18 +80,21 @@ class TemplateBook:
             ok = False
         slots_ja = {
             "customer_reference": call.brief.customer_reference,
+            "branch": branch_name(call),
             "reason_category_ja": REASON_CATEGORY_JA.get(str(fields.get("reason_category")), ""),
         }
         category = str(fields.get("reason_category"))
         gloss = None
         if call.brief.language.value == "en":
             text = _fill(template.en if ok else template.fallback_en,
-                         {"customer_reference": call.brief.customer_reference, "reason_category_en": REASON_CATEGORY_EN.get(category, "")})
+                         {"customer_reference": call.brief.customer_reference, "branch": branch_name(call),
+                          "reason_category_en": REASON_CATEGORY_EN.get(category, "")})
         else:
             text = _fill(template.ja if ok else template.fallback_ja, slots_ja)
             ref_en = REFERENCE_EN_FOR_JA.get(call.brief.customer_reference, NEUTRAL_REFERENCE_EN)
             gloss = _fill(template.en if ok else template.fallback_en,
-                          {"customer_reference": ref_en, "reason_category_en": REASON_CATEGORY_EN.get(category, "")})
+                          {"customer_reference": ref_en, "branch": call.brief.branch.name_en or call.brief.branch.name_ja,
+                            "reason_category_en": REASON_CATEGORY_EN.get(category, "")})
         return Filled(template.intent.value, text, tuple(requires) if ok else (), not ok, gloss)
 
     def all_bodies(self, call: CallRequest) -> set[str]:

@@ -55,11 +55,53 @@
     "fallback_en": "Thank you. I will let our staff know, and we look forward to seeing you."
   },
   {
-    "intent": "other",
-    "ja": "申し訳ございません、その点については担当者から改めてご説明いたします。",
-    "en": "I'm sorry, our staff will follow up with you on that point.",
+    "intent": "who_is_calling",
+    "ja": "こちらは{branch}です。{customer_reference}の件でご連絡いたしました。",
+    "en": "This is {branch}. We contacted you about {customer_reference}.",
     "requires": [],
-    "fallback_ja": "申し訳ございません、その点については担当者から改めてご説明いたします。",
-    "fallback_en": "I'm sorry, our staff will follow up with you on that point."
+    "fallback_ja": "こちらは{branch}です。{customer_reference}の件でご連絡いたしました。",
+    "fallback_en": "This is {branch}. We contacted you about {customer_reference}."
+  },
+  {
+    "intent": "speak_to_them",
+    "ja": "{customer_reference}は、ただいま当店で職員と一緒にいらっしゃいます。お電話があったことをお伝えいたします。",
+    "en": "Right now, {customer_reference} is with our staff. We will let them know you called.",
+    "requires": [
+      "customer_at_branch"
+    ],
+    "fallback_ja": "お電話があったことは、{customer_reference}にお伝えいたします。",
+    "fallback_en": "We will let {customer_reference} know you called."
+  },
+  {
+    "intent": "is_this_real",
+    "ja": "ご用心なさるのはもっともなことです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
+    "en": "That's a sensible question. Please hang up and call {branch} on the number on our official website or your cash card.",
+    "requires": [],
+    "fallback_ja": "ご用心なさるのはもっともなことです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
+    "fallback_en": "That's a sensible question. Please hang up and call {branch} on the number on our official website or your cash card."
+  },
+  {
+    "intent": "call_later",
+    "ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、いつでもお電話いただけます。",
+    "en": "Of course. Our staff will call you back. You can also call {branch} at any time.",
+    "requires": [],
+    "fallback_ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、いつでもお電話いただけます。",
+    "fallback_en": "Of course. Our staff will call you back. You can also call {branch} at any time."
+  },
+  {
+    "intent": "goodbye",
+    "ja": "お時間をいただき、ありがとうございました。失礼いたします。",
+    "en": "Thank you for your time. Goodbye.",
+    "requires": [],
+    "fallback_ja": "お時間をいただき、ありがとうございました。失礼いたします。",
+    "fallback_en": "Thank you for your time. Goodbye."
+  },
+  {
+    "intent": "other",
+    "ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、{customer_reference}のご様子、お客様にしていただけることをご案内できます。",
+    "en": "I'm sorry, I can't help with that on this call. I can tell you what happened, how {customer_reference} is, and what you can do.",
+    "requires": [],
+    "fallback_ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、{customer_reference}のご様子、お客様にしていただけることをご案内できます。",
+    "fallback_en": "I'm sorry, I can't help with that on this call. I can tell you what happened, how {customer_reference} is, and what you can do."
   }
 ]
