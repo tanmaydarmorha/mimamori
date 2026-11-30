@@ -101,7 +101,7 @@ class Harness:
             for message in messages:
                 ws.send_json(message)
                 out.append(ws.receive_json())
-                if out[-1]["type"] == "say" and out[-1].get("template_intent") == "coming_to_branch":
+                if out[-1]["type"] == "say" and out[-1].get("template_intent") in ("coming_to_branch", "goodbye"):
                     out.append(ws.receive_json())  # ended: completed
                 if out[-1]["type"] == "ended":
                     return out

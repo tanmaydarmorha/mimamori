@@ -632,7 +632,12 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
     account_details: ["口座の残高や番号は、お電話ではお伝えできません。ご了承ください。", "ご心配なお気持ち、お察しいたします。"],
     what_should_i_do: ["もし可能でしたら、当店までお越しいただけますと、お母様も心強いと存じます。", "ありがとうございます。"],
     coming_to_branch: ["ありがとうございます。担当者に伝え、お待ちしております。", "承知いたしました。"],
-    other: ["申し訳ございません、その点については担当者から改めてご説明いたします。", "失礼いたしました。"],
+    who_is_calling: ["こちらはサンプル銀行 駅前支店です。お母様の件でご連絡いたしました。", ""],
+    speak_to_them: ["お母様は、ただいま当店で職員と一緒にいらっしゃいます。お電話があったことをお伝えいたします。", ""],
+    is_this_real: ["ご不安に思われるのはもっともです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、サンプル銀行 駅前支店へおかけ直しください。", ""],
+    call_later: ["かしこまりました。担当者から折り返しお電話いたします。サンプル銀行 駅前支店へも、営業時間内でしたらお電話いただけます。", ""],
+    goodbye: ["お時間をいただき、ありがとうございました。失礼いたします。", ""],
+    other: ["申し訳ございません、そのご用件はこのお電話では承れません。何があったか、お客様にしていただけることをご案内できます。", ""],
   };
   const TEMPLATES_EN = {
     what_happened: ["We asked your mother to wait a short while today, as a precaution. We are checking as a precaution, because we were told of a call from someone claiming to be an official.", "I'm sorry for the worry. "],
@@ -641,24 +646,39 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
     account_details: ["I'm sorry, I'm unable to share account balances or numbers over the phone. Thank you for your understanding.", "I understand. "],
     what_should_i_do: ["If you are able to, it would be reassuring for your mother if you could come to our branch.", "Thank you. "],
     coming_to_branch: ["Thank you. I will let our staff know, and we look forward to seeing you.", ""],
-    other: ["I'm sorry, our staff will follow up with you on that point.", ""],
+    who_is_calling: ["This is Sample Bank, Ekimae Branch. We contacted you about your mother.", ""],
+    speak_to_them: ["Right now, your mother is with our staff. We will let them know you called.", ""],
+    is_this_real: ["That's a sensible question. Please hang up and call Sample Bank, Ekimae Branch on the number on our official website or your cash card.", ""],
+    call_later: ["Of course. Our staff will call you back. You can also call Sample Bank, Ekimae Branch during opening hours.", ""],
+    goodbye: ["Thank you for your time. Goodbye.", ""],
+    other: ["I'm sorry, I can't help with that on this call. I can tell you what happened and what you can do.", ""],
   };
   function classifyEn(t) {
+    if (/who is (this|calling)|who are you|which (bank|branch)|your name/i.test(t)) return "who_is_calling";
+    if (/(talk|speak) (to|with)|put (her|him|them) on/i.test(t)) return "speak_to_them";
+    if (/scam|how do i know|really the bank/i.test(t)) return "is_this_real";
+    if (/call (me )?(back )?later|i'm busy/i.test(t)) return "call_later";
     if (/how much|amount|sum/i.test(t)) return "how_much";
     if (/account|balance|number|pin/i.test(t)) return "account_details";
     if (/coming|on my way|right away|be there/i.test(t)) return "coming_to_branch";
     if (/what should|what do i do/i.test(t)) return "what_should_i_do";
     if (/safe|ok(ay)?\b|where is/i.test(t)) return "is_she_safe";
     if (/what happened|why|what's going on/i.test(t)) return "what_happened";
+    if (/\bbye\b|goodbye|thank you/i.test(t)) return "goodbye";
     return "other";
   }
   function classify(t) {
+    if (/どちら様|誰ですか|どこの(銀行|支店)|お名前/.test(t)) return "who_is_calling";
+    if (/話せ|話したい|代わって|かわって/.test(t)) return "speak_to_them";
+    if (/詐欺|本当に銀行|本物/.test(t)) return "is_this_real";
+    if (/後で|あとで|忙しい/.test(t)) return "call_later";
     if (/いくら|金額|どのくらい|いくつ/.test(t)) return "how_much";
     if (/口座|残高|番号|暗証/.test(t)) return "account_details";
     if (/行きます|向かい|伺い|すぐ(に)?(行|向)/.test(t)) return "coming_to_branch";
     if (/どうすれば|どうしたら|どうしよう/.test(t)) return "what_should_i_do";
     if (/無事|大丈夫|安全|どこ(に)?い/.test(t)) return "is_she_safe";
     if (/何が|どうした|何があ|なぜ|どういう/.test(t)) return "what_happened";
+    if (/さようなら|失礼します|ありがとうございました/.test(t)) return "goodbye";
     return "other";
   }
 
@@ -714,8 +734,9 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
         const [tplEn, connectEn] = TEMPLATES_EN[intent];
         if (intent !== "other") said = true;
         ws.send(JSON.stringify({ type: "say", text: `${connect}${tpl}`, language: kase.language ?? "ja", gloss_en: enCall ? null : `${tplEn}${connectEn ? " (+ a short lead-in, not translated)" : ""}`, audio_b64: null, template_intent: intent }));
-        if (intent === "coming_to_branch") {
-          outcome(kase, { concerned: true, coming_to_branch: true, eta_minutes: 30 });
+        if (intent === "coming_to_branch" || intent === "goodbye") {
+          const coming = intent === "coming_to_branch";
+          outcome(kase, coming ? { concerned: true, coming_to_branch: true, eta_minutes: 30 } : { concerned: said ? true : null, coming_to_branch: null });
           state = "done";
           setTimeout(() => finish("completed"), 100);
         }

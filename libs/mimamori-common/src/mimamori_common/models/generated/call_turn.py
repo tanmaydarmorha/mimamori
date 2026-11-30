@@ -24,6 +24,11 @@ class Intent(Enum):
     what_should_i_do = "what_should_i_do"
     account_details = "account_details"
     coming_to_branch = "coming_to_branch"
+    who_is_calling = "who_is_calling"
+    speak_to_them = "speak_to_them"
+    is_this_real = "is_this_real"
+    call_later = "call_later"
+    goodbye = "goodbye"
     other = "other"
 
 
