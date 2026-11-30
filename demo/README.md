@@ -35,6 +35,8 @@ scripts/demo.sh hero --url https://…     # point it at another deployment (not
 
 ## Scenarios
 
+What each English case is about, with its exact lines: [cases-en.md](cases-en.md).
+
 | id | Story | Needs `--fresh`? |
 |---|---|---|
 | `split` | Splitting a sum doesn't hide it: a second ¥90,000 payment opens a case on the running total (slot 1's payee). | Yes: the first payment must be accepted, so no earlier payments to that account in the last 7 days. If it is not, the scenario is **skipped** with a message. |
