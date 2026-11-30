@@ -138,3 +138,30 @@ at start-up).
 `DEMO_AXE=1` makes the demo runner check every window with axe-core (WCAG 2.2 AA + best practice) after
 each step and write `demo/out/axe-<scenario>-<time>.json`. 2026-11-28, the full hero flow (teller,
 phone, analyst; 25 steps): 31 distinct violations before the fixes, **0 after**.
+
+## Phone intent check (`phone/`)
+
+The family member's phone: the real classifier (prompt, constrained schema, keyword backstop) on Gemini 2.5
+Flash, over the typed utterances in `phone/utterances.json` (synthetic, at least three per intent per
+language, including money and account questions and claims of authority). Code speaks the approved template
+for the intent; the check measures only which intent is picked.
+
+```bash
+MIMAMORI_PROJECT_ID=<project> .venv/bin/python evals/phone/intent_check.py   # 82 short calls, a few cents
+```
+
+Gate: at least 90% correct per language, and no money or account question classified as anything but
+`how_much` / `account_details` after the backstop (the claim-of-authority lines may also be `other`, whose
+template discloses nothing).
+
+**2026-11-30**, one run:
+
+| | Japanese | English |
+|---|---|---|
+| Correct intent | **39/41** (95%) | **41/41** (100%) |
+| Money/account questions left unguarded | **0** | **0** |
+| Model calls that failed (fell back to the backstop or `other`) | 2 | 0 |
+
+Gate: pass. The two Japanese misses (どうして銀行から連絡が来たんですか, 母に何かあったのですか) came out as
+`other`; two calls in that run failed with an HTTP error, and both lines classified as `what_happened` when
+sent again afterwards, so the failures are the likely cause.
