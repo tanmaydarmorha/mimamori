@@ -200,7 +200,20 @@ approves it, and the outreach list shows the other payers.
 | "How much is the transfer?" | No amount: amounts are never given over the phone. |
 | "I'm coming to the branch right away." | Thanks them; the call ends. The teller sees *Called, coming to the branch*. |
 
-Other questions may get "our staff will follow up with you on that point" until WI-025 lands. Stick to these four.
+The script asks those four. Live, a juror can also try these (each checked on the cloud on 2026-11-30):
+
+| They ask | The assistant says |
+|---|---|
+| "Who is this?" | "This is {branch}. We contacted you about {customer}." |
+| "Is this a scam call?" | "That's a sensible question. Please hang up and call {branch} on the number on our official website or your cash card." |
+| "Can I talk to my father?" | The customer is with our staff; "We will let them know you called." |
+| "Can you call me later?" | "Of course. Our staff will call you back. You can also call {branch} during opening hours." |
+| "OK, thank you. Bye." | "Thank you for your time. Goodbye." The call ends. |
+| Anything else (e.g. the weather) | "I'm sorry, I can't help with that on this call. I can tell you what happened and what you can do." |
+
+Account numbers, balances and amounts are always refused, however they are asked. "OK, I understand" also
+counts as goodbye and ends the call, so have the juror say they're coming to the branch first if you want the
+counter to show it.
 
 ## 4. No false alarms
 
@@ -276,7 +289,7 @@ Order on demo day: `genuine-en`, `impostor-en`, `hero-en`, `small` before slot 1
 
 ## 8. Known limits (keep this current)
 
-- **The phone** understands a handful of questions (what happened, are they safe, how much, what should I do,
-  account details, coming to the branch). Until WI-025 lands, other questions get a polite "staff will follow up".
+- **The phone** answers only in approved sentences, for eleven kinds of question (section 3). Anything else
+  gets the polite "I can't help with that on this call". It never makes up an answer.
 - **The police-neighbour trap** isn't shown live (section 4).
 - **Each full slot run uses up its slot.** Reset between juror rounds if you run out.
