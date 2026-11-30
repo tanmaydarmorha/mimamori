@@ -634,10 +634,10 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
     coming_to_branch: ["ありがとうございます。担当者に伝え、お待ちしております。", "承知いたしました。"],
     who_is_calling: ["こちらはサンプル銀行 駅前支店です。お母様の件でご連絡いたしました。", ""],
     speak_to_them: ["お母様は、ただいま当店で職員と一緒にいらっしゃいます。お電話があったことをお伝えいたします。", ""],
-    is_this_real: ["ご用心なさるのはもっともなことです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、サンプル銀行 駅前支店へおかけ直しください。", ""],
-    call_later: ["かしこまりました。担当者から折り返しお電話いたします。サンプル銀行 駅前支店へも、いつでもお電話いただけます。", ""],
+    is_this_real: ["ご不安に思われるのはもっともです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、サンプル銀行 駅前支店へおかけ直しください。", ""],
+    call_later: ["かしこまりました。担当者から折り返しお電話いたします。サンプル銀行 駅前支店へも、営業時間内でしたらお電話いただけます。", ""],
     goodbye: ["お時間をいただき、ありがとうございました。失礼いたします。", ""],
-    other: ["申し訳ございません、そのご用件はこのお電話では承れません。何があったか、お母様のご様子、お客様にしていただけることをご案内できます。", ""],
+    other: ["申し訳ございません、そのご用件はこのお電話では承れません。何があったか、お客様にしていただけることをご案内できます。", ""],
   };
   const TEMPLATES_EN = {
     what_happened: ["We asked your mother to wait a short while today, as a precaution. We are checking as a precaution, because we were told of a call from someone claiming to be an official.", "I'm sorry for the worry. "],
@@ -649,9 +649,9 @@ export function startMock({ port = 8090, delayMs = Number(process.env.MOCK_DELAY
     who_is_calling: ["This is Sample Bank, Ekimae Branch. We contacted you about your mother.", ""],
     speak_to_them: ["Right now, your mother is with our staff. We will let them know you called.", ""],
     is_this_real: ["That's a sensible question. Please hang up and call Sample Bank, Ekimae Branch on the number on our official website or your cash card.", ""],
-    call_later: ["Of course. Our staff will call you back. You can also call Sample Bank, Ekimae Branch at any time.", ""],
+    call_later: ["Of course. Our staff will call you back. You can also call Sample Bank, Ekimae Branch during opening hours.", ""],
     goodbye: ["Thank you for your time. Goodbye.", ""],
-    other: ["I'm sorry, I can't help with that on this call. I can tell you what happened, how your mother is, and what you can do.", ""],
+    other: ["I'm sorry, I can't help with that on this call. I can tell you what happened and what you can do.", ""],
   };
   function classifyEn(t) {
     if (/who is (this|calling)|who are you|which (bank|branch)|your name/i.test(t)) return "who_is_calling";

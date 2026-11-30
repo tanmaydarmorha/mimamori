@@ -74,19 +74,19 @@
   },
   {
     "intent": "is_this_real",
-    "ja": "ご用心なさるのはもっともなことです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
+    "ja": "ご不安に思われるのはもっともです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
     "en": "That's a sensible question. Please hang up and call {branch} on the number on our official website or your cash card.",
     "requires": [],
-    "fallback_ja": "ご用心なさるのはもっともなことです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
+    "fallback_ja": "ご不安に思われるのはもっともです。一度お電話をお切りいただき、当行の公式ホームページかキャッシュカードに記載の番号で、{branch}へおかけ直しください。",
     "fallback_en": "That's a sensible question. Please hang up and call {branch} on the number on our official website or your cash card."
   },
   {
     "intent": "call_later",
-    "ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、いつでもお電話いただけます。",
-    "en": "Of course. Our staff will call you back. You can also call {branch} at any time.",
+    "ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、営業時間内でしたらお電話いただけます。",
+    "en": "Of course. Our staff will call you back. You can also call {branch} during opening hours.",
     "requires": [],
-    "fallback_ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、いつでもお電話いただけます。",
-    "fallback_en": "Of course. Our staff will call you back. You can also call {branch} at any time."
+    "fallback_ja": "かしこまりました。担当者から折り返しお電話いたします。{branch}へも、営業時間内でしたらお電話いただけます。",
+    "fallback_en": "Of course. Our staff will call you back. You can also call {branch} during opening hours."
   },
   {
     "intent": "goodbye",
@@ -98,10 +98,10 @@
   },
   {
     "intent": "other",
-    "ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、{customer_reference}のご様子、お客様にしていただけることをご案内できます。",
-    "en": "I'm sorry, I can't help with that on this call. I can tell you what happened, how {customer_reference} is, and what you can do.",
+    "ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、お客様にしていただけることをご案内できます。",
+    "en": "I'm sorry, I can't help with that on this call. I can tell you what happened and what you can do.",
     "requires": [],
-    "fallback_ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、{customer_reference}のご様子、お客様にしていただけることをご案内できます。",
-    "fallback_en": "I'm sorry, I can't help with that on this call. I can tell you what happened, how {customer_reference} is, and what you can do."
+    "fallback_ja": "申し訳ございません、そのご用件はこのお電話では承れません。何があったか、お客様にしていただけることをご案内できます。",
+    "fallback_en": "I'm sorry, I can't help with that on this call. I can tell you what happened and what you can do."
   }
 ]
