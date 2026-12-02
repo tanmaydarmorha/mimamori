@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mimamori demo console</title>
+<style>
+  :root {
+    --bg: #f3efe8; --panel: #fbf9f5; --ink: #1c2b2d; --muted: #5a6a6c; --line: #d9d2c5;
+    --teal: #1d7171; --teal-soft: #e1eeec; --red: #a83c28; --red-soft: #f6e4df; --amber: #8a5a00; --amber-soft: #f6ecd6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "BIZ UDPGothic", system-ui, -apple-system, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 18px 24px 10px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header .sub { color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; padding: 0 24px 24px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .group + .group { margin-top: 18px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .id { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; }
+  .story { color: var(--muted); font-size: 13.5px; }
+  .tags { display: inline-flex; gap: 6px; margin-left: 8px; }
+  .tag { font-size: 11.5px; padding: 1px 7px; border-radius: 99px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
+  .tag.warn { background: var(--amber-soft); color: var(--amber); }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 7px 14px; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--ink); }
+  button.danger { background: var(--red); border-color: var(--red); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .row.used .id { text-decoration: line-through; color: var(--muted); }
+  .side { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; }
+  @media (max-width: 1000px) { .side { position: static; max-height: none; } }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
+  input, select { width: 100%; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .inline { display: flex; gap: 10px; align-items: end; }
+  .inline > div { flex: 1; }
+  .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--ink); font-size: 14px; }
+  .check input { width: auto; }
+  .status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .pill { padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: 14px; background: var(--teal-soft); color: var(--teal); }
+  .pill.running { background: var(--amber-soft); color: var(--amber); }
+  .pill.failed, .pill.stopped { background: var(--red-soft); color: var(--red); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .slots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .slot { text-align: center; padding: 10px 0 8px; border-radius: 10px; border: 2px solid var(--teal); background: var(--teal-soft); color: var(--teal); font-weight: 700; cursor: pointer; }
+  .slot small { display: block; font-weight: 400; font-size: 11.5px; }
+  .slot.used { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+  pre { margin: 0; height: 300px; overflow: auto; background: #182426; color: #e8efe9; border-radius: 10px; padding: 12px 14px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+  .err { color: var(--red); font-size: 13.5px; min-height: 1.2em; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mimamori demo console</h1>
+  <span class="sub">Starts the scripted demo. Each run opens its own Chrome windows.</span>
+</header>
+<main>
+  <section aria-labelledby="sc-h">
+    <h2 id="sc-h">Scenarios</h2>
+    <div id="groups"></div>
+  </section>
+
+  <div class="side">
+    <section aria-labelledby="st-h">
+      <h2 id="st-h">Now</h2>
+      <div class="status" aria-live="polite"><span id="pill" class="pill">Idle</span><span id="what"></span></div>
+      <div class="actions">
+        <button id="stop" class="danger" disabled>Stop</button>
+        <button id="warm" class="secondary">Warm up services</button>
+        <button id="reset" class="secondary">Reset cloud</button>
+      </div>
+      <div id="err" class="err" role="alert"></div>
+    </section>
+
+    <section aria-labelledby="sl-h">
+      <h2 id="sl-h">Demo slots since the last reset</h2>
+      <div class="slots" id="slots"></div>
+      <p class="hint">A full English run freezes its slot's payee. Reset between jurors. Click a slot to mark it by hand.</p>
+    </section>
+
+    <section aria-labelledby="se-h">
+      <h2 id="se-h">Settings</h2>
+      <label for="url">Prototype URL</label>
+      <input id="url" type="url" autocomplete="off" spellcheck="false" />
+      <label for="project">GCP project (for Reset)</label>
+      <div class="inline">
+        <div><input id="project" autocomplete="off" spellcheck="false" /></div>
+        <button id="save" class="secondary">Save</button>
+      </div>
+      <div class="inline">
+        <div>
+          <label for="speed">Speed</label>
+          <select id="speed"><option value="">Scenario default</option><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select>
+        </div>
+      </div>
+      <label class="check"><input id="captions" type="checkbox" checked /> Show the caption bar (off = clean, for recording)</label>
+      <label class="check"><input id="record" type="checkbox" /> Record a video of each window</label>
+    </section>
+
+    <section aria-labelledby="lg-h">
+      <h2 id="lg-h">Log</h2>
+      <pre id="log" tabindex="0" aria-label="Run log"></pre>
+    </section>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let st = { usedSlots: [], job: null };
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+  const post = async (p, body) => {
+    $("err").textContent = "";
+    const r = await fetch(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) $("err").textContent = j.error || "Request failed.";
+    return j;
+  };
+
+  function renderSlots() {
+    $("slots").innerHTML = "";
+    for (let n = 1; n <= 7; n++) {
+      const used = st.usedSlots.includes(n);
+      const b = document.createElement("button");
+      b.className = "slot" + (used ? " used" : "");
+      b.setAttribute("aria-pressed", used);
+      b.innerHTML = `${n}<small>${used ? "used" : "free"}</small>`;
+      b.onclick = () => post("/api/mark", { slot: n, used: !used });
+      $("slots").appendChild(b);
+    }
+  }
+
+  function render() {
+    const busy = !!st.job;
+    const pill = $("pill");
+    if (busy) { pill.className = "pill running"; pill.textContent = "Running"; $("what").textContent = st.job.kind === "reset" ? "Resetting the cloud…" : st.job.id; }
+    else if (st.last) { pill.className = "pill " + st.last.status; pill.textContent = st.last.status[0].toUpperCase() + st.last.status.slice(1); $("what").textContent = `${st.last.kind === "reset" ? "reset" : st.last.id} · ${st.last.secs}s`; }
+    else { pill.className = "pill"; pill.textContent = "Idle"; $("what").textContent = ""; }
+    $("stop").disabled = !busy;
+    $("reset").disabled = busy;
+    document.querySelectorAll("[data-run]").forEach((b) => (b.disabled = busy));
+    document.querySelectorAll(".row").forEach((r) => {
+      const uses = Number(r.dataset.uses), needs = Number(r.dataset.needs);
+      r.classList.toggle("used", (uses && st.usedSlots.includes(uses)) || (needs && st.usedSlots.includes(needs)));
+    });
+    renderSlots();
+  }
+
+  function renderCatalog(catalog) {
+    const root = $("groups");
+    for (const g of catalog) {
+      const div = document.createElement("div");
+      div.className = "group";
+      div.innerHTML = `<h2>${g.title}</h2>`;
+      for (const s of g.items) {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.dataset.uses = s.uses || 0;
+        row.dataset.needs = s.needs || 0;
+        const tags = [s.uses ? `<span class="tag warn">uses slot ${s.uses}</span>` : "", s.needs ? `<span class="tag">needs slot ${s.needs} free</span>` : ""].join("");
+        row.innerHTML = `<div><span class="id">${s.id}</span><span class="tags">${tags}</span><div class="story"></div></div>`;
+        row.querySelector(".story").textContent = s.story;
+        const b = document.createElement("button");
+        b.textContent = "Run";
+        b.dataset.run = s.id;
+        b.setAttribute("aria-label", `Run ${s.id}`);
+        b.onclick = () => post("/api/run", { id: s.id, speed: $("speed").value, clean: !$("captions").checked, record: $("record").checked });
+        row.appendChild(b);
+        div.appendChild(row);
+      }
+      root.appendChild(div);
+    }
+  }
+
+  const log = $("log");
+  const append = (line) => { const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 30; log.textContent += line + "\n"; if (atEnd) log.scrollTop = log.scrollHeight; };
+
+  $("stop").onclick = () => post("/api/stop");
+  $("warm").onclick = async () => { $("warm").disabled = true; $("warm").textContent = "Warming…"; await post("/api/warm"); $("warm").disabled = false; $("warm").textContent = "Warm up services"; };
+  $("reset").onclick = () => { if (confirm("Reset the deployed prototype? This wipes all demo cases and frees every slot (about 1 minute).")) post("/api/reset"); };
+  $("save").onclick = () => post("/api/settings", { url: $("url").value, project: $("project").value });
+  for (const k of ["speed", "captions", "record"]) {
+    const el = $(k), v = store.get("console." + k);
+    if (v !== null) el.type === "checkbox" ? (el.checked = v === "1") : (el.value = v);
+    el.onchange = () => store.set("console." + k, el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value);
+  }
+
+  fetch("/api/catalog").then((r) => r.json()).then((d) => {
+    renderCatalog(d.catalog);
+    $("url").value = d.url; $("project").value = d.project;
+    st = d; render();
+    const es = new EventSource("/api/events");
+    es.addEventListener("state", (e) => { st = { ...st, ...JSON.parse(e.data) }; render(); });
+    es.addEventListener("backlog", (e) => { log.textContent = ""; JSON.parse(e.data).forEach(append); });
+    es.addEventListener("log", (e) => append(JSON.parse(e.data)));
+  });
+</script>
+</body>
+</html>

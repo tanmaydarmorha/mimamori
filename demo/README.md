@@ -86,6 +86,46 @@ a callback to the oldest open call for that number.
 | Is a slot used? | Switch the role to analyst: its freeze is under **Freeze requests → Decided** as `acct-mule-000<n>`, approved. For split, the teller's case list has an Elevated ¥90,000 case under that customer |
 | Restore all slots | `scripts/cloud-reset.sh` (cloud) or `--fresh` (local) |
 
+## Demo console
+
+A local control panel for demo day: pick a scenario and press Run. Each run opens its own Chrome windows, exactly like
+`scripts/demo.sh`; the panel only starts and stops runs, streams the log, and tracks which demo slots are used.
+
+```bash
+MIMAMORI_DEMO_URL=https://<web-ui> PROJECT=<gcp-project> node demo/console/server.mjs   # or: cd demo && npm run console
+# open http://127.0.0.1:4545
+```
+
+- **Run / Stop.** One run at a time. Stop ends the runner and closes its Chrome windows.
+- **Warm up services.** One cheap request to each backend so the first juror doesn't wait for cold starts.
+- **Reset cloud.** Runs `scripts/cloud-reset.sh` for the project in Settings and frees every slot (about a minute).
+- **Slots.** A full English run (`hero-en-full`, `slot<n>-en`) or a split marks its slot as used; scenarios that pay
+  slot 1's payee are struck through once it is used. Click a slot to mark it by hand after showing it manually.
+- **Settings.** Prototype URL and project (from `MIMAMORI_DEMO_URL` and `PROJECT` or `gcloud config`; never hard-coded),
+  speed, caption bar on or off (off = `--clean`), and recording.
+
+It listens on 127.0.0.1 only and needs nothing beyond Node and the demo's own dependencies.
+
+## Demo console
+
+A local control panel for demo day: pick a scenario and press Run. Each run opens its own Chrome windows, exactly like
+`scripts/demo.sh`; the panel only starts and stops runs, streams the log, and tracks which demo slots are used.
+
+```bash
+MIMAMORI_DEMO_URL=https://<web-ui> PROJECT=<gcp-project> node demo/console/server.mjs   # or: cd demo && npm run console
+# open http://127.0.0.1:4545
+```
+
+- **Run / Stop.** One run at a time. Stop ends the runner and closes its Chrome windows.
+- **Warm up services.** One cheap request to each backend so the first juror doesn't wait for cold starts.
+- **Reset cloud.** Runs `scripts/cloud-reset.sh` for the project in Settings and frees every slot (about a minute).
+- **Slots.** A full English run (`hero-en-full`, `slot<n>-en`) or a split marks its slot as used; scenarios that pay
+  slot 1's payee are struck through once it is used. Click a slot to mark it by hand after showing it manually.
+- **Settings.** Prototype URL and project (from `MIMAMORI_DEMO_URL` and `PROJECT` or `gcloud config`; never hard-coded),
+  speed, caption bar on or off (off = `--clean`), and recording.
+
+It listens on 127.0.0.1 only and needs nothing beyond Node and the demo's own dependencies.
+
 ## Editing the captions
 
 Each scenario is a data file, `demo/scenarios/<id>.json`: a list of **steps**, and each step has a
