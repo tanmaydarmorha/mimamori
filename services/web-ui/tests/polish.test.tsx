@@ -71,6 +71,24 @@ describe("WI-010 polish", () => {
     expect(onCreated).toHaveBeenCalledWith(resp);
   });
 
+  it("the result card names who paid whom, and the dropped police-neighbour case isn't offered", async () => {
+    vi.mocked(api.postTransfer).mockResolvedValue({ transfer_id: "tr-2", status: "executed", scoring: "allow" } as unknown as TransferResponse);
+    render(
+      <LangProvider initial="en">
+        <AuthProvider>
+          <TransferForm onCreated={vi.fn()} />
+        </AuthProvider>
+      </LangProvider>,
+    );
+    const details = screen.getByTestId("transfer-form") as HTMLDetailsElement;
+    await userEvent.click(details.querySelector("summary")!);
+    expect(screen.queryByRole("option", { name: /police-officer neighbour/ })).toBeNull();
+    await userEvent.click(details.querySelector("button[type=submit]")!);
+    const card = await screen.findByTestId("transfer-outcome");
+    expect(card).toHaveClass("ok");
+    expect(card).toHaveTextContent(/Tanaka Keiko · ¥3,000,000 → カ）ミライケンセツ · checked in \d+\.\d s/);
+  });
+
   it("every case event type has a ja and an en label; unknown types fall back to the code", () => {
     for (const t of CASE_EVENT_TYPES) {
       expect(CASE_EVENT_LABEL[t]?.[0], t).toBeTruthy();

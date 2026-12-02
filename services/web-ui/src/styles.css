@@ -233,7 +233,7 @@ button.end { background: var(--ink); color: var(--on-accent); }
 @keyframes slide-swap { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .band, .disclosure > summary::after { transition: none; }
-  .band-state > span, .turn.fresh, .case-list li.fresh, .bubble { animation: none; }
+  .band-state > span, .turn.fresh, .case-list li.fresh, .bubble, .transfer-outcome { animation: none; }
 }
 
 /* ---- narrow: one column, order band > ask next > conversation > decision > why ---- */
@@ -278,3 +278,11 @@ button.end { background: var(--ink); color: var(--on-accent); }
 .chat { min-height: 160px; }
 .table-wrap { overflow-x: auto; }
 .table th, .table td { white-space: nowrap; }
+
+/* The result of the last counter transfer: stays until the next one, so "accepted" is as visible as an alert. */
+.transfer-outcome { margin: var(--s3) 0; padding: var(--s3); border-radius: var(--radius); border-left: 4px solid; animation: rise 0.25s var(--ease-out); }
+.transfer-outcome p { margin: 0; }
+.transfer-outcome .outcome-line { font-weight: 700; margin-bottom: var(--s1); }
+.transfer-outcome.ok { background: var(--asagi-tint); border-color: var(--asagi); }
+.transfer-outcome.alert { background: var(--shu-tint); border-color: var(--shu); }
+.transfer-outcome.unchecked { background: var(--yamabuki-tint); border-color: var(--yamabuki); }
