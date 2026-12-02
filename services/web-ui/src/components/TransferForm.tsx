@@ -18,10 +18,14 @@ const fields = (c: DemoGenuine | (typeof DEMO_SLOTS)[number], amount = c.amount_
   payeeAccount: c.payee_account_id,
 });
 
+/** Genuine seed scenarios kept for the evals but not offered at the counter (their scripted run was dropped). */
+const HIDDEN_GENUINE = new Set(["police_neighbour_contractor"]);
+const GENUINE = DEMO_GENUINE.filter((g) => !HIDDEN_GENUINE.has(g.id));
+
 /** The select's values: "<slot>", "split-<slot>" or a genuine scenario id. */
 const CHOICES = new Map([
   ...DEMO_SLOTS.map((s) => [String(s.slot), fields(s)] as const),
-  ...DEMO_GENUINE.map((g) => [g.id, fields(g)] as const),
+  ...GENUINE.map((g) => [g.id, fields(g)] as const),
   ...DEMO_SLOTS.map((s) => [`split-${s.slot}`, fields(s, SPLIT_AMOUNT_JPY)] as const),
 ]);
 
@@ -35,6 +39,8 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<TransferResponse | null>(null);
+  /** What was submitted and how long the check took, shown on the result card. */
+  const [sent, setSent] = useState<{ customer: string; amount: number; payee: string; ms: number } | null>(null);
   const [open, setOpen] = useState(false);
 
   const amt = Number(amount);
@@ -47,6 +53,12 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
         ? tr("確認ができなかったため、通常の手続きで受け付けました。", "The check was unavailable, so the transfer went ahead under existing controls.")
         : tr("問題は見つかりませんでした。振込を受け付けました。", "Nothing unusual. The transfer was accepted.")
     : null;
+
+  /** The demo customer's display name for a customer ref, or the ref itself for a hand-typed one. */
+  const customerName = (ref: string) => {
+    const c = [...DEMO_SLOTS, ...DEMO_GENUINE].find((x) => x.customer_ref === ref);
+    return c ? (lang === "ja" ? c.display_name_ja : c.display_name_en) : ref;
+  };
 
   const option = (value: string, c: DemoGenuine | (typeof DEMO_SLOTS)[number], amountJpy: number) => (
     <option key={value} value={value}>
@@ -64,6 +76,7 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
           if (!valid || busy) return;
           setBusy(true);
           setError(null);
+          const t0 = performance.now();
           try {
             const r = await postTransfer({
               customer_ref: customer.trim(),
@@ -75,6 +88,7 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
               teller_id: identity.user,
             });
             setResult(r);
+            setSent({ customer: customerName(customer.trim()), amount: amt, payee: payee.trim(), ms: performance.now() - t0 });
             setOpen(false);
             onCreated(r);
           } catch (err) {
@@ -95,7 +109,7 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
             }}
           >
             <optgroup label={tr("詐欺", "Scams")}>{DEMO_SLOTS.map((c) => option(String(c.slot), c, c.amount_jpy))}</optgroup>
-            <optgroup label={tr("正当な取引", "Genuine")}>{DEMO_GENUINE.map((c) => option(c.id, c, c.amount_jpy))}</optgroup>
+            <optgroup label={tr("正当な取引", "Genuine")}>{GENUINE.map((c) => option(c.id, c, c.amount_jpy))}</optgroup>
             <optgroup label={tr("分割(¥90,000)", "Split (¥90,000)")}>{DEMO_SLOTS.map((c) => option(`split-${c.slot}`, c, SPLIT_AMOUNT_JPY))}</optgroup>
           </select>
         </label>
@@ -129,10 +143,16 @@ export function TransferForm({ onCreated }: { onCreated: (r: TransferResponse) =
         </p>
       )}
     </details>
-    {outcome && (
-      <p className="muted small" data-testid="transfer-result">
-        {outcome}
-      </p>
+    {outcome && result && (
+      <div className={`transfer-outcome ${result.case_id ? "alert" : result.scoring === "unavailable" ? "unchecked" : "ok"}`} aria-live="polite" data-testid="transfer-outcome">
+        <p className="outcome-line" data-testid="transfer-result">{outcome}</p>
+        {sent && (
+          <p className="small">
+            {sent.customer} · ¥{sent.amount.toLocaleString("en-US")} → {sent.payee}
+            {result.scoring !== "unavailable" && ` · ${tr("確認", "checked in")} ${(sent.ms / 1000).toFixed(1)} ${tr("秒", "s")}`}
+          </p>
+        )}
+      </div>
     )}
     </>
   );

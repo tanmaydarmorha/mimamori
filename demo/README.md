@@ -65,8 +65,8 @@ the last unused slot.**
 - "Genuine cases" means the trap and the form's **Genuine** entries, which pay ordinary companies. The
   `genuine`, `genuine-en`, `impostor`, `impostor-en`, `hero-en` and `small` scenarios pay **slot 1's** mule: run
   them before slot 1's full run, or they are skipped ("payee account was frozen").
-- Of the three Genuine entries, only the car (`car_for_grandchild`) raises an alert and opens a case. The other
-  two pay a company the customer has paid before, so they are accepted at once and there is no conversation to type.
+- Of the two Genuine entries, only the car (`car_for_grandchild`) raises an alert and opens a case. The other
+  one pays a company the customer has paid before, so it is accepted at once and there is no conversation to type.
 - A `-ja` run places a pause and sends the family notice but freezes nothing. The `-en` run of the same slot
   still works afterwards (checked once, with slot 2); prefer a fresh slot for a juror.
 - Running totals carry over for 7 days (they are the point of `split`), so `split` skips itself if earlier
