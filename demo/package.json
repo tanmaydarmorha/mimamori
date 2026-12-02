@@ -6,7 +6,6 @@
   "description": "Scripted, narrated demo of Mimamori: drives the real app in a visible Chrome window",
   "scripts": {
     "demo": "node run.mjs",
-    "console": "node console/server.mjs",
     "console": "node console/server.mjs"
   },
   "dependencies": {
